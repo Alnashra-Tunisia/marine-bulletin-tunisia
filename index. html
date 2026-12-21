@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082b45">
+<title>النشرة البحرية - تونس</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#edf4f8;
+ color:#123047;
+}
+header{
+ background:#082b45;
+ color:white;
+ text-align:center;
+ padding:25px 12px;
+}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;color:#c9e5f3}
+main{padding:15px;max-width:650px;margin:auto}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:14px;
+ margin-bottom:15px;
+ box-shadow:0 2px 8px #00000012;
+}
+h2{font-size:19px;margin:0 0 14px;color:#075477}
+select{
+ width:100%;padding:13px;
+ border:1px solid #b8ccd8;
+ border-radius:9px;
+ font-size:16px;
+ background:white;
+}
+.weather{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.item{
+ background:#e9f5fa;
+ border-radius:12px;
+ padding:17px 8px;
+ text-align:center;
+}
+.item .symbol{font-size:28px}
+.item strong{display:block;font-size:17px;margin:8px 0}
+.item small{color:#536c7c}
+.notice{
+ background:#fff5d9;
+ border-right:4px solid #e3a72e;
+ padding:12px;
+ border-radius:7px;
+ font-size:14px;
+ line-height:1.7;
+}
+.forecast{
+ border-bottom:1px solid #e3eaf0;
+ padding:13px 0;
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ font-size:14px;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#607787;
+ font-size:13px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>⚓ النشرة البحرية</h1>
+<p>الجمهورية التونسية 🇹🇳</p>
+</header>
+
+<main>
+<section class="card">
+<h2>📍 اختر المنطقة البحرية</h2>
+<select id="region">
+<option>طبرقة</option>
+<option>بنزرت</option>
+<option>تونس - حلق الوادي</option>
+<option>نابل - الحمامات</option>
+<option>سوسة</option>
+<option>المنستير</option>
+<option>المهدية</option>
+<option>صفاقس</option>
+<option>قابس</option>
+<option>جرجيس</option>
+<option>جربة</option>
+</select>
+</section>
+
+<section class="card">
+<h2>🌊 الحالة البحرية</h2>
+<div class="weather">
+<div class="item">
+<div class="symbol">💨</div>
+<strong>الرياح</strong>
+<small>في انتظار البيانات</small>
+</div>
+<div class="item">
+<div class="symbol">🌊</div>
+<strong>ارتفاع الأمواج</strong>
+<small>في انتظار البيانات</small>
+</div>
+<div class="item">
+<div class="symbol">🧭</div>
+<strong>اتجاه الرياح</strong>
+<small>في انتظار البيانات</small>
+</div>
+<div class="item">
+<div class="symbol">🌡️</div>
+<strong>الحرارة</strong>
+<small>في انتظار البيانات</small>
+</div>
+</div>
+</section>
+
+<section class="card">
+<h2>🕒 توقعات 24 ساعة</h2>
+<div class="notice">
+سيتم عرض توقعات الرياح وارتفاع الأمواج ساعة بساعة بعد ربط التطبيق بمصدر بيانات جوية حقيقية.
+</div>
+<div class="forecast">
+<span>الرياح واتجاهها</span>
+<span>بانتظار البيانات</span>
+</div>
+<div class="forecast">
+<span>ارتفاع الأمواج</span>
+<span>بانتظار البيانات</span>
+</div>
+</section>
+
+<section class="card">
+<h2>🗺️ الخريطة البحرية</h2>
+<div class="notice">
+سيتم إضافة خريطة تونس البحرية مع أسهم اتجاه الرياح وألوان توضح قوتها.
+</div>
+</section>
+
+<section class="card">
+<h2>📅 النشرة الأسبوعية</h2>
+<p>توقعات الرياح والأمواج لجميع أيام الأسبوع ستكون متاحة بعد ربط مصادر الطقس.</p>
+</section>
+</main>
+
+<footer>
+النشرة البحرية - تونس<br>
+خدمة البحارة والصيادين
+</footer>
+
+</body>
+</html>
