@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#062b46">
+  <meta name="description" content="النشرة البحرية – تونس: أحوال البحر والرياح والأمواج على السواحل التونسية.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>النشرة البحرية – تونس</title>
+  <style>
+    :root{--navy:#062b46;--blue:#0b5277;--cyan:#27b6c8;--sea:#e9f6f8;--ink:#153448;--muted:#6b8492;--card:#fff;--line:#d9e9ed;--gold:#f4bd55}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#062b46 0,#0b5277 245px,#edf7f8 245px);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh}
+    .wrap{max-width:760px;margin:auto;padding:16px 14px 34px}
+    header{color:white;padding:10px 4px 22px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:58px;height:58px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 22px #001c2e55}.logo svg{width:47px;height:47px}
+    h1{font-size:23px;margin:0 0 3px;font-weight:850} .sub{font-size:13px;color:#c5e5ed}
+    .topline{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+    .live{font-size:12px;color:#d7f7f4;background:#ffffff18;border:1px solid #ffffff35;padding:7px 11px;border-radius:30px}
+    select,button{font:inherit;border:0;border-radius:12px;padding:11px 13px}
+    select{background:#fff;color:var(--ink);min-width:165px}
+    .panel{background:var(--card);border:1px solid #e1edf0;border-radius:20px;padding:17px;box-shadow:0 8px 26px #06334d12;margin-bottom:13px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+    h2{font-size:16px;margin:0;color:var(--navy)} .stamp{font-size:11px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .metric{background:#f2f9fa;border:1px solid #e0eff1;border-radius:15px;padding:13px;min-height:104px}
+    .metric .label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+    .metric .value{font-size:25px;font-weight:850;color:var(--navy);margin-top:7px;line-height:1.2}
+    .metric .unit{font-size:12px;font-weight:500;color:var(--muted)}
+    .metric .hint{font-size:11px;color:var(--muted);margin-top:5px}
+    .status{padding:12px 14px;border-radius:14px;background:#e9f7f2;color:#17634e;font-size:13px;margin-bottom:13px}
+    .status.warn{background:#fff5e6;color:#86520c}.status.err{background:#fff0ef;color:#9a3028}
+    .btnrow{display:flex;gap:8px;flex-wrap:wrap}.btn{background:var(--navy);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:#e8f4f6;color:var(--navy)}.btn:disabled{opacity:.6}
+    .table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:right;padding:10px 7px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:600}
+    .note{font-size:12px;line-height:1.8;color:var(--muted)} footer{text-align:center;color:#c9e3e9;font-size:11px;padding:14px 4px}
+    .source{font-size:11px;color:var(--muted);margin-top:12px}
+    @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{min-height:112px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <path d="M8 48c8-5 15 5 24 0s16 5 24 0" stroke="#13A7B9" stroke-width="4" stroke-linecap="round"/>
+        <path d="M17 43h30l-5-8H22l-5 8Z" fill="#E9A83F"/>
+        <path d="M27 35V13h10v22" fill="#0B5277"/><path d="M24 14h16l-8-8-8 8Z" fill="#E9A83F"/>
+        <path d="M30 18h4v6h-4z" fill="#fff"/>
+        <path d="M8 54c8-5 15 5 24 0s16 5 24 0" stroke="#13A7B9" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div><h1>النشرة البحرية – تونس</h1><div class="sub">دليلك لمتابعة أحوال البحر والسواحل التونسية</div></div>
+  </div>
+  <div class="topline">
+    <div class="live">● متابعة الأحوال البحرية</div>
+    <select id="place" aria-label="اختر المنطقة">
+      <option value="36.8065,10.1815">تونس – حلق الوادي</option>
+      <option value="37.2744,9.8739">بنزرت</option>
+      <option value="36.8000,10.3000">قليبية</option>
+      <option value="36.4510,10.7350">الحمامات</option>
+      <option value="35.8256,10.63699">سوسة</option>
+      <option value="35.5047,11.0622">المنستير</option>
+      <option value="34.7406,10.7603">صفاقس</option>
+      <option value="33.8869,10.0982">قابس</option>
+      <option value="33.8815,10.8570">جرجيس</option>
+      <option value="33.8750,10.1030">جربة</option>
+      <option value="33.5030,11.1120">بن قردان – الساحل</option>
+    </select>
+  </div>
+</header>
+
+<div id="status" class="status">جارٍ تحضير النشرة البحرية...</div>
+
+<section class="panel">
+  <div class="section-head"><h2>الحالة البحرية الحالية</h2><span id="updated" class="stamp">—</span></div>
+  <div class="grid">
+    <div class="metric"><div class="label">🌊 ارتفاع الأمواج</div><div class="value" id="wave">—</div><div class="hint">متر</div></div>
+    <div class="metric"><div class="label">〰️ فترة الموجة</div><div class="value" id="period">—</div><div class="hint">ثانية</div></div>
+    <div class="metric"><div class="label">🧭 اتجاه الموج</div><div class="value" id="waveDir">—</div><div class="hint">درجة</div></div>
+    <div class="metric"><div class="label">💨 سرعة الرياح</div><div class="value" id="wind">—</div><div class="hint">كم/س</div></div>
+    <div class="metric"><div class="label">🌬️ هبّات الرياح</div><div class="value" id="gust">—</div><div class="hint">كم/س</div></div>
+    <div class="metric"><div class="label">🌡️ الحرارة</div><div class="value" id="temp">—</div><div class="hint">درجة مئوية</div></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head"><h2>توقعات الساعات القادمة</h2><span class="stamp">حسب البيانات المتاحة</span></div>
+  <div style="overflow-x:auto">
+    <table class="table"><thead><tr><th>الوقت</th><th>الموج (م)</th><th>الرياح (كم/س)</th><th>الحرارة</th></tr></thead><tbody id="hours"><tr><td colspan="4">في انتظار البيانات...</td></tr></tbody></table>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head"><h2>التحديث والعمل دون إنترنت</h2></div>
+  <p class="note">يتم حفظ آخر نشرة ناجحة على هذا الهاتف. عند انقطاع الإنترنت، يعرض التطبيق آخر بيانات محفوظة مع وقت تحديثها، ولا يعتبرها بيانات مباشرة.</p>
+  <div class="btnrow"><button class="btn" id="refresh">تحديث النشرة الآن</button><button class="btn secondary" id="install" hidden>تثبيت التطبيق</button></div>
+  <div class="source">مصدر البيانات: Open-Meteo (توقعات الطقس والبيانات البحرية). التوقعات نموذجية وليست بديلاً عن تحذيرات السلطات البحرية.</div>
+</section>
+<footer>النشرة البحرية – تونس · نسخة أولية قابلة للتطوير</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (v,d=1) => Number.isFinite(Number(v)) ? Number(v).toFixed(d) : "—";
+const direction = d => {
+ if(!Number.isFinite(Number(d))) return "—";
+ const names=["شمال","شمال شرقي","شرق","جنوب شرقي","جنوب","جنوب غربي","غرب","شمال غربي"];
+ return names[Math.round(Number(d)/45)%8];
+};
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt', e=>{e.preventDefault();deferredPrompt=e;$('install').hidden=false;});
+$('install').addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('install').hidden=true;}else{$('status').textContent='من قائمة المتصفح اختر: إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.';}});
+function setStatus(msg,kind='ok'){$('status').textContent=msg;$('status').className='status'+(kind==='warn'?' warn':kind==='err'?' err':'');}
+function save(data){try{localStorage.setItem('nashra-last-'+$('place').value,JSON.stringify(data));}catch(e){}}
+function loadSaved(){try{return JSON.parse(localStorage.getItem('nashra-last-'+$('place').value)||'null')}catch(e){return null}}
+function render(data,offline=false){
+ const m=data.marine, w=data.weather, i=data.index;
+ const marine=m.hourly||{}, weather=w.current||{}, wh=w.hourly||{};
+ $('wave').textContent=fmt(marine.wave_height?.[i]);
+ $('period').textContent=fmt(marine.wave_period?.[i]);
+ $('waveDir').textContent=direction(marine.wave_direction?.[i]);
+ $('wind').textContent=fmt(weather.wind_speed_10m,0);
+ $('gust').textContent=fmt(weather.wind_gusts_10m,0);
+ $('temp').textContent=fmt(weather.temperature_2m,0);
+ $('updated').textContent=(offline?'آخر حفظ: ':'تحديث: ')+(data.savedAt||'');
+ const rows=[];
+ for(let n=i;n<Math.min(i+8,(marine.time||[]).length);n++){
+   const t=(marine.time[n]||'').slice(11,16);
+   rows.push(`<tr><td>${t}</td><td>${fmt(marine.wave_height?.[n])}</td><td>${fmt(wh.wind_speed_10m?.[n],0)}</td><td>${fmt(wh.temperature_2m?.[n],0)}°</td></tr>`);
+ }
+ $('hours').innerHTML=rows.length?rows.join(''):'<tr><td colspan="4">لا توجد توقعات ساعية محفوظة.</td></tr>';
+}
+async function refresh(){
+ const [lat,lon]=$('place').value.split(',');
+ $('refresh').disabled=true;setStatus('جارٍ جلب أحدث بيانات البحر والطقس...');
+ try{
+  const marineUrl=`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&hourly=wave_height,wave_direction,wave_period&timezone=Africa%2FTunis&forecast_days=3`;
+  const weatherUrl=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,wind_speed_10m&timezone=Africa%2FTunis&forecast_days=3`;
+  const [mr,wr]=await Promise.all([fetch(marineUrl),fetch(weatherUrl)]);
+  if(!mr.ok||!wr.ok)throw new Error('تعذر جلب البيانات');
+  const [marine,weather]=await Promise.all([mr.json(),wr.json()]);
+  const now=new Date(); const times=marine.hourly.time||[];
+  let index=times.findIndex(t=>new Date(t)>=now);if(index<0)index=0;
+  const data={marine,weather,index,savedAt:new Date().toLocaleString('ar-TN',{dateStyle:'short',timeStyle:'short'})};
+  save(data);render(data,false);setStatus('تم تحديث النشرة بنجاح. البيانات المعروضة من آخر جلب مباشر.');
+ }catch(e){
+  const old=loadSaved();
+  if(old){render(old,true);setStatus('لا يوجد اتصال حالياً. نعرض آخر نشرة محفوظة وليست بيانات مباشرة.','warn');}
+  else{setStatus('تعذر الاتصال ولم توجد نشرة محفوظة بعد. اتصل بالإنترنت ثم أعد التحديث.','err');}
+ }finally{$('refresh').disabled=false;}
+}
+$('refresh').addEventListener('click',refresh);
+$('place').addEventListener('change',refresh);
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+const cached=loadSaved();if(cached){render(cached,true);setStatus('نعرض آخر نشرة محفوظة. اتصل بالإنترنت لتحديثها.','warn');}
+refresh();
+</script>
+</body>
+</html>
