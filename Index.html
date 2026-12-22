@@ -1,120 +1,131 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#063b59">
 <title>النشرة البحرية - تونس</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eaf3f8;color:#123044}
-header{background:#075477;color:white;text-align:center;padding:22px 10px}
-header h1{margin:0 0 10px}
-header p{margin:5px}
-main{max-width:850px;margin:auto;padding:12px}
-.info{text-align:center;background:white;padding:13px;border-radius:12px;margin-bottom:12px}
-.card{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 7px #b8cbd5}
-.card h2{color:#08749b;margin:0 0 12px}
-.data{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{background:#eef6fa;padding:12px;border-radius:9px}
-.value{font-size:19px;font-weight:bold;color:#075477;margin-top:5px}
-.status{text-align:center;color:#526b79;font-size:14px}
-button{background:#08749b;color:white;border:0;padding:12px 22px;border-radius:9px;font-size:16px}
-footer{text-align:center;padding:20px;color:#557080}
+body{margin:0;background:#edf4f7;color:#15384b;font-family:Arial,sans-serif}
+header{background:#063b59;color:white;text-align:center;padding:22px 12px}
+header h2{margin:0 0 9px}
+main{max-width:650px;margin:auto;padding:14px}
+.card{background:white;border-radius:13px;padding:17px;margin:12px 0;box-shadow:0 2px 8px #0001}
+h3{color:#075477;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#edf5f8;border-radius:10px;padding:13px;text-align:center}
+.value{font-size:23px;font-weight:bold;color:#08749b;margin-top:8px}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hour{background:#edf5f8;padding:12px 4px;text-align:center;border-radius:9px}
+button{width:100%;border:0;border-radius:10px;padding:15px;margin-top:10px;background:#08749b;color:white;font-size:17px}
+button:disabled{opacity:.6}
+#status{text-align:center;color:#08744a;font-size:14px;margin:12px}
+footer{text-align:center;color:#607987;padding:18px;font-size:13px}
 </style>
 </head>
 <body>
 <header>
-<h1>⚓ النشرة البحرية - تونس</h1>
-<p>الطقس والرياح وحالة البحر</p>
-<p>🇹🇳 الجمهورية التونسية</p>
+<h2>النشرة البحرية - تونس 🇹🇳</h2>
+<div>متابعة الأحوال البحرية</div>
+<div>تونس - حلق الوادي</div>
 </header>
 <main>
-<div class="info">
-<div id="updated">جاري تحميل المعطيات الجوية والبحرية...</div>
-<p>توقعات الطقس والأمواج حسب المنطقة</p>
-<button onclick="loadAll()">تحديث المعطيات</button>
+<div class="card">
+<div id="status">جاري جلب البيانات البحرية...</div>
+<h3>الحالة البحرية الحالية</h3>
+<div class="grid">
+<div class="item">ارتفاع الموج<div class="value" id="wave">--</div>متر</div>
+<div class="item">فترة الموج<div class="value" id="period">--</div>ثانية</div>
+<div class="item">اتجاه الريح<div class="value" id="winddir">--</div></div>
+<div class="item">سرعة الرياح<div class="value" id="wind">--</div>كم/س</div>
+<div class="item">هبات الريح<div class="value" id="gust">--</div>كم/س</div>
+<div class="item">الحرارة<div class="value" id="temp">--</div>°م</div>
 </div>
-<div id="cities"></div>
-<div class="info">
-المصدر: Open-Meteo للطقس والأمواج
-<p>المعطيات توقعات آلية وليست بديلاً عن النشرات الرسمية للسلامة البحرية.</p>
 </div>
+<div class="card">
+<h3>توقعات الساعات القادمة</h3>
+<div class="hours" id="hours">
+<div class="hour">جاري التحميل</div>
+</div>
+</div>
+<div class="card">
+<button id="refresh" onclick="loadData()">تحديث النشرة الآن</button>
+<button onclick="installApp()">تثبيت التطبيق</button>
+</div>
+<footer>النشرة البحرية - تونس<br>البيانات من خدمات Open-Meteo</footer>
 </main>
-<footer>⚓ النشرة البحرية - تونس</footer>
 <script>
-const places=[
-{name:"بنزرت",lat:37.2744,lon:9.8739},
-{name:"طبرقة",lat:36.9544,lon:8.7580},
-{name:"تونس العاصمة",lat:36.8065,lon:10.1815},
-{name:"نابل والحمامات",lat:36.4513,lon:10.7357},
-{name:"سوسة والمنستير",lat:35.8256,lon:10.6369},
-{name:"المهدية وصفاقس",lat:35.5047,lon:11.0622},
-{name:"قابس",lat:33.8815,lon:10.0982},
-{name:"جرجيس",lat:33.5039,lon:11.1122}
-];
-
-function card(p){
-return `<section class="card" id="c${places.indexOf(p)}">
-<h2>⚓ ${p.name}</h2>
-<div class="status">جاري جلب البيانات...</div>
-</section>`;
+const lat=36.818;
+const lon=10.300;
+const $=id=>document.getElementById(id);
+function direction(d){
+if(d==null)return "--";
+return ["شمال","شمال شرقي","شرق","جنوب شرقي","جنوب","جنوب غربي","غرب","شمال غربي"][Math.round(d/45)%8];
 }
-document.getElementById("cities").innerHTML=places.map(card).join("");
-
-function direction(deg){
-if(deg===undefined||deg===null)return "غير متوفر";
-return ["شمال","شمال شرقي","شرق","جنوب شرقي","جنوب","جنوب غربي","غرب","شمال غربي"][Math.round(deg/45)%8];
+function val(x,n=1){
+return x==null?"--":Number(x).toFixed(n);
 }
-
-async function loadPlace(p,i){
-const box=document.getElementById("c"+i);
+async function loadData(){
+const btn=$("refresh");
+btn.disabled=true;
+$("status").textContent="جاري جلب آخر البيانات...";
 try{
-const base=`latitude=${p.lat}&longitude=${p.lon}`;
-const weatherURL=`https://api.open-meteo.com/v1/forecast?${base}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=auto`;
-const seaURL=`https://marine-api.open-meteo.com/v1/marine?${base}&hourly=wave_height,wave_direction,wave_period&forecast_days=1&timezone=auto`;
-const [w,s]=await Promise.all([fetch(weatherURL),fetch(seaURL)]);
-if(!w.ok||!s.ok)throw Error("تعذر جلب البيانات");
-const weather=await w.json();
-const sea=await s.json();
-const c=weather.current;
-const h=sea.hourly;
-let now=new Date();
-let index=0;
-if(h.time&&h.time.length){
-let best=Infinity;
-h.time.forEach((t,j)=>{
-let d=Math.abs(new Date(t)-now);
-if(d<best){best=d;index=j;}
-});
+const weatherURL=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=Africa%2FTunis&forecast_days=2`;
+const marineURL=`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&hourly=wave_height,wave_period,wave_direction&timezone=Africa%2FTunis&forecast_days=2`;
+const results=await Promise.allSettled([
+fetch(weatherURL).then(r=>{if(!r.ok)throw Error("Weather");return r.json()}),
+fetch(marineURL).then(r=>{if(!r.ok)throw Error("Marine");return r.json()})
+]);
+if(results[0].status!=="fulfilled")throw Error("تعذر جلب بيانات الطقس");
+const w=results[0].value;
+const m=results[1].status==="fulfilled"?results[1].value:null;
+const now=new Date();
+const times=w.hourly.time;
+let i=times.findIndex(t=>new Date(t).getTime()>=now.getTime());
+if(i<0)i=0;
+$("wind").textContent=val(w.hourly.wind_speed_10m[i]);
+$("winddir").textContent=direction(w.hourly.wind_direction_10m[i]);
+$("gust").textContent=val(w.hourly.wind_gusts_10m[i]);
+$("temp").textContent=val(w.hourly.temperature_2m[i]);
+if(m&&m.hourly){
+const mt=m.hourly.time.findIndex(t=>t===times[i]);
+$("wave").textContent=mt>=0?val(m.hourly.wave_height[mt]):"غير متاح";
+$("period").textContent=mt>=0?val(m.hourly.wave_period[mt]):"غير متاح";
+}else{
+$("wave").textContent="غير متاح";
+$("period").textContent="غير متاح";
 }
-const wave=h.wave_height?.[index];
-const waveDir=h.wave_direction?.[index];
-const period=h.wave_period?.[index];
-box.innerHTML=`
-<h2>⚓ ${p.name}</h2>
-<div class="data">
-<div class="item">🌡️ الحرارة<div class="value">${c.temperature_2m} °C</div></div>
-<div class="item">💨 سرعة الرياح<div class="value">${c.wind_speed_10m} كم/س</div></div>
-<div class="item">🧭 اتجاه الرياح<div class="value">${direction(c.wind_direction_10m)}</div></div>
-<div class="item">🌬️ هبّات الرياح<div class="value">${c.wind_gusts_10m} كم/س</div></div>
-<div class="item">🌊 ارتفاع الأمواج<div class="value">${wave==null?"غير متوفر":wave+" متر"}</div></div>
-<div class="item">🧭 اتجاه الأمواج<div class="value">${direction(waveDir)}</div></div>
-<div class="item">〰️ فترة الموج<div class="value">${period==null?"غير متوفر":period+" ثانية"}</div></div>
-<div class="item">💧 الرطوبة<div class="value">${c.relative_humidity_2m}%</div></div>
-</div>
-<p class="status">آخر تحديث: ${c.time.replace("T"," ")}</p>`;
+let html="";
+for(let j=i;j<i+8&&j<times.length;j++){
+let mi=m&&m.hourly?m.hourly.time.findIndex(t=>t===times[j]):-1;
+let wave=mi>=0?val(m.hourly.wave_height[mi]):"--";
+let hour=new Date(times[j]).toLocaleTimeString("ar-TN",{hour:"2-digit",minute:"2-digit"});
+html+=`<div class="hour"><b>${hour}</b><br>الريح<br>${val(w.hourly.wind_speed_10m[j])} كم<br>الموج<br>${wave} م</div>`;
+}
+$("hours").innerHTML=html;
+$("status").textContent=m?"تم تحديث النشرة بنجاح":"تم تحديث الطقس، بيانات الموج غير متاحة حالياً";
 }catch(e){
-box.innerHTML=`<h2>⚓ ${p.name}</h2><p class="status">تعذر تحميل البيانات حالياً. حاول التحديث لاحقاً.</p>`;
+$("status").textContent="تعذر الاتصال بالبيانات. تحقق من الإنترنت وحاول مجدداً.";
+}finally{
+btn.disabled=false;
 }
 }
-
-async function loadAll(){
-document.getElementById("updated").textContent="جاري تحديث البيانات...";
-await Promise.all(places.map((p,i)=>loadPlace(p,i)));
-document.getElementById("updated").textContent="آخر فحص: "+new Date().toLocaleString("ar-TN");
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{
+e.preventDefault();installPrompt=e;
+});
+async function installApp(){
+if(installPrompt){
+installPrompt.prompt();
+await installPrompt.userChoice;
+installPrompt=null;
+}else{
+alert("يمكنك تثبيت التطبيق من قائمة المتصفح ثم اختيار إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.");
 }
-loadAll();
-setInterval(loadAll,30*60*1000);
+}
+loadData();
 </script>
 </body>
 </html>
