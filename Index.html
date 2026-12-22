@@ -60,36 +60,60 @@ footer{text-align:center;color:#607987;padding:18px;font-size:13px}
 const lat=36.818;
 const lon=10.300;
 const $=id=>document.getElementById(id);
+
 function direction(d){
 if(d==null)return "--";
 return ["شمال","شمال شرقي","شرق","جنوب شرقي","جنوب","جنوب غربي","غرب","شمال غربي"][Math.round(d/45)%8];
 }
+
 function val(x,n=1){
 return x==null?"--":Number(x).toFixed(n);
 }
+
 async function loadData(){
 const btn=$("refresh");
 btn.disabled=true;
 $("status").textContent="جاري جلب آخر البيانات...";
+
 try{
 const weatherURL=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=Africa%2FTunis&forecast_days=2`;
-const marineURL=`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&hourly=wave_height,wave_period,wave_direction&timezone=Africa%2FTunis&forecast_days=2`;
+
+const marineURL=`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&hourly=wave_height,wave_period,wave_direction&timezone=Africa%2FTunis&forecast_days=2&cell_selection=sea`;
+
 const results=await Promise.allSettled([
-fetch(weatherURL).then(r=>{if(!r.ok)throw Error("Weather");return r.json()}),
-fetch(marineURL).then(r=>{if(!r.ok)throw Error("Marine");return r.json()})
+fetch(weatherURL).then(r=>{
+if(!r.ok)throw Error("Weather");
+return r.json();
+}),
+fetch(marineURL).then(r=>{
+if(!r.ok)throw Error("Marine");
+return r.json();
+})
 ]);
-if(results[0].status!=="fulfilled")throw Error("تعذر جلب بيانات الطقس");
+
+if(results[0].status!=="fulfilled")
+throw Error("تعذر جلب بيانات الطقس");
+
 const w=results[0].value;
-const m=results[1].status==="fulfilled"?results[1].value:null;
+const marineOK=results[1].status==="fulfilled";
+const m=marineOK?results[1].value:null;
+
+if(!w.hourly||!w.hourly.time.length)
+throw Error("بيانات الطقس غير متاحة");
+
 const now=new Date();
 const times=w.hourly.time;
 let i=times.findIndex(t=>new Date(t).getTime()>=now.getTime());
 if(i<0)i=0;
+
 $("wind").textContent=val(w.hourly.wind_speed_10m[i]);
 $("winddir").textContent=direction(w.hourly.wind_direction_10m[i]);
 $("gust").textContent=val(w.hourly.wind_gusts_10m[i]);
 $("temp").textContent=val(w.hourly.temperature_2m[i]);
-if(m&&m.hourly){
+
+const marineAvailable=marineOK&&m&&m.hourly&&m.hourly.time;
+
+if(marineAvailable){
 const mt=m.hourly.time.findIndex(t=>t===times[i]);
 $("wave").textContent=mt>=0?val(m.hourly.wave_height[mt]):"غير متاح";
 $("period").textContent=mt>=0?val(m.hourly.wave_period[mt]):"غير متاح";
@@ -97,25 +121,44 @@ $("period").textContent=mt>=0?val(m.hourly.wave_period[mt]):"غير متاح";
 $("wave").textContent="غير متاح";
 $("period").textContent="غير متاح";
 }
+
 let html="";
 for(let j=i;j<i+8&&j<times.length;j++){
-let mi=m&&m.hourly?m.hourly.time.findIndex(t=>t===times[j]):-1;
+let mi=marineAvailable?m.hourly.time.findIndex(t=>t===times[j]):-1;
 let wave=mi>=0?val(m.hourly.wave_height[mi]):"--";
 let hour=new Date(times[j]).toLocaleTimeString("ar-TN",{hour:"2-digit",minute:"2-digit"});
-html+=`<div class="hour"><b>${hour}</b><br>الريح<br>${val(w.hourly.wind_speed_10m[j])} كم<br>الموج<br>${wave} م</div>`;
+html+=`<div class="hour"><b>${hour}</b><br>الريح<br>${val(w.hourly.wind_speed_10m[j])} كم/س<br>الموج<br>${wave} م</div>`;
 }
 $("hours").innerHTML=html;
-$("status").textContent=m?"تم تحديث النشرة بنجاح":"تم تحديث الطقس، بيانات الموج غير متاحة حالياً";
+
+if(marineAvailable){
+const mt=m.hourly.time.findIndex(t=>t===times[i]);
+if(mt>=0){
+$("status").textContent="تم تحديث الطقس والبيانات البحرية بنجاح";
+}else{
+$("status").textContent="تم تحديث الطقس، ولا تتوفر بيانات الموج لهذه الساعة";
+}
+}else{
+$("status").textContent="تم تحديث الطقس، بيانات الموج غير متاحة حالياً";
+}
+
 }catch(e){
 $("status").textContent="تعذر الاتصال بالبيانات. تحقق من الإنترنت وحاول مجدداً.";
+$("wave").textContent="--";
+$("period").textContent="--";
+$("hours").innerHTML='<div class="hour">تعذر تحميل التوقعات</div>';
 }finally{
 btn.disabled=false;
 }
 }
+
 let installPrompt=null;
+
 window.addEventListener("beforeinstallprompt",e=>{
-e.preventDefault();installPrompt=e;
+e.preventDefault();
+installPrompt=e;
 });
+
 async function installApp(){
 if(installPrompt){
 installPrompt.prompt();
@@ -125,6 +168,7 @@ installPrompt=null;
 alert("يمكنك تثبيت التطبيق من قائمة المتصفح ثم اختيار إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.");
 }
 }
+
 loadData();
 </script>
 </body>
