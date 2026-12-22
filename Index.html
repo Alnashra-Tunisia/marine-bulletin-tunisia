@@ -26,15 +26,18 @@ footer{text-align:center;color:#607987;padding:18px;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
 <h2>النشرة البحرية - تونس 🇹🇳</h2>
 <div>متابعة الأحوال البحرية</div>
 <div>تونس - حلق الوادي</div>
 </header>
+
 <main>
 <div class="card">
 <div id="status">جاري جلب البيانات البحرية...</div>
 <h3>الحالة البحرية الحالية</h3>
+
 <div class="grid">
 <div class="item">ارتفاع الموج<div class="value" id="wave">--</div>متر</div>
 <div class="item">فترة الموج<div class="value" id="period">--</div>ثانية</div>
@@ -44,18 +47,25 @@ footer{text-align:center;color:#607987;padding:18px;font-size:13px}
 <div class="item">الحرارة<div class="value" id="temp">--</div>°م</div>
 </div>
 </div>
+
 <div class="card">
 <h3>توقعات الساعات القادمة</h3>
 <div class="hours" id="hours">
 <div class="hour">جاري التحميل</div>
 </div>
 </div>
+
 <div class="card">
 <button id="refresh" onclick="loadData()">تحديث النشرة الآن</button>
 <button onclick="installApp()">تثبيت التطبيق</button>
 </div>
-<footer>النشرة البحرية - تونس<br>البيانات من خدمات Open-Meteo</footer>
+
+<footer>
+النشرة البحرية - تونس<br>
+البيانات من خدمات Open-Meteo
+</footer>
 </main>
+
 <script>
 const lat=36.818;
 const lon=10.300;
@@ -67,28 +77,35 @@ return ["شمال","شمال شرقي","شرق","جنوب شرقي","جنوب","
 }
 
 function val(x,n=1){
-return x==null?"--":Number(x).toFixed(n);
+return x==null||!Number.isFinite(Number(x))?"--":Number(x).toFixed(n);
 }
 
 async function loadData(){
+
 const btn=$("refresh");
 btn.disabled=true;
 $("status").textContent="جاري جلب آخر البيانات...";
 
 try{
-const weatherURL=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=Africa%2FTunis&forecast_days=2`;
 
-const marineURL=`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&hourly=wave_height,wave_period,wave_direction&timezone=Africa%2FTunis&forecast_days=2&cell_selection=sea`;
+const weatherURL=
+`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=Africa%2FTunis&forecast_days=2`;
+
+const marineURL=
+`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&hourly=wave_height,wave_period,wave_direction&timezone=Africa%2FTunis&forecast_days=1&cell_selection=sea`;
 
 const results=await Promise.allSettled([
+
 fetch(weatherURL).then(r=>{
 if(!r.ok)throw Error("Weather");
 return r.json();
 }),
+
 fetch(marineURL).then(r=>{
 if(!r.ok)throw Error("Marine");
 return r.json();
 })
+
 ]);
 
 if(results[0].status!=="fulfilled")
@@ -98,12 +115,16 @@ const w=results[0].value;
 const marineOK=results[1].status==="fulfilled";
 const m=marineOK?results[1].value:null;
 
-if(!w.hourly||!w.hourly.time.length)
+if(!w.hourly||!w.hourly.time||!w.hourly.time.length)
 throw Error("بيانات الطقس غير متاحة");
 
 const now=new Date();
 const times=w.hourly.time;
-let i=times.findIndex(t=>new Date(t).getTime()>=now.getTime());
+
+let i=times.findIndex(t=>
+new Date(t).getTime()>=now.getTime()
+);
+
 if(i<0)i=0;
 
 $("wind").textContent=val(w.hourly.wind_speed_10m[i]);
@@ -111,46 +132,124 @@ $("winddir").textContent=direction(w.hourly.wind_direction_10m[i]);
 $("gust").textContent=val(w.hourly.wind_gusts_10m[i]);
 $("temp").textContent=val(w.hourly.temperature_2m[i]);
 
-const marineAvailable=marineOK&&m&&m.hourly&&m.hourly.time;
+const marineAvailable=
+marineOK&&
+m&&
+m.hourly&&
+m.hourly.time&&
+m.hourly.wave_height;
+
+function getMarineIndex(time){
+
+if(!marineAvailable)return -1;
+
+const target=new Date(time).getTime();
+
+let best=-1;
+let diff=Infinity;
+
+m.hourly.time.forEach((t,index)=>{
+
+const d=Math.abs(new Date(t).getTime()-target);
+
+if(d<diff){
+diff=d;
+best=index;
+}
+
+});
+
+return diff<=30*60*1000?best:-1;
+}
+
+// البيانات البحرية الحالية
 
 if(marineAvailable){
-const mt=m.hourly.time.findIndex(t=>t===times[i]);
-$("wave").textContent=mt>=0?val(m.hourly.wave_height[mt]):"غير متاح";
-$("period").textContent=mt>=0?val(m.hourly.wave_period[mt]):"غير متاح";
+
+const mt=getMarineIndex(times[i]);
+
+$("wave").textContent=
+mt>=0?val(m.hourly.wave_height[mt],2):"غير متاح";
+
+$("period").textContent=
+mt>=0&&m.hourly.wave_period
+?val(m.hourly.wave_period[mt],2)
+:"غير متاح";
+
 }else{
+
 $("wave").textContent="غير متاح";
 $("period").textContent="غير متاح";
+
 }
+
+// توقعات الساعات القادمة
 
 let html="";
+
 for(let j=i;j<i+8&&j<times.length;j++){
-let mi=marineAvailable?m.hourly.time.findIndex(t=>t===times[j]):-1;
-let wave=mi>=0?val(m.hourly.wave_height[mi]):"--";
-let hour=new Date(times[j]).toLocaleTimeString("ar-TN",{hour:"2-digit",minute:"2-digit"});
-html+=`<div class="hour"><b>${hour}</b><br>الريح<br>${val(w.hourly.wind_speed_10m[j])} كم/س<br>الموج<br>${wave} م</div>`;
+
+const mi=getMarineIndex(times[j]);
+
+const wave=
+mi>=0?val(m.hourly.wave_height[mi],2):"--";
+
+const hour=new Date(times[j]).toLocaleTimeString(
+"ar-TN",
+{hour:"2-digit",minute:"2-digit"}
+);
+
+html+=`
+<div class="hour">
+<b>${hour}</b><br>
+الريح<br>
+${val(w.hourly.wind_speed_10m[j])} كم/س
+<br>
+الموج<br>
+${wave} م
+</div>
+`;
+
 }
+
 $("hours").innerHTML=html;
 
-if(marineAvailable){
-const mt=m.hourly.time.findIndex(t=>t===times[i]);
-if(mt>=0){
-$("status").textContent="تم تحديث الطقس والبيانات البحرية بنجاح";
+// حالة التحديث
+
+const currentMarineIndex=getMarineIndex(times[i]);
+
+if(currentMarineIndex>=0){
+
+$("status").textContent=
+"تم تحديث الطقس والبيانات البحرية بنجاح";
+
 }else{
-$("status").textContent="تم تحديث الطقس، ولا تتوفر بيانات الموج لهذه الساعة";
-}
-}else{
-$("status").textContent="تم تحديث الطقس، بيانات الموج غير متاحة حالياً";
+
+$("status").textContent=
+"تم تحديث الطقس، بيانات الموج غير متاحة لهذه الساعة";
+
 }
 
 }catch(e){
-$("status").textContent="تعذر الاتصال بالبيانات. تحقق من الإنترنت وحاول مجدداً.";
+
+$("status").textContent=
+"تعذر الاتصال بالبيانات. تحقق من الإنترنت وحاول مجدداً.";
+
 $("wave").textContent="--";
 $("period").textContent="--";
-$("hours").innerHTML='<div class="hour">تعذر تحميل التوقعات</div>';
+
+$("hours").innerHTML=
+'<div class="hour">تعذر تحميل التوقعات</div>';
+
 }finally{
+
 btn.disabled=false;
+
 }
+
 }
+
+// تثبيت التطبيق
 
 let installPrompt=null;
 
@@ -160,16 +259,25 @@ installPrompt=e;
 });
 
 async function installApp(){
+
 if(installPrompt){
+
 installPrompt.prompt();
 await installPrompt.userChoice;
 installPrompt=null;
+
 }else{
-alert("يمكنك تثبيت التطبيق من قائمة المتصفح ثم اختيار إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق.");
+
+alert(
+"يمكنك تثبيت التطبيق من قائمة المتصفح ثم اختيار إضافة إلى الشاشة الرئيسية أو تثبيت التطبيق."
+);
+
 }
+
 }
 
 loadData();
+
 </script>
 </body>
 </html>
