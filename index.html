@@ -215,16 +215,45 @@ function dir(d){if(d==null||!Number.isFinite(Number(d)))return"—";const i=Math
 function windClass(v){return v==null||!Number.isFinite(Number(v))?"wna":v<12?"w0":v<25?"w1":v<40?"w2":v<55?"w3":"w4"}
 function fmt(v,n=0){return v==null||!Number.isFinite(Number(v))?"—":Number(v).toFixed(n)}
 function setStatus(t){$("status").textContent=t}
-function renderCurrent(){if(!forecast)return;let f=forecast.hourly,m=marine&&marine.hourly?marine.hourly:{};const now=Date.now()/1000;let i=0;for(let j=0;j<f.time.length;j++){if(Math.abs(new Date(f.time[j]).getTime()/1000-now)<Math.abs(new Date(f.time[i]).getTime()/1000-now))i=j}
-$("windNow").innerHTML='<span class="wind '+windClass(f.wind_speed_10m[i])+'">'+fmt(speed(f.wind_speed_10m[i]))+" "+speedUnit()+'</span>';$("windDir").textContent="الاتجاه "+dir(f.wind_direction_10m[i]);
-$("tempNow").textContent=fmt(f.temperature_2m[i],1)+"°";$("pressureNow").textContent=fmt(f.surface_pressure[i])+" hPa";
-const mi=marineIndex(f.time[i]);$("waveNow").textContent=fmt(mi>=0?wave(m.wave_height[mi]):null,1)+" "+($("waveUnit").value==="ft"?"قدم":"م");$("wavePeriod").textContent="الفترة "+fmt(mi>=0?m.wave_period[mi]:null,1)+" ث";
+function renderCurrent(){
+ if(!forecast||!forecast.hourly)return;
+ const f=forecast.hourly,m=marine&&marine.hourly?marine.hourly:{};
+ const now=Date.now()/1000;let i=0;
+ if(Array.isArray(f.time)&&f.time.length){for(let j=0;j<f.time.length;j++){if(Math.abs(new Date(f.time[j]).getTime()/1000-now)<Math.abs(new Date(f.time[i]).getTime()/1000-now))i=j}}
+ const wind=Array.isArray(f.wind_speed_10m)?f.wind_speed_10m[i]:null;
+ $("windNow").innerHTML='<span class="wind '+windClass(wind)+'">'+fmt(speed(wind))+" "+speedUnit()+'</span>';
+ $("windDir").textContent="الاتجاه "+dir(Array.isArray(f.wind_direction_10m)?f.wind_direction_10m[i]:null);
+ $("tempNow").textContent=fmt(Array.isArray(f.temperature_2m)?f.temperature_2m[i]:null,1)+"°";
+ $("pressureNow").textContent=fmt(Array.isArray(f.surface_pressure)?f.surface_pressure[i]:null)+" hPa";
+ const mi=marineIndex(f.time[i]);
+ const wh=mi>=0&&Array.isArray(m.wave_height)?m.wave_height[mi]:null;
+ const wp=mi>=0&&Array.isArray(m.wave_period)?m.wave_period[mi]:null;
+ $("waveNow").textContent=fmt(wave(wh),1)+" "+($("waveUnit").value==="ft"?"قدم":"م");
+ $("wavePeriod").textContent="الفترة "+fmt(wp,1)+" ث";
 }
 function marineIndex(time){return marine&&marine.hourly&&Array.isArray(marine.hourly.time)?marine.hourly.time.indexOf(time):-1}
-function renderWeek(){if(!forecast)return;let f=forecast.hourly,m=marine&&marine.hourly?marine.hourly:{},days={};for(let i=0;i<f.time.length;i++){let d=f.time[i].slice(0,10);if(!days[d])days[d]=[];if(days[d].length<24)days[d].push(i)}
-const chosenHours=["01:00","04:00","07:00","10:00","13:00","16:00","19:00","22:00"];let html="";Object.keys(days).slice(0,7).forEach((d,di)=>{const indexes=chosenHours.map(h=>days[d].find(i=>f.time[i].slice(11,16)===h)).filter(i=>i!==undefined);let label=new Date(d+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد خلال 24 ساعة</span></div><div class="table-wrap"><table><thead><tr><th>الساعة</th><th>سرعة الرياح</th><th>اتجاه الرياح</th><th>الضغط الجوي</th><th>حرارة الهواء</th><th>ارتفاع الموج</th><th>المد والجزر</th></tr></thead><tbody>';
-indexes.forEach(i=>{let w=f.wind_speed_10m[i],mi=marineIndex(f.time[i]),h=mi>=0?m.wave_height[mi]:null,p=mi>=0?m.wave_period[mi]:null;html+='<tr><td>'+f.time[i].slice(11,16)+'</td><td><span class="wind '+windClass(w)+'">'+fmt(speed(w))+' '+speedUnit()+'</span></td><td>'+dir(f.wind_direction_10m[i])+'</td><td>'+fmt(f.surface_pressure[i])+' hPa</td><td>'+fmt(f.temperature_2m[i],1)+'°</td><td>'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+(p!=null?'<small class="wave-period">الفترة '+fmt(p,1)+' ث</small>':'')+'</td><td>غير متاح حالياً</td></tr>'});html+="</tbody></table></div></article>"});
-$("weekly").innerHTML=html||'<div class="empty">لا توجد بيانات أسبوعية متاحة حالياً.</div>'}
+function renderWeek(){
+ if(!forecast||!forecast.hourly||!Array.isArray(forecast.hourly.time)){ $("weekly").innerHTML='<div class="empty">بيانات النشرة غير متاحة حالياً.</div>';return; }
+ const f=forecast.hourly,m=marine&&marine.hourly?marine.hourly:{},days={};
+ for(let i=0;i<f.time.length;i++){const d=String(f.time[i]).slice(0,10);if(!days[d])days[d]=[];days[d].push(i)}
+ const chosenHours=["01:00","04:00","07:00","10:00","13:00","16:00","19:00","22:00"];
+ let html="";
+ Object.keys(days).slice(0,7).forEach((d,di)=>{
+  const indexes=chosenHours.map(h=>days[d].find(i=>String(f.time[i]).slice(11,16)===h)).filter(i=>i!==undefined);
+  const rows=indexes.length?indexes:days[d].filter((_,n)=>n%3===1).slice(0,8);
+  const label=new Date(d+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});
+  html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · '+rows.length+' مواعيد</span></div><div class="table-wrap"><table><thead><tr><th>الساعة</th><th>سرعة الرياح</th><th>اتجاه الرياح</th><th>الضغط الجوي</th><th>حرارة الهواء</th><th>ارتفاع الموج</th><th>المد والجزر</th></tr></thead><tbody>';
+  rows.forEach(i=>{
+   const w=Array.isArray(f.wind_speed_10m)?f.wind_speed_10m[i]:null;
+   const mi=marineIndex(f.time[i]);
+   const h=mi>=0&&Array.isArray(m.wave_height)?m.wave_height[mi]:null;
+   const p=mi>=0&&Array.isArray(m.wave_period)?m.wave_period[mi]:null;
+   html+='<tr><td>'+String(f.time[i]).slice(11,16)+'</td><td><span class="wind '+windClass(w)+'">'+fmt(speed(w))+' '+speedUnit()+'</span></td><td>'+dir(Array.isArray(f.wind_direction_10m)?f.wind_direction_10m[i]:null)+'</td><td>'+fmt(Array.isArray(f.surface_pressure)?f.surface_pressure[i]:null)+' hPa</td><td>'+fmt(Array.isArray(f.temperature_2m)?f.temperature_2m[i]:null,1)+'°</td><td>'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+(p!=null?'<small class="wave-period">الفترة '+fmt(p,1)+' ث</small>':'')+'</td><td>غير متاح حالياً</td></tr>';
+  });
+  html+="</tbody></table></div></article>";
+ });
+ $("weekly").innerHTML=html||'<div class="empty">لم يُرجع مصدر الطقس ساعات أسبوعية قابلة للعرض. اضغط إعادة المحاولة.</div>';
+}
 function checkMarineAlerts(){if(!forecast||!marine||!("Notification"in window)||Notification.permission!=="granted")return;let prefs={},leadHours=2,vibration=false;try{prefs=JSON.parse(localStorage.getItem("nashra-alert-preferences")||"{}");leadHours=Math.max(1,Math.min(3,Number(localStorage.getItem("nashra-alert-lead-hours")||2)));vibration=localStorage.getItem("nashra-alert-vibration")==="true"}catch(e){}const f=forecast.hourly,m=marine.hourly,now=Date.now(),start=f.time.findIndex(t=>new Date(t).getTime()>=now-30*60*1000);if(start<0)return;const end=Math.min(f.time.length,start+leadHours+1);for(let i=start;i<end;i++){const time=f.time[i],mi=marineIndex(time),hour=time.slice(11,16),day=time.slice(0,10);const checks=[{id:0,label:"رياح قوية",value:f.wind_speed_10m[i],unit:"كم/س",ok:v=>v>=40},{id:1,label:"أمواج عالية",value:mi>=0?m.wave_height[mi]:null,unit:"م",ok:v=>v>=2.5},{id:2,label:"أمطار غزيرة",value:Array.isArray(f.precipitation)?f.precipitation[i]:null,unit:"مم/ساعة",ok:v=>v>=10}];for(const a of checks){if(!prefs[a.id]||a.value==null||!Number.isFinite(Number(a.value))||!a.ok(Number(a.value)))continue;const key="nashra-alert-sent-"+selected+"-"+a.id+"-"+day;if(localStorage.getItem(key))continue;const lead=Math.max(0,Math.round((new Date(time).getTime()-now)/3600000));const body=a.label+" متوقعة في "+zones[selected].name+" عند "+hour+"؛ القيمة "+Number(a.value).toFixed(1)+" "+a.unit+"؛ خلال نحو "+lead+" ساعة. تنبيه آلي استرشادي.";const options={body,icon:"./icon.svg",tag:key,data:{url:"./"}};if(vibration)options.vibrate=[200,100,200];navigator.serviceWorker.ready.then(reg=>reg.showNotification("النشرة البحرية – "+a.label,options)).catch(()=>{});localStorage.setItem(key,"1");}}}
 async function load(){
  const z=zones[selected];
@@ -254,7 +283,7 @@ async function load(){
    marine={hourly:{time:wf.hourly.time,wave_height:wf.hourly.time.map(()=>null),wave_period:wf.hourly.time.map(()=>null),wave_direction:wf.hourly.time.map(()=>null)}};
   }
   localStorage.setItem(cachedKey+"-"+selected,JSON.stringify({zone:selected,forecast,marine,saved:Date.now()}));
-  renderCurrent();renderWeek();checkMarineAlerts();
+  try{renderCurrent();renderWeek();}catch(renderError){$("weekly").innerHTML='<div class="empty">وصلت البيانات لكن تعذّر عرضها: '+String(renderError.message||renderError)+'</div>';throw renderError;}checkMarineAlerts();
   $("updated").textContent="آخر تحديث "+new Date().toLocaleTimeString("ar-TN",{hour:"2-digit",minute:"2-digit"});
   setStatus(marineAvailable?"تم جلب بيانات الطقس والأمواج بنجاح · توقعات آلية وليست قياسات ميدانية.":"تم جلب بيانات الطقس؛ "+marineError+"، لذلك تظهر الأمواج «غير متاح حالياً».");
  }catch(e){
