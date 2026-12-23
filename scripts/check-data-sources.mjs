@@ -15,18 +15,30 @@ const zones = [
 const finite = value => typeof value === "number" && Number.isFinite(value);
 let failed = 0;
 
+async function fetchWithRetry(url) {
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response;
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 1500));
+    }
+  }
+  throw lastError;
+}
+
 for (const [name, lat, lon] of zones) {
   const common = `latitude=${lat}&longitude=${lon}&forecast_days=7&timezone=Africa%2FTunis`;
   const weatherUrl = `https://api.open-meteo.com/v1/forecast?${common}&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m`;
   const marineUrl = `https://marine-api.open-meteo.com/v1/marine?${common}&cell_selection=sea&hourly=wave_height,wave_period,wave_direction`;
   try {
     const responses = await Promise.all([
-      fetch(weatherUrl, { signal: AbortSignal.timeout(30000) }),
-      fetch(marineUrl, { signal: AbortSignal.timeout(30000) })
+      fetchWithRetry(weatherUrl),
+      fetchWithRetry(marineUrl)
     ]);
-    if (!responses.every(response => response.ok)) {
-      throw new Error(`HTTP ${responses.map(response => response.status).join("/")}`);
-    }
     const [weather, marine] = await Promise.all(responses.map(response => response.json()));
     const w = weather.hourly, m = marine.hourly;
     if (!w?.time?.length || !m?.time?.length) throw new Error("مصفوفات الساعات غير موجودة");
