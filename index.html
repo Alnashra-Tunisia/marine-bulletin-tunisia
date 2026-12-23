@@ -297,6 +297,11 @@ body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#
 #alertsPage .alert-kind[data-level="wind"]{border-right-color:#E6B65C}
 #alertsPage .alert-kind input{width:19px;height:19px;margin:0;accent-color:#20A6A6}
 #alertsPage #enableAlertNotifications{width:100%;margin-top:8px}
+
+/* Mobile daily frame: use more of the phone's visible height. */
+@media(max-width:600px){
+ #bulletinPage .day{min-height:calc(100svh - 130px)}
+}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
