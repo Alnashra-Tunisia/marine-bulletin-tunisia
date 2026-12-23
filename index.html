@@ -302,6 +302,9 @@ body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#
 @media(max-width:600px){
  #bulletinPage .day{min-height:calc(100svh - 130px)}
 }
+
+/* Slightly taller daily bulletin frame on phones, keeping the bottom navigation visible. */
+@media(max-width:600px){#bulletinPage .day{min-height:calc(100svh - 70px)}}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
