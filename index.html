@@ -113,7 +113,7 @@ function renderMapMarkers(){
 async function loadMap(){
  if(!ensureMarineMap())return;
  setTimeout(()=>marineMap.invalidateSize(),120);
- if(mapData){renderMapMarkers();$("mapStatus").textContent="بيانات المناطق البحرية محفوظة لهذه الجلسة.";return}
+ if(mapData){renderMapMarkers();$("mapStatus").textContent="تُعرض البيانات المحفوظة مؤقتاً؛ جارٍ تحديثها من المصدر.";}
  try{const saved=localStorage.getItem("nashra-map-data-v1");if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed)&&parsed.length===zones.length)mapData=parsed}}catch(e){}
  if(mapData){mapHour=mapNearestIndex(mapData[0].times);$("mapHour").value=mapHour;renderMapMarkers();$("mapStatus").textContent="تعرض آخر بيانات خريطة محفوظة؛ جارٍ محاولة التحديث."; }
  if(mapLoading)return;
