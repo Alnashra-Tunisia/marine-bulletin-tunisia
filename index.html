@@ -587,6 +587,17 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
  color:#123B59 !important;
 }
 
+
+/* v25: align the mobile bulletin labels with the six actual data columns */
+@media(max-width:600px){
+ .day tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .day tbody td:nth-child(1):before{content:"الساعة"}
+ .day tbody td:nth-child(2):before{content:"الرياح والاتجاه"}
+ .day tbody td:nth-child(3):before{content:"حالة الطقس"}
+ .day tbody td:nth-child(4):before{content:"حرارة الهواء والضغط"}
+ .day tbody td:nth-child(5):before{content:"الأمواج والفترة والاتجاه"}
+ .day tbody td:nth-child(6):before{content:"المد والجزر"}
+}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
