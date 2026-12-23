@@ -36,8 +36,59 @@
 .day-title span{font-size:10px;text-align:left}
 .bulletin-guide{line-height:1.8}
 }
+
+/* Approved six-screen reference redesign */
+:root{--ocean:#073B66;--turq:#13AFC0;--ice:#EAF7FC;--sand:#F4C64E;--ink:#08395D;--muted:#52768C;--line:#B7D9E9}
+body{background:linear-gradient(180deg,#d7eff8,#f5fbff 42%,#dceff7);color:var(--ink)}
+.app{max-width:560px;background:#f4fbff;box-shadow:0 0 32px #06395d22;padding-bottom:86px}
+.hero{background:linear-gradient(145deg,#052e55,#075b88 58%,#12a9ba);border-radius:0 0 22px 22px;padding:13px 15px 15px;box-shadow:0 5px 18px #052e5540;border-bottom:3px solid var(--sand)}
+.brand h1{font-size:19px;text-shadow:0 2px 3px #001c35}.logo{border-radius:50%;border:2px solid #f4c64e;background:#fff;overflow:hidden}
+.topline{margin-top:12px}.select-wrap select{border:2px solid #9edbe8;border-radius:10px}
+.main{padding:12px}.section-head{margin:5px 0 11px}.section-head h2{font-size:18px;font-weight:900}
+#homePage{display:flex;flex-direction:column;gap:9px}
+#homePage .home-map-panel{order:1;margin:0;padding:10px;border:2px solid #9bcfe3;background:linear-gradient(160deg,#fff,#e7f7fc);box-shadow:0 4px 14px #073b661a}
+#homePage .grid{order:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#homePage>.notice{order:3;margin:0}
+#homePage .home-map-panel>.panel{margin:0;padding:8px;border:0;background:transparent}
+.marine-map{height:430px;border:2px solid #fff;box-shadow:inset 0 0 0 1px #83c6df,0 3px 12px #073b6625;border-radius:13px}
+.map-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.map-stat,.metric,.panel,.day{border:1px solid #a9d4e6;box-shadow:0 4px 13px #06395d13}
+.metric{border-radius:14px;min-height:88px;padding:10px;background:linear-gradient(145deg,#fff,#e7f5fb)}
+.metric.accent{background:linear-gradient(145deg,#d8f5f8,#bde9ee);border-color:#53bdca}
+.metric.waves{background:linear-gradient(145deg,#fff8df,#f5e6b5);border-color:#e6b64d}
+.metric .v{font-size:23px}
+.notice{border:1px solid #a9d4e6;background:#fff;border-radius:12px}
+.bottom{background:linear-gradient(180deg,#087a9d,#052f57);border-top:3px solid #f4c64e;padding-top:6px}
+.bottom-inner{max-width:560px}.nav{font-size:10px;color:#eaf7fc;min-width:55px}.nav i{font-size:21px}.nav.active{color:#ffd45d}
+.tab,.pill{border-radius:9px}.primary{background:linear-gradient(135deg,#087fa7,#06365f);border:1px solid #f4c64e;box-shadow:0 3px 8px #06395d30}
+.day{border-radius:13px;border:2px solid #9bcfe3}.day-title{background:linear-gradient(90deg,#07517e,#087fa7);color:#fff;border:0}.day-title b,.day-title span{color:#fff}
+th{background:#d5edf6;color:#06395f}td{border-color:#e0eff5}.day tbody tr:nth-child(even){background:#f0f9fc}
+#zonesPage .panel,#settingsPage .panel,#alertsPage .panel{border-radius:14px;background:linear-gradient(150deg,#fff,#eaf7fc);border:1px solid #a9d4e6}
+.zone-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #dcecf3}
+.zone-thumb{width:58px;height:48px;flex:0 0 58px;border-radius:9px;display:grid;place-items:center;color:white;font-size:25px;background:linear-gradient(145deg,#0b4e7a,#11a9bd 60%,#f2c34d);box-shadow:inset 0 0 0 1px #fff8}
+.zone-name{flex:1;text-align:right;border:0!important;background:transparent!important;font-weight:900;color:#073b66}
+#settingsPage label,#alertsPage label{display:block;padding:11px 5px;border-bottom:1px solid #dcecf3;font-weight:700}
+#settingsPage select,#alertsPage select{border:1px solid #9bcfe3;border-radius:9px;padding:8px;background:#fff;color:#073b66}
+#alertsPage input[type=checkbox]{accent-color:#0786a9;width:18px;height:18px;vertical-align:middle}
+.footer-note{background:#e1f1f7;color:#426b81;margin-top:12px}
+.splash-screen{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(ellipse at 50% 35%,#1486a8,#07517d 48%,#032b50);color:#fff}
+.splash-inner{width:min(420px,100%);padding:25px 18px;border:2px solid #e9bd48;border-radius:25px;background:linear-gradient(160deg,#ffffff18,#001e3b55);box-shadow:0 12px 35px #00182f88}
+.splash-logo{width:178px;height:178px;object-fit:contain;filter:drop-shadow(0 7px 8px #001d38aa);margin:0 auto 12px}
+.splash-screen h1{font-size:29px;line-height:1.5;margin:5px 0;color:#fff;text-shadow:0 3px 5px #001c35}
+.splash-screen h1 span{color:#ffd34e}.splash-screen p{font-size:14px;color:#e6f5fb;line-height:1.9}
+.splash-screen .primary{font-size:17px;padding:13px 35px;margin-top:13px}
+@media(max-width:600px){.app{width:100%}.marine-map{height:390px}.main{padding:10px}.day{margin:12px 0 20px}}
 </style></head>
-<body><div class="app">
+<body>
+<div id="splashScreen" class="splash-screen">
+ <div class="splash-inner">
+  <img class="splash-logo" src="icon.svg" alt="منارة وقارب وخريطة تونس وبوصلة">
+  <h1>النشرة البحرية <span>– تونس –</span></h1>
+  <p>كل ما تحتاجه عن حالة البحر والرياح على السواحل التونسية<br>في تطبيق واحد</p>
+  <button id="startApp" class="primary" type="button">الدخول إلى التطبيق</button>
+ </div>
+</div>
+<div class="app">
 <header class="hero">
 <div class="brand"><div class="logo" aria-hidden="true"><img src="icon.svg" alt=""></div><div><h1>النشرة البحرية – تونس</h1><p>متابعة أحوال البحر والرياح على السواحل التونسية</p></div></div>
 <div class="topline"><div><small>المنطقة البحرية</small><div style="font-weight:800;margin-top:4px" id="zoneTitle">الساحل الشمالي</div></div><div class="select-wrap"><select id="zoneSelect" aria-label="اختر المنطقة البحرية"></select></div></div>
@@ -100,7 +151,7 @@ sel.addEventListener("change",()=>{selected=Number(sel.value);load();});
 const directionSelect=$("directionFormat");directionSelect.value=localStorage.getItem("nashra-direction-format")||"cardinal";directionSelect.addEventListener("change",()=>{localStorage.setItem("nashra-direction-format",directionSelect.value);renderCurrent();renderWeek();if(marineMap)renderMapMarkers();});
 document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x===b));["homePage","bulletinPage","zonesPage","alertsPage","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.page));if(b.dataset.page==="zonesPage"){renderZones();renderFavs();}if(b.dataset.page==="alertsPage")renderAlerts();window.scrollTo({top:0,behavior:"smooth"})}));
 function getFav(){try{return JSON.parse(localStorage.getItem(favKey)||"[]")}catch(e){return[]}}
-function renderZones(){$("zoneList").innerHTML=zones.map((z,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #edf2f4"><button class="fav-btn" onclick="selectZone('+i+')" style="flex:1;text-align:right;border:0;font-weight:700">'+z.name+'</button><button class="fav-btn" aria-label="إضافة إلى المفضلة" onclick="toggleFav('+i+')">'+(getFav().includes(i)?"★":"☆")+'</button></div>').join("")}
+function renderZones(){$("zoneList").innerHTML=zones.map((z,i)=>'<div class="zone-row"><div class="zone-thumb" aria-hidden="true">🌊</div><button class="fav-btn zone-name" onclick="selectZone('+i+')">'+z.name+'</button><button class="fav-btn" aria-label="إضافة إلى المفضلة" onclick="toggleFav('+i+')">'+(getFav().includes(i)?"★":"☆")+'</button></div>').join("")}
 function selectZone(i){selected=i;sel.value=i;load();document.querySelector('.nav[data-page="homePage"]').click()}
 let marineMap=null,mapLayer=null,mapData=null,mapHour=0,mapLoading=false,mapSelected=0;
 function mapWindColor(v){return v==null?"#9aaeb7":v<12?"#16C653":v<25?"#FFDD00":v<40?"#FF8A00":v<55?"#F32727":"#A900E8"}
@@ -180,5 +231,8 @@ async function renderAlerts(){let saved={};try{saved=JSON.parse(localStorage.get
 try{const p=JSON.parse(localStorage.getItem("nashra-display-preferences")||"{}");if(p.wind)$("windUnit").value=p.wind;if(p.wave)$("waveUnit").value=p.wave}catch(e){}$("windUnit").addEventListener("change",()=>{localStorage.setItem("nashra-display-preferences",JSON.stringify({wind:$("windUnit").value,wave:$("waveUnit").value}));if(forecast&&marine){renderCurrent();renderWeek()}if(mapData)renderMapMarkers()});$("waveUnit").addEventListener("change",()=>{localStorage.setItem("nashra-display-preferences",JSON.stringify({wind:$("windUnit").value,wave:$("waveUnit").value}));if(forecast&&marine){renderCurrent();renderWeek()}if(mapData)renderMapMarkers()});
 $("mapHour").addEventListener("input",()=>{mapHour=Number($("mapHour").value);renderMapMarkers()});
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+const splashScreen=$("splashScreen");
+$("startApp").addEventListener("click",()=>{localStorage.setItem("nashra-welcome-seen","1");splashScreen.classList.add("hidden");});
+if(localStorage.getItem("nashra-welcome-seen")==="1")splashScreen.classList.add("hidden");
 load().then(()=>loadMap());
 </script></body></html>
