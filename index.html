@@ -172,7 +172,7 @@ body{background:linear-gradient(155deg,#cce8f2 0%,#eaf6fb 48%,#c8e4ef 100%)}
 
 /* Approved home: marine regions first; no map. */
 #homePage{min-height:calc(100svh - 185px);padding:12px;border:1px solid #9cc8da;border-radius:17px;background:linear-gradient(155deg,#d5edf6,#edf8fb 55%,#cce6f0)}#homePage .section-head{padding:10px 12px;margin:0 0 12px;border-radius:12px;background:linear-gradient(100deg,#073b66,#087b9d);border-bottom:3px solid #f4c64e}#homePage .section-head h2{color:#fff}#homePage .section-head .pill{background:#fff2c8;color:#073b66}#homePage .panel{margin:10px 0;background:linear-gradient(145deg,#fff,#eaf7fc);border:1px solid #a9d4e6;border-radius:14px;padding:12px}#homePage .zones-intro{font-size:13px;color:#315f78;line-height:1.8;margin:0 0 8px}#homePage .zone-row{display:flex;align-items:center;gap:9px;padding:9px 7px;border-radius:10px;margin:5px 0;background:linear-gradient(90deg,#eaf7fb,#d9eef5);border:1px solid #c0deea}#homePage .zone-thumb{width:48px;height:44px;flex:0 0 48px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:23px;background:linear-gradient(145deg,#0b4e7a,#11a9bd 60%,#f2c34d);border:1px solid #f4c64e}#homePage .zone-name{flex:1;text-align:right;border:0!important;background:transparent!important;font-weight:900;color:#073b66;font-size:14px;padding:8px 3px}#homePage .fav-btn:not(.zone-name){background:#fff2c8;border-color:#e2bb52;color:#684c00;padding:8px 11px}#homePage .panel h3{font-size:15px;color:#063b66;border-bottom:1px solid #9ccbdc;padding-bottom:8px;margin:0 0 8px}.app[data-page="homePage"] .topline{display:none}
-</style></head>
+</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script></head>
 <body>
 <div id="splashScreen" class="splash-screen">
  <div class="splash-inner">
@@ -188,7 +188,7 @@ body{background:linear-gradient(155deg,#cce8f2 0%,#eaf6fb 48%,#c8e4ef 100%)}
 <div class="status" id="status">جارٍ تجهيز النشرة…</div>
 </header>
 <main class="main">
-<section id="homePage"><div class="section-head"><h2>اختر المنطقة البحرية</h2><span class="pill">11 منطقة</span></div><div class="panel"><p class="zones-intro">اختر منطقتك البحرية لفتح النشرة الأسبوعية مباشرة، ويمكنك حفظ المناطق المفضلة بالنجمة.</p><div id="zoneList"></div></div><div class="panel"><h3>المناطق المفضلة</h3><div id="favoritesList"></div></div></section>
+<section id="homePage"><div class="section-head"><h2>اختر المنطقة البحرية</h2><span class="pill">11 منطقة</span></div><div class="panel home-map-panel"><h3>خريطة المناطق البحرية التونسية</h3><div id="marineMap" class="marine-map" role="application" aria-label="خريطة المناطق البحرية"></div><p class="map-note">اضغط على علامة المنطقة لفتح نشرتها الأسبوعية. الخريطة إرشادية وتحتاج إلى اتصال بالإنترنت.</p></div><div class="panel"><p class="zones-intro">اختر منطقتك البحرية لفتح النشرة الأسبوعية مباشرة، ويمكنك حفظ المناطق المفضلة بالنجمة.</p><div id="zoneList"></div></div><div class="panel"><h3>المناطق المفضلة</h3><div id="favoritesList"></div></div></section>
 <section id="bulletinPage" class="hidden"><div class="section-head"><h2>النشرة البحرية الأسبوعية</h2><small id="bulletinZoneName">—</small></div>
 <div class="legend"><span><i class="dot" style="background:var(--green)"></i>رياح ضعيفة</span><span><i class="dot" style="background:var(--yellow)"></i>متوسطة</span><span><i class="dot" style="background:var(--orange)"></i>قوية</span><span><i class="dot" style="background:var(--red)"></i>قوية جداً</span><span><i class="dot" style="background:var(--purple)"></i>شديدة</span></div>
 <div class="notice bulletin-guide"><strong>طريقة التصفح:</strong> كل قسم أدناه يمثل يوماً كاملاً من 24 ساعة. مرّر الشاشة إلى أعلى للانتقال إلى اليوم التالي، وواصل التمرير لمتابعة بقية الأسبوع.</div><div id="weekly"><div class="empty">سيتم عرض التوقعات هنا بعد جلب البيانات.</div></div></section>
@@ -316,8 +316,17 @@ async function load(){
 }
 
 const directionSelect=$("directionFormat");directionSelect.value=localStorage.getItem("nashra-direction-format")||"cardinal";directionSelect.addEventListener("change",()=>{localStorage.setItem("nashra-direction-format",directionSelect.value);renderCurrent();renderWeek();});
-function showPage(page){document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));["homePage","bulletinPage","alertsPage","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==page));document.querySelector(".app").dataset.page=page;if(page==="homePage"){renderZones();renderFavs()}if(page==="bulletinPage"&&!forecast){load()}if(page==="alertsPage")renderAlerts();window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function showPage(page){document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));["homePage","bulletinPage","alertsPage","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==page));document.querySelector(".app").dataset.page=page;if(page==="homePage"){renderZones();renderFavs();setTimeout(()=>{if(window.marineMapInstance)window.marineMapInstance.invalidateSize()},150)}if(page==="bulletinPage"&&!forecast){load()}if(page==="alertsPage")renderAlerts();window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function getFav(){try{return JSON.parse(localStorage.getItem(favKey)||"[]")}catch(e){return[]}}
+
+function initMarineMap(){
+ const el=$("marineMap");if(!el||!window.L||el.dataset.ready)return;
+ el.dataset.ready="1";
+ const map=L.map(el,{scrollWheelZoom:false}).setView([35.2,10.2],6);window.marineMapInstance=map;
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+ zones.forEach((z,i)=>{const marker=L.marker([z.lat,z.lon]).addTo(map);marker.bindTooltip(z.name,{direction:"top"});marker.on("click",()=>selectZone(i));});
+ setTimeout(()=>map.invalidateSize(),250);
+}
 function renderZones(){$("zoneList").innerHTML=zones.map((z,i)=>'<div class="zone-row"><div class="zone-thumb" aria-hidden="true">🌊</div><button class="fav-btn zone-name" onclick="selectZone('+i+')">'+z.name+'</button><button class="fav-btn" aria-label="إضافة إلى المفضلة" onclick="toggleFav('+i+')">'+(getFav().includes(i)?"★":"☆")+'</button></div>').join("")}
 function selectZone(i){selected=i;$("bulletinZoneName").textContent=zones[i].name;showPage("bulletinPage");load()}
 function toggleFav(i){let a=getFav();a=a.includes(i)?a.filter(x=>x!==i):[...a,i];localStorage.setItem(favKey,JSON.stringify(a));renderZones();renderFavs()}
@@ -330,5 +339,5 @@ if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serv
 const splashScreen=$("splashScreen");
 $("startApp").addEventListener("click",()=>{localStorage.setItem("nashra-welcome-seen","1");splashScreen.classList.add("hidden");});
 if(localStorage.getItem("nashra-welcome-seen")==="1")splashScreen.classList.add("hidden");
-renderZones();renderFavs();load();
+renderZones();renderFavs();initMarineMap();load();
 </script></body></html>
