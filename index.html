@@ -220,6 +220,20 @@ body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#
  #bulletinPage .day tbody td:before{content:none!important}
 }
 
+
+/* Mobile bulletin labels: override the older hidden pseudo-label rule. */
+@media(max-width:600px){
+ #bulletinPage .day tbody td:before{display:block!important}
+ #bulletinPage .day tbody td:nth-child(1):before{content:"الساعة"!important}
+ #bulletinPage .day tbody td:nth-child(2):before{content:"سرعة الرياح"!important}
+ #bulletinPage .day tbody td:nth-child(3):before{content:"اتجاه الرياح"!important}
+ #bulletinPage .day tbody td:nth-child(4):before{content:"الضغط الجوي"!important}
+ #bulletinPage .day tbody td:nth-child(5):before{content:"حرارة الهواء"!important}
+ #bulletinPage .day tbody td:nth-child(6):before{content:"ارتفاع الموج"!important}
+ #bulletinPage .day tbody td:nth-child(7):before{content:"فترة الموج"!important}
+ #bulletinPage .day tbody td:nth-child(8):before{content:"المد والجزر"!important}
+}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
