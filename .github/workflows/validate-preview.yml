@@ -1,0 +1,26 @@
+name: Validate marine bulletin preview
+
+on:
+  push:
+    branches:
+      - redesign/approved-marine-bulletin
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out preview branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Extract application script
+        run: |
+          node -e "const fs=require('fs'); const html=fs.readFileSync('index.html','utf8'); const match=html.match(/<script>([\s\S]*?)<\/script>/); if(!match) throw new Error('Application script tag not found'); fs.writeFileSync('/tmp/marine-bulletin.js',match[1]);"
+      - name: Validate JavaScript syntax
+        run: node --check /tmp/marine-bulletin.js
