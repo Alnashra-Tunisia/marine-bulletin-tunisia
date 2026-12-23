@@ -172,6 +172,24 @@ body{background:linear-gradient(155deg,#cce8f2 0%,#eaf6fb 48%,#c8e4ef 100%)}
 
 /* Approved home: marine regions first; no map. */
 #homePage{min-height:calc(100svh - 185px);padding:12px;border:1px solid #9cc8da;border-radius:17px;background:linear-gradient(155deg,#d5edf6,#edf8fb 55%,#cce6f0)}#homePage .section-head{padding:10px 12px;margin:0 0 12px;border-radius:12px;background:linear-gradient(100deg,#073b66,#087b9d);border-bottom:3px solid #f4c64e}#homePage .section-head h2{color:#fff}#homePage .section-head .pill{background:#fff2c8;color:#073b66}#homePage .panel{margin:10px 0;background:linear-gradient(145deg,#fff,#eaf7fc);border:1px solid #a9d4e6;border-radius:14px;padding:12px}#homePage .zones-intro{font-size:13px;color:#315f78;line-height:1.8;margin:0 0 8px}#homePage .zone-row{display:flex;align-items:center;gap:9px;padding:9px 7px;border-radius:10px;margin:5px 0;background:linear-gradient(90deg,#eaf7fb,#d9eef5);border:1px solid #c0deea}#homePage .zone-thumb{width:48px;height:44px;flex:0 0 48px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:23px;background:linear-gradient(145deg,#0b4e7a,#11a9bd 60%,#f2c34d);border:1px solid #f4c64e}#homePage .zone-name{flex:1;text-align:right;border:0!important;background:transparent!important;font-weight:900;color:#073b66;font-size:14px;padding:8px 3px}#homePage .fav-btn:not(.zone-name){background:#fff2c8;border-color:#e2bb52;color:#684c00;padding:8px 11px}#homePage .panel h3{font-size:15px;color:#063b66;border-bottom:1px solid #9ccbdc;padding-bottom:8px;margin:0 0 8px}.app[data-page="homePage"] .topline{display:none}
+
+/* Final approved palette lock: keep all screens on the agreed Tunisia marine colors. */
+:root{--ocean:#123B59;--turq:#20A6A6;--ice:#E6F0F4;--sand:#E6B65C;--ink:#123B59;--muted:#587786;--line:#C5D9E2}
+body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#E6F0F4 100%)}
+.hero{background:linear-gradient(145deg,#123B59 0%,#185B73 55%,#20A6A6 100%);border-bottom:3px solid #E6B65C}
+.logo{border:2px solid #E6B65C;background:#fff}
+#homePage .section-head{background:linear-gradient(100deg,#123B59,#20A6A6);border-bottom:3px solid #E6B65C}
+#homePage .section-head h2{color:#fff}
+#homePage .zone-name{color:#123B59}
+#homePage .zone-thumb{background:linear-gradient(145deg,#123B59,#20A6A6 70%,#E6B65C);border-color:#E6B65C}
+#homePage .fav-btn:not(.zone-name){background:#fff8e8;border-color:#E6B65C;color:#684c00}
+.day-title{background:linear-gradient(90deg,#123B59,#20A6A6);border-bottom:2px solid #E6B65C}
+.day-title b,.day-title span{color:#fff}
+.bottom{background:linear-gradient(180deg,#185B73,#123B59);border-top:3px solid #E6B65C}
+.nav{color:#E6F0F4}
+.nav.active{color:#E6B65C}
+.primary{background:linear-gradient(135deg,#20A6A6,#123B59)}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
