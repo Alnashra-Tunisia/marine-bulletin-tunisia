@@ -385,6 +385,43 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
  #bulletinPage .day{background:linear-gradient(155deg,#123B59,#185B73 52%,#20A6A6)!important}
 }
 
+
+/* Palette harmonized with the original marine-bulletin reference image.
+   Color-only overrides: preserve all existing layout, sizing and page backgrounds. */
+:root{
+ --ocean:#063D5A;--turq:#087F9B;--ice:#D8F0FC;--sand:#FFC928;
+ --ink:#063D5A;--muted:#37677F;--line:#9BCFE3;
+}
+.hero{background:linear-gradient(145deg,#063D5A 0%,#087F9B 58%,#20A6A6 100%)}
+.bottom{background:linear-gradient(180deg,#087F9B,#063D5A);border-top-color:#FFC928}
+.nav.active{color:#FFC928}
+#bulletinPage .section-head,
+#zonesPage .section-head,#settingsPage .section-head,#alertsPage .section-head{
+ background:linear-gradient(100deg,#063D5A,#087F9B);border-bottom-color:#FFC928
+}
+#bulletinPage .day{background:linear-gradient(160deg,#F5FBFF,#D8F0FC);border-color:#75BBD5}
+#bulletinPage .day-title{background:linear-gradient(95deg,#063D5A,#087F9B);border-bottom-color:#FFC928}
+#bulletinPage .day tbody tr:nth-child(odd){background:#D8F0FC}
+#bulletinPage .day tbody tr:nth-child(even){background:#BFE6F5}
+#bulletinPage .day tbody td{border-bottom-color:#A7D7E9;color:#063D5A}
+#bulletinPage .day tbody td:before{color:#37677F}
+#bulletinPage .day .wind.w0{background:#B9F0CC;color:#075B2B}
+#bulletinPage .day .wind.w1{background:#FFE78A;color:#654D00}
+#bulletinPage .day .wind.w2{background:#FFC18A;color:#793600}
+#bulletinPage .day .wind.w3{background:#FF9D9D;color:#850000}
+#bulletinPage .day .wind.w4{background:#D8B0F5;color:#4B0875}
+#homePage .metric{border-color:#8FC3D8}
+#homePage .metric:not(.accent):not(.waves){background:linear-gradient(145deg,#F5FBFF,#D8F0FC)}
+#homePage .metric.accent{background:linear-gradient(145deg,#BDECF0,#8ED8E4);border-color:#20A6A6}
+#homePage .metric.waves{background:linear-gradient(145deg,#FFF7D9,#FFE69A);border-color:#FFC928}
+#zonesPage .panel,#settingsPage .panel,#alertsPage .panel{
+ background:linear-gradient(145deg,#F5FBFF,#D8F0FC);border-color:#9BCFE3
+}
+#zonesPage .zone-row{background:linear-gradient(90deg,#F5FBFF,#D8F0FC);border-color:#B7DDEA}
+#zonesPage .zone-thumb{background:linear-gradient(145deg,#063D5A,#087F9B 65%,#20A6A6);border-color:#FFC928}
+#settingsPage label,#alertsPage label{background:#E8F6FC;color:#063D5A}
+#settingsPage select,#alertsPage select{border-color:#75BBD5;color:#063D5A}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
