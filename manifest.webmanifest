@@ -9,5 +9,5 @@
   "background_color": "#E6F0F4",
   "theme_color": "#123B59",
   "description": "النشرة البحرية اليومية والأسبوعية للمناطق البحرية التونسية",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
 }
