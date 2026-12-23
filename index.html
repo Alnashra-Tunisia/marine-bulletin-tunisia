@@ -78,6 +78,67 @@ th{background:#d5edf6;color:#06395f}td{border-color:#e0eff5}.day tbody tr:nth-ch
 .splash-screen h1 span{color:#ffd34e}.splash-screen p{font-size:14px;color:#e6f5fb;line-height:1.9}
 .splash-screen .primary{font-size:17px;padding:13px 35px;margin-top:13px}
 @media(max-width:600px){.app{width:100%}.marine-map{height:390px}.main{padding:10px}.day{margin:12px 0 20px}}
+
+/* Full-screen reading pass: page surfaces, not just colored headings. */
+html,body{min-height:100%;background:#dceef6}
+body{background:linear-gradient(155deg,#cce8f2 0%,#eaf6fb 48%,#c8e4ef 100%)}
+.app{min-height:100svh;background:linear-gradient(180deg,#e9f6fb,#d9edf5);padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.main{min-height:calc(100svh - 190px);padding:10px;background:linear-gradient(160deg,#e5f3f8,#d5eaf3 60%,#eaf6fa)}
+#bulletinPage,#zonesPage,#settingsPage,#alertsPage{min-height:calc(100svh - 205px);padding:12px;border:1px solid #9cc8da;border-radius:17px;background:linear-gradient(155deg,#d5edf6 0%,#eaf7fb 55%,#cce6f0 100%);box-shadow:inset 0 1px 0 #ffffff,0 5px 16px #073b6618}
+#bulletinPage .section-head,#zonesPage .section-head,#settingsPage .section-head,#alertsPage .section-head{padding:10px 12px;margin:-12px -12px 12px;border-radius:15px 15px 9px 9px;background:linear-gradient(100deg,#073b66,#087b9d);border-bottom:3px solid #f4c64e}
+#bulletinPage .section-head h2,#zonesPage .section-head h2,#settingsPage .section-head h2,#alertsPage .section-head h2{color:#fff}
+#bulletinPage .section-head small{color:#e4f5fb}
+#bulletinPage .legend{padding:8px 9px;border-radius:10px;background:#c4e3ef;color:#164d6c}
+.bulletin-guide{background:linear-gradient(120deg,#d3edf5,#eaf7fb);color:#164d6c;border-color:#8fc3d8}
+#bulletinPage .day{margin:10px 0 16px;min-height:calc(100svh - 235px);background:linear-gradient(160deg,#eaf7fb,#d5edf5);border:2px solid #79b9d2;box-shadow:0 5px 18px #073b6620}
+.day-title{min-height:42px;background:linear-gradient(95deg,#06365f,#087fa7);border-bottom:2px solid #f4c64e}
+.day-title b,.day-title span{color:#fff}
+#zonesPage .panel,#settingsPage .panel,#alertsPage .panel{background:linear-gradient(145deg,#eaf7fb,#cfe8f2);border:1px solid #8dbfd3;box-shadow:0 4px 12px #073b6618}
+#zonesPage .panel h3,#settingsPage .panel h3,#alertsPage .panel h3{color:#063b66;border-bottom:1px solid #9ccbdc;padding-bottom:8px}
+#zonesPage .zone-row{background:linear-gradient(90deg,#eaf7fb,#d9eef5);padding:9px 7px;border-radius:10px;margin:5px 0;border:1px solid #c0deea}
+#zonesPage .zone-thumb{border:1px solid #f4c64e}
+#zonesPage .fav-btn:not(.zone-name){background:#fff2c8;border-color:#e2bb52;color:#684c00}
+#settingsPage label,#alertsPage label{color:#104768;background:#e4f3f8;border-radius:9px;margin:5px 0;padding:10px}
+#settingsPage select,#alertsPage select{background:#fff;border:1px solid #75b5ce;color:#073b66;font-weight:700}
+#alertsPage .panel>p,#settingsPage .panel>p,#zonesPage .panel>p{color:#315f78!important;line-height:1.8}
+#homePage{min-height:calc(100svh - 205px);padding:10px;border-radius:17px;background:linear-gradient(155deg,#d5edf6,#edf8fb 55%,#cce6f0);border:1px solid #9cc8da}
+#homePage .section-head{padding:8px 10px;border-radius:10px;background:linear-gradient(100deg,#073b66,#087b9d);border-bottom:2px solid #f4c64e}
+#homePage .section-head h2,#homePage .section-head small{color:#fff}
+#homePage .home-map-panel{background:linear-gradient(145deg,#d5edf6,#edf8fb);border:1px solid #8fc3d8}
+#homePage .home-map-panel>.section-head{background:transparent;border:0;padding:0}
+#homePage .home-map-panel>.section-head h2{color:#073b66}
+#homePage .home-map-panel>.panel{background:linear-gradient(150deg,#dff1f7,#c9e5ef);border:1px solid #a5d0df}
+#homePage .metric{background:linear-gradient(145deg,#f0f9fc,#cfe9f2);border-color:#8fc3d8}
+#homePage .metric.accent{background:linear-gradient(145deg,#c5edf0,#a9dfe4)}
+#homePage .metric.waves{background:linear-gradient(145deg,#fff3ce,#f1dda0)}
+#homePage>.notice{background:linear-gradient(120deg,#eaf7fb,#cfe8f2);color:#315f78}
+.marine-map{height:clamp(300px,43svh,470px);background:#b9dce9}
+.bottom{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+@media(max-width:600px){
+ .app{max-width:none}
+ .main{padding:8px;min-height:calc(100svh - 170px)}
+ #bulletinPage,#zonesPage,#settingsPage,#alertsPage,#homePage{min-height:calc(100svh - 180px);padding:9px}
+ #bulletinPage .section-head,#zonesPage .section-head,#settingsPage .section-head,#alertsPage .section-head{margin:-9px -9px 9px}
+ #bulletinPage .legend{font-size:9px;gap:6px}
+ #bulletinPage .bulletin-guide{font-size:10px;padding:7px 9px;margin:7px 0;line-height:1.5}
+ #bulletinPage .day{min-height:calc(100svh - 205px);margin:7px 0 12px;border-radius:11px}
+ #bulletinPage .day .table-wrap{overflow-x:auto;overflow-y:hidden;padding:0}
+ #bulletinPage .day table{display:table;width:100%;min-width:650px;table-layout:auto;font-size:10px}
+ #bulletinPage .day thead{display:none}
+ #bulletinPage .day tbody{display:table-row-group}
+ #bulletinPage .day tbody tr{display:table-row;height:21px;min-height:0;padding:0;border:0}
+ #bulletinPage .day tbody tr:nth-child(odd){background:#e7f4f9}
+ #bulletinPage .day tbody tr:nth-child(even){background:#d5eaf2}
+ #bulletinPage .day tbody td{display:table-cell;padding:2px 5px;height:21px;min-width:0;white-space:nowrap;overflow-wrap:normal;font-size:10px;line-height:1.15;border-bottom:1px solid #c3dfe9}
+ #bulletinPage .day tbody td:before{content:none!important;display:none}
+ #bulletinPage .day .wind{font-size:9px;padding:2px 4px;min-width:0}
+ #bulletinPage .day-title{min-height:37px;padding:8px 10px}
+ #bulletinPage .day-title b{font-size:12px}
+ #bulletinPage .day-title span{font-size:9px}
+ #homePage .marine-map{height:clamp(280px,42svh,430px)}
+ #zonesPage .panel,#settingsPage .panel,#alertsPage .panel{padding:11px;margin:8px 0}
+}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
