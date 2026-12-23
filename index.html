@@ -305,6 +305,29 @@ body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#
 
 /* Slightly taller daily bulletin frame on phones, keeping the bottom navigation visible. */
 @media(max-width:600px){#bulletinPage .day{height:calc(100svh - 155px);min-height:calc(100svh - 155px)}}
+
+/* Bulletin palette vividness pass: align with the approved home-screen sea colors. */
+#bulletinPage .day{
+ background:linear-gradient(145deg,#e4f8fc 0%,#c9edf5 55%,#b9e5ef 100%);
+ border-color:#20A6A6;
+ box-shadow:0 6px 20px #073b6628,inset 0 1px 0 #fff;
+}
+#bulletinPage .day-title{
+ background:linear-gradient(100deg,#123B59 0%,#087FA7 55%,#20A6A6 100%);
+ border-bottom:3px solid #E6B65C;
+}
+#bulletinPage .day tbody tr:nth-child(odd){background:#E8F8FC}
+#bulletinPage .day tbody tr:nth-child(even){background:#CDEEF5}
+#bulletinPage .day tbody td{border-left-color:#A9DCE8}
+#bulletinPage .day thead th{
+ background:linear-gradient(180deg,#20A6A6 0%,#087FA7 100%);
+ color:#fff;border-left:1px solid #70C8D2;
+}
+#bulletinPage .time-value{background:#123B59;color:#fff;border:1px solid #20A6A6}
+#bulletinPage .wind-detail,#bulletinPage .air-pressure,#bulletinPage .wave-detail,#bulletinPage .weather-detail{color:#123B59}
+#bulletinPage .bulletin-guide{background:linear-gradient(110deg,#D5F1F5,#BFE8F0);border-color:#20A6A6;color:#123B59}
+#bulletinPage .legend{background:linear-gradient(110deg,#BFE8F0,#DDF5F8);color:#123B59}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
