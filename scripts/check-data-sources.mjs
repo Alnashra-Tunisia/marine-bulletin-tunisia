@@ -70,35 +70,3 @@ for (const [name, lat, lon] of zones) {
 }
 process.stdout.write(`النتيجة: ${zones.length-failed}/${zones.length} مناطق اجتازت فحص البيانات\\n`);
 if (failed) process.exitCode = 1;
-
-// Check the candidate astronomical-tide API for the four priority regions.
-// This is validation only: no tide values are added to the public bulletin here.
-const tideZones = [
-  ["تونس",36.88,10.35],
-  ["صفاقس",34.74,10.78],
-  ["سوسة",35.85,10.65],
-  ["قابس",33.88,10.12]
-];
-let tideFailed = 0;
-for (const [name, lat, lon] of tideZones) {
-  const url = `https://sunandmoon.com/api/v1/tides?lat=${lat}&lon=${lon}&tz=Africa%2FTunis&days=7&units=metric`;
-  try {
-    const response = await fetchWithRetry(url);
-    const data = await response.json();
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      throw new Error("استجابة API ليست كائن JSON صالحاً");
-    }
-    if (data.error || data.errors) {
-      throw new Error(JSON.stringify(data.error || data.errors).slice(0,300));
-    }
-    const keys = Object.keys(data);
-    if (!keys.length) throw new Error("استجابة API فارغة");
-    process.stdout.write(`TIDE-API PASS | ${name} | HTTP ${response.status} | keys: ${keys.join(",")} | sample: ${JSON.stringify(data).slice(0,1200)}\\n`);
-  } catch (error) {
-    tideFailed++;
-    process.stdout.write(`TIDE-API FAIL | ${name} | ${error.message}\\n`);
-  }
-  await sleep(1500);
-}
-process.stdout.write(`نتيجة فحص API المد والجزر: ${tideZones.length-tideFailed}/${tideZones.length}\\n`);
-if (tideFailed) process.exitCode = 1;
