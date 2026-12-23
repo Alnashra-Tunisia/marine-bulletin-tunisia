@@ -132,11 +132,11 @@ async function loadMap(){
     const marineTimes=new Map(mf.hourly.time.map((t,j)=>[t,j]));
     const times=wf.hourly.time,mi=times.map(t=>marineTimes.has(t)?marineTimes.get(t):-1);
     result[i]={times,wind:times.map((t,j)=>wf.hourly.wind_speed_10m[j]),direction:times.map((t,j)=>wf.hourly.wind_direction_10m[j]),temp:times.map((t,j)=>wf.hourly.temperature_2m[j]),wave:mi.map(j=>j>=0?mf.hourly.wave_height[j]:null)};
-   }catch(e){errors++;result[i]={times:Array.from({length:24},(_,j)=>new Date(Date.now()+j*3600000).toISOString()),wind:[],direction:[],temp:[],wave:[]}}
+   }catch(e){errors++;result[i]={times:Array.from({length:24},(_,j)=>new Date(Date.now()+j*3600000).toISOString()),wind:Array(24).fill(null),direction:Array(24).fill(null),temp:Array(24).fill(null),wave:Array(24).fill(null)}}
   }
  }
  await Promise.all([worker(),worker(),worker()]);
- if(result.every((d,i)=>d&&d.wind.length&&d.wave.length)){
+ if(result.every(d=>d&&d.times&&d.times.length)){
   mapData=result;mapHour=mapNearestIndex(mapData[0].times);$("mapHour").value=mapHour;
   try{localStorage.setItem("nashra-map-data-v1",JSON.stringify(mapData))}catch(e){}
   renderMapMarkers();$("mapStatus").textContent=errors?"اكتمل التحديث مع تعذر جلب بيانات بعض المناطق؛ ستظهر القيم غير المتاحة بشرطة.":"تم تحديث بيانات الرياح والأمواج للمناطق الإحدى عشرة.";
