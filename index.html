@@ -598,7 +598,7 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
  .day tbody td:nth-child(5):before{content:"الأمواج والفترة والاتجاه"}
  .day tbody td:nth-child(6):before{content:"المد والجزر"}
 }
-</style></head>
+\n/* Tide visibility: red forecast frame, green flood arrow, red ebb arrow. */\n#bulletinPage .tide-day-summary{background:linear-gradient(110deg,#b91f2b,#e3343f);border:2px solid #991b25;border-radius:10px;margin:7px 8px;padding:9px 7px;color:#fff;box-shadow:0 3px 9px #8f172433}\n#bulletinPage .tide-day-summary span{white-space:normal}\n#bulletinPage .tide-day-summary .tide-summary-high,#bulletinPage .tide-day-summary .tide-summary-low{display:inline-block;background:#fff;border-radius:7px;padding:5px 7px;font-weight:900}\n#bulletinPage .tide-day-summary .tide-summary-high{color:#087b36}\n#bulletinPage .tide-day-summary .tide-summary-low{color:#c51f2b}\n#bulletinPage .tide-day-summary .tide-summary-source{color:#fff;font-weight:800}\n#bulletinPage .tide-day-summary small{display:block;width:100%;color:#fff;font-weight:800;font-size:10px}\n#bulletinPage .tide-phase{display:block;font-size:14px;line-height:1.35;font-weight:1000;letter-spacing:.1px}\n#bulletinPage .tide-phase.tide-flood{color:#087b36;text-shadow:0 1px 0 #fff}\n#bulletinPage .tide-phase.tide-ebb{color:#d21f2b;text-shadow:0 1px 0 #fff}\n#bulletinPage .tide-next{display:block;font-size:10px;font-weight:800;line-height:1.4}\n#bulletinPage .tide-next-high{color:#087b36}\n#bulletinPage .tide-next-low{color:#c51f2b}\n</style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
  <div class="splash-inner">
@@ -679,7 +679,9 @@ function tideCell(dateTime){
  const rising=previous?previous.type==="low":(next?next.type==="high":!!tideData.rising);
  const phase=rising?"↑ مدّ":"↓ جزر";
  const nextLabel=next?(next.type==="high"?"المد العالي ":"الجزر المنخفض ")+tideClock(next):"";
- return '<span class="tide-phase">'+phase+'</span><span class="tide-next">'+(next?"التالي: "+nextLabel:"")+'</span>';
+ const phaseClass=rising?"tide-flood":"tide-ebb";
+ const nextClass=next?(next.type==="high"?"tide-next-high":"tide-next-low"):"";
+ return '<span class="tide-phase '+phaseClass+'">'+phase+'</span><span class="tide-next '+nextClass+'">'+(next?"التالي: "+nextLabel:"")+"</span>";
 }
 async function fetchTidesForZone(zoneIndex){
  if(!tideRegionIndices.includes(zoneIndex))return null;
@@ -700,7 +702,7 @@ function renderWeek(){
  Object.keys(days).slice(0,7).forEach((d,di)=>{
   const rows=chosenHours.map(hour=>({hour,index:days[d].find(i=>String(f.time[i]).slice(11,16)===hour)}));
   const label=new Date(d+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});
-  const tideEvents=tideEventsForDate(d);const highEvent=tideEvents.find(e=>e.type==="high");const lowEvent=tideEvents.find(e=>e.type==="low");const tideSummary=tideData?'<div class="tide-day-summary"><span>▲ المد العالي: '+(highEvent?tideClock(highEvent):"—")+'</span><span>▼ الجزر المنخفض: '+(lowEvent?tideClock(lowEvent):"—")+'</span><span>المصدر: Sun &amp; Moon · نموذج فلكي</span><small>توقع فلكي وليس قياساً ميدانياً</small></div>':"";
+  const tideEvents=tideEventsForDate(d);const highEvent=tideEvents.find(e=>e.type==="high");const lowEvent=tideEvents.find(e=>e.type==="low");const tideSummary=tideData?'<div class="tide-day-summary"><span class="tide-summary-high">▲ المد العالي: '+(highEvent?tideClock(highEvent):"—")+'</span><span class="tide-summary-low">▼ الجزر المنخفض: '+(lowEvent?tideClock(lowEvent):"—")+'</span><span class="tide-summary-source">المصدر: Sun &amp; Moon · نموذج فلكي</span><small>توقع فلكي وليس قياساً ميدانياً</small></div>':"";
   html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد ثابتة</span></div>'+tideSummary+'<div class="table-wrap"><table><thead><tr><th>الساعة</th><th>الرياح</th><th>الطقس</th><th>الهواء</th><th>الأمواج</th><th>المد والجزر</th></tr></thead><tbody>';
   rows.forEach(row=>{
    const i=row.index;
