@@ -14,17 +14,25 @@ const zones = [
 
 const finite = value => typeof value === "number" && Number.isFinite(value);
 let failed = 0;
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function fetchWithRetry(url) {
   let lastError;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= 5; attempt++) {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+      if (response.status === 429 || response.status >= 500) {
+        const retryAfter = Number(response.headers.get("retry-after"));
+        const delay = Number.isFinite(retryAfter) && retryAfter > 0
+          ? Math.min(retryAfter * 1000, 60000)
+          : Math.min(attempt * 10000, 50000);
+        throw Object.assign(new Error(`HTTP ${response.status}`), { retryDelay: delay });
+      }
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response;
     } catch (error) {
       lastError = error;
-      if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 1500));
+      if (attempt < 5) await sleep(error.retryDelay || attempt * 3000);
     }
   }
   throw lastError;
@@ -35,11 +43,12 @@ for (const [name, lat, lon] of zones) {
   const weatherUrl = `https://api.open-meteo.com/v1/forecast?${common}&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m`;
   const marineUrl = `https://marine-api.open-meteo.com/v1/marine?${common}&cell_selection=sea&hourly=wave_height,wave_period,wave_direction`;
   try {
-    const responses = await Promise.all([
-      fetchWithRetry(weatherUrl),
-      fetchWithRetry(marineUrl)
-    ]);
-    const [weather, marine] = await Promise.all(responses.map(response => response.json()));
+    // Keep requests sequential to avoid bursts against the free public API.
+    const weatherResponse = await fetchWithRetry(weatherUrl);
+    const weather = await weatherResponse.json();
+    await sleep(1200);
+    const marineResponse = await fetchWithRetry(marineUrl);
+    const marine = await marineResponse.json();
     const w = weather.hourly, m = marine.hourly;
     if (!w?.time?.length || !m?.time?.length) throw new Error("مصفوفات الساعات غير موجودة");
     for (const field of ["temperature_2m","surface_pressure","wind_speed_10m","wind_direction_10m"]) {
@@ -51,11 +60,12 @@ for (const [name, lat, lon] of zones) {
     const marineTimes = new Set(m.time);
     const overlap = w.time.filter(time => marineTimes.has(time)).length;
     if (overlap < 100) throw new Error(`تطابق الساعات قليل: ${overlap}`);
-    process.stdout.write(`PASS | ${name} | طقس ${w.time.length} ساعة | بحر ${m.time.length} ساعة | متطابقة ${overlap}\n`);
+    process.stdout.write(`PASS | ${name} | طقس ${w.time.length} ساعة | بحر ${m.time.length} ساعة | متطابقة ${overlap}\\n`);
   } catch (error) {
     failed++;
-    process.stdout.write(`FAIL | ${name} | ${error.message}\n`);
+    process.stdout.write(`FAIL | ${name} | ${error.message}\\n`);
   }
+  await sleep(1200);
 }
-process.stdout.write(`النتيجة: ${zones.length-failed}/${zones.length} مناطق اجتازت فحص البيانات\n`);
+process.stdout.write(`النتيجة: ${zones.length-failed}/${zones.length} مناطق اجتازت فحص البيانات\\n`);
 if (failed) process.exitCode = 1;
