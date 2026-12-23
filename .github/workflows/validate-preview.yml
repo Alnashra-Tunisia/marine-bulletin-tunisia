@@ -38,7 +38,7 @@ jobs:
           for (const time of times) if (!html.includes(time)) fail('bulletin time missing: ' + time);
           if (!html.includes('حرارة الهواء')) fail('air temperature must be labelled clearly');
           if (!html.includes('غير متاح حالياً')) fail('unavailable tide-data fallback is missing');
-          for (const token of ['fetchTidesForZone','tideEventsForDate','tideCell','Sun &amp; Moon','توقع فلكي وليس قياساً ميدانياً']) if (!html.includes(token)) fail('astronomical tide display requirement missing: ' + token);
+          for (const token of ['fetchTidesForZone','tideEventsForDate','tideCell','Sun &amp; Moon','نموذج فلكي','توقع فلكي وليس قياساً ميدانياً','timeZone:"Africa/Tunis"','dateTime+"+01:00"']) if (!html.includes(token)) fail('astronomical tide display requirement missing: ' + token);
           if (/<(?:div|section|aside)[^>]+(?:marine-map|home-map-panel)/i.test(html)) fail('unapproved map markup is present');
           if (/unpkg\.com\/leaflet|leaflet\.js/i.test(html)) fail('external Leaflet dependency is still present');
           console.log('UI contract passed: 12 regions, 8 daily times, approved palette, no map, explicit air temperature and tide fallback.');
@@ -66,7 +66,7 @@ jobs:
           }
           const cacheVersion = sw.match(/const CACHE=['"]([^'"]+)['"]/);
           if (!cacheVersion) fail('cache name declaration was not found');
-          if (cacheVersion[1] !== 'nashra-tunisia-v29') fail('expected cache v4, found ' + cacheVersion[1]);
+          if (cacheVersion[1] !== 'nashra-tunisia-v30') fail('expected cache v4, found ' + cacheVersion[1]);
           for (const token of ['self.skipWaiting()', 'self.clients.claim()', 'caches.delete(k)']) {
             if (!sw.includes(token)) fail('service worker lifecycle code is missing: ' + token);
           }
