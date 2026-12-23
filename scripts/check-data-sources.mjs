@@ -31,9 +31,11 @@ for (const [name, lat, lon] of zones) {
     const w = weather.hourly, m = marine.hourly;
     if (!w?.time?.length || !m?.time?.length) throw new Error("مصفوفات الساعات غير موجودة");
     for (const field of ["temperature_2m","surface_pressure","wind_speed_10m","wind_direction_10m"]) {
-      if (!Array.isArray(w[field]) || !w[field].some(finite)) throw new Error(`لا توجد قيم صالحة: ${field}`);
+      if (!Array.isArray(w[field]) || w[field].length !== w.time.length || !w[field].some(finite)) throw new Error(`بيانات غير مكتملة أو بلا قيم صالحة: ${field}`);
     }
-    if (!Array.isArray(m.wave_height) || !m.wave_height.some(finite)) throw new Error("لا توجد قيم ارتفاع أمواج صالحة");
+    for (const field of ["wave_height","wave_period","wave_direction"]) {
+      if (!Array.isArray(m[field]) || m[field].length !== m.time.length || !m[field].some(finite)) throw new Error(`بيانات بحرية غير مكتملة أو بلا قيم صالحة: ${field}`);
+    }
     const marineTimes = new Set(m.time);
     const overlap = w.time.filter(time => marineTimes.has(time)).length;
     if (overlap < 100) throw new Error(`تطابق الساعات قليل: ${overlap}`);
