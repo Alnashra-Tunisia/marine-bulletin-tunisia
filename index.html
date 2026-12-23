@@ -234,6 +234,13 @@ body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#
  #bulletinPage .day tbody td:nth-child(8):before{content:"المد والجزر"!important}
 }
 
+/* Real in-cell labels on phones; no pseudo-elements. */
+@media(max-width:600px){
+ #bulletinPage .day tbody td:before{content:none!important;display:none!important}
+ #bulletinPage .day tbody td .cell-label{display:block!important;font-size:9px;font-weight:800;color:#315f78;line-height:1.2;text-align:center;white-space:normal}
+ #bulletinPage .day tbody td .cell-value{display:block!important;text-align:center}
+}
+@media(min-width:601px){#bulletinPage .day tbody td .cell-label{display:none!important}}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
@@ -313,7 +320,7 @@ function renderWeek(){
    const mi=i!==undefined?marineIndex(f.time[i]):-1;
    const h=mi>=0&&Array.isArray(m.wave_height)?m.wave_height[mi]:null;
    const p=mi>=0&&Array.isArray(m.wave_period)?m.wave_period[mi]:null;
-   html+='<tr><td>'+row.hour+'</td><td><span class="wind '+windClass(w)+'">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit())+'</span></td><td>'+ (i===undefined?"غير متاح":dir(direction))+'</td><td>'+fmt(pressure)+' hPa</td><td>'+fmt(temperature,1)+'°</td><td>'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</td><td>'+fmt(p,1)+' ث</td><td>غير متاح حالياً</td></tr>';
+   html+='<tr><td><span class="cell-label">الساعة</span><span class="cell-value">'+row.hour+'</span></td><td><span class="cell-label">سرعة الرياح</span><span class="cell-value"><span class="wind '+windClass(w)+'">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit())+'</span></span></td><td><span class="cell-label">اتجاه الرياح</span><span class="cell-value">'+(i===undefined?"غير متاح":dir(direction))+'</span></td><td><span class="cell-label">الضغط الجوي</span><span class="cell-value">'+fmt(pressure)+' hPa</span></td><td><span class="cell-label">حرارة الهواء</span><span class="cell-value">'+fmt(temperature,1)+'°</span></td><td><span class="cell-label">ارتفاع الموج</span><span class="cell-value">'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</span></td><td><span class="cell-label">فترة الموج</span><span class="cell-value">'+fmt(p,1)+' ث</span></td><td><span class="cell-label">المد والجزر</span><span class="cell-value">غير متاح حالياً</span></td></tr>';
   });
   html+="</tbody></table></div></article>";
  });
