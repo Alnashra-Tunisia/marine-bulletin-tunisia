@@ -66,7 +66,7 @@ jobs:
           }
           const cacheVersion = sw.match(/const CACHE=['"]([^'"]+)['"]/);
           if (!cacheVersion) fail('cache name declaration was not found');
-          if (cacheVersion[1] !== 'nashra-tunisia-v36') fail('expected cache v4, found ' + cacheVersion[1]);
+          if (cacheVersion[1] !== 'nashra-tunisia-v37') fail('expected cache v4, found ' + cacheVersion[1]);
           for (const token of ['self.skipWaiting()', 'self.clients.claim()', 'caches.delete(k)']) {
             if (!sw.includes(token)) fail('service worker lifecycle code is missing: ' + token);
           }
