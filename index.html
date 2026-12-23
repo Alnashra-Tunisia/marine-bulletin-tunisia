@@ -476,6 +476,54 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 #settingsPage label,#alertsPage label{border-bottom-color:#55B9D8!important}
 #settingsPage select,#alertsPage select{border-color:#55B9D8!important}
 
+
+/* v18: night-aware weather symbol, red air temperature, deeper sky-blue non-bulletin pages. */
+#bulletinPage .day .air-temp{
+ background:#F6B2B2!important;
+ color:#A31616!important;
+ border:1px solid #D94A4A!important;
+ box-shadow:0 1px 3px #7F1D1D20!important;
+}
+#bulletinPage .day tbody td .air-temp{color:#A31616!important}
+#homePage,#zonesPage,#favoritesPage,#alertsPage,#settingsPage{
+ background:linear-gradient(150deg,#168CB5 0%,#087FA7 100%)!important;
+ border-color:#25B8D8!important;
+ color:#fff!important;
+}
+#homePage .panel,#zonesPage .panel,#favoritesPage .panel,#alertsPage .panel,#settingsPage .panel,
+#homePage .metric,#homePage .metric.accent,#homePage .metric.waves,
+#zonesPage .zone-row,#favoritesPage .favorite-row{
+ background:linear-gradient(145deg,#35A9CB 0%,#238FB8 100%)!important;
+ border-color:#65C8E2!important;
+ color:#fff!important;
+}
+#homePage .panel h3,#homePage .panel p,#homePage .panel small,#homePage .panel b,
+#homePage .metric .k,#homePage .metric .v,#homePage .metric .sub,
+#zonesPage .panel h3,#zonesPage .panel p,#zonesPage .zone-name,
+#favoritesPage .favorite-row button,#settingsPage .panel h3,#settingsPage label,
+#alertsPage .panel h3,#alertsPage label{
+ color:#fff!important;
+}
+#settingsPage label,#alertsPage label{
+ background:linear-gradient(100deg,#238FB8,#187FA9)!important;
+ border-color:#65C8E2!important;
+}
+#settingsPage select,#alertsPage select{
+ background:#EAF8FD!important;
+ color:#063D5A!important;
+ border-color:#65C8E2!important;
+}
+#homePage .fav-btn:not(.zone-name),#zonesPage .fav-btn:not(.zone-name){
+ background:#D8F3FC!important;
+ color:#063D5A!important;
+ border-color:#65C8E2!important;
+}
+#zonesPage .zone-thumb{
+ background:linear-gradient(145deg,#063D5A,#087F9B 70%,#25B8D8)!important;
+ border-color:#65C8E2!important;
+}
+#favoritesPage .empty{background:#D8F3FC!important;color:#063D5A!important}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
@@ -559,7 +607,7 @@ function renderWeek(){
    const h=mi>=0&&Array.isArray(m.wave_height)?m.wave_height[mi]:null;
    const p=mi>=0&&Array.isArray(m.wave_period)?m.wave_period[mi]:null;
    const wd=mi>=0&&Array.isArray(m.wave_direction)?m.wave_direction[mi]:null;
-   const weather=rain==null?"—":Number(rain)>=1?"🌧️":Number(rain)>0?"🌦️":"☀️";
+   const hourNumber=Number(String(row.hour).slice(0,2));const isNight=hourNumber>=19||hourNumber<6;const weather=rain==null?"—":Number(rain)>=1?"🌧️":Number(rain)>0?"🌦️":(isNight?"🌙":"☀️");
    const windArrow=direction==null?"":'<span class="wind-direction" style="transform:rotate('+Number(direction)+'deg)">↑</span>';
    html+='<tr><td><span class="cell-value time-value">'+row.hour+'</span></td><td><span class="wind '+windClass(w)+'">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit())+'</span><span class="wind-detail">'+windArrow+' '+(i===undefined?"—":dir(direction))+'</span></td><td><span class="weather-icon">'+weather+'</span><span class="weather-detail">'+(rain!=null&&Number(rain)>0?fmt(rain,1)+" مم":"")+'</span></td><td><span class="air-temp">'+fmt(temperature,1)+'°</span><span class="air-pressure">'+fmt(pressure)+' hPa</span></td><td><span class="wave-height">'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</span><span class="wave-detail">'+(wd==null?"":Math.round(Number(wd))+"°")+" · "+fmt(p,1)+" ث"+'</span></td><td><span class="tide-unavailable">غير متاح حالياً</span></td></tr>';
   });
