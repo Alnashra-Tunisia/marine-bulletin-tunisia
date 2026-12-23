@@ -241,6 +241,28 @@ body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#
  #bulletinPage .day tbody td .cell-value{display:block!important;text-align:center}
 }
 @media(min-width:601px){#bulletinPage .day tbody td .cell-label{display:none!important}}
+
+/* Six clear marine columns, inspired by the user's reference layout. */
+@media(max-width:600px){
+ #bulletinPage .day{min-height:calc(100svh - 205px);display:flex;flex-direction:column}
+ #bulletinPage .day .table-wrap{flex:1;display:flex;overflow:visible;padding:0}
+ #bulletinPage .day table{display:flex;flex:1;flex-direction:column;width:100%;min-width:0;height:100%;table-layout:fixed;font-size:10px}
+ #bulletinPage .day thead{display:block!important}
+ #bulletinPage .day thead tr{display:grid;grid-template-columns:10% 19% 10% 17% 22% 22%;width:100%;background:#d9edf5}
+ #bulletinPage .day thead th{display:flex;align-items:center;justify-content:center;min-width:0;padding:7px 1px;font-size:9px;white-space:normal;line-height:1.2;border-left:1px solid #c3dfe9}
+ #bulletinPage .day tbody{display:flex!important;flex:1;flex-direction:column;width:100%}
+ #bulletinPage .day tbody tr{display:grid!important;grid-template-columns:10% 19% 10% 17% 22% 22%;flex:1;min-height:43px;width:100%;padding:0;gap:0;border-bottom:1px solid #c3dfe9}
+ #bulletinPage .day tbody td{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:3px 1px;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:9px;line-height:1.2;border-left:1px solid #e0eff5}
+ #bulletinPage .day tbody td:before,#bulletinPage .day tbody td .cell-label{display:none!important;content:none!important}
+ #bulletinPage .day .wind{font-size:9px;min-width:0;padding:3px 2px;white-space:normal}
+ #bulletinPage .time-value{font-weight:800;background:#e4f3f8;border-radius:12px;padding:3px 2px;white-space:nowrap}
+ #bulletinPage .wind-detail,#bulletinPage .air-pressure,#bulletinPage .wave-detail,#bulletinPage .weather-detail{font-size:8px;color:#315f78;line-height:1.25}
+ #bulletinPage .wind-direction{display:inline-block;font-size:16px;font-weight:900;line-height:1;transform-origin:center}
+ #bulletinPage .weather-icon{font-size:17px;line-height:1.1}
+ #bulletinPage .air-temp{font-size:13px;font-weight:900;background:#ffe36a;color:#263746;padding:2px 3px;border-radius:2px;white-space:nowrap}
+ #bulletinPage .wave-height{font-size:11px;font-weight:800;white-space:nowrap}
+ #bulletinPage .tide-unavailable{font-size:8px;color:#587786;line-height:1.35}
+}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
@@ -310,22 +332,27 @@ function renderWeek(){
  Object.keys(days).slice(0,7).forEach((d,di)=>{
   const rows=chosenHours.map(hour=>({hour,index:days[d].find(i=>String(f.time[i]).slice(11,16)===hour)}));
   const label=new Date(d+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});
-  html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد ثابتة</span></div><div class="table-wrap"><table><thead><tr><th>الساعة</th><th>سرعة الرياح</th><th>اتجاه الرياح</th><th>الضغط الجوي</th><th>حرارة الهواء</th><th>ارتفاع الموج</th><th>فترة الموج</th><th>المد والجزر</th></tr></thead><tbody>';
+  html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد ثابتة</span></div><div class="table-wrap"><table><thead><tr><th>الساعة</th><th>الرياح</th><th>الطقس</th><th>الهواء</th><th>الأمواج</th><th>المد والجزر</th></tr></thead><tbody>';
   rows.forEach(row=>{
    const i=row.index;
    const w=i!==undefined&&Array.isArray(f.wind_speed_10m)?f.wind_speed_10m[i]:null;
    const direction=i!==undefined&&Array.isArray(f.wind_direction_10m)?f.wind_direction_10m[i]:null;
    const pressure=i!==undefined?(Array.isArray(f.surface_pressure)&&f.surface_pressure[i]!=null?f.surface_pressure[i]:(Array.isArray(f.pressure_msl)?f.pressure_msl[i]:null)):null;
    const temperature=i!==undefined&&Array.isArray(f.temperature_2m)?f.temperature_2m[i]:null;
+   const rain=i!==undefined&&Array.isArray(f.precipitation)?f.precipitation[i]:null;
    const mi=i!==undefined?marineIndex(f.time[i]):-1;
    const h=mi>=0&&Array.isArray(m.wave_height)?m.wave_height[mi]:null;
    const p=mi>=0&&Array.isArray(m.wave_period)?m.wave_period[mi]:null;
-   html+='<tr><td><span class="cell-label">الساعة</span><span class="cell-value">'+row.hour+'</span></td><td><span class="cell-label">سرعة الرياح</span><span class="cell-value"><span class="wind '+windClass(w)+'">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit())+'</span></span></td><td><span class="cell-label">اتجاه الرياح</span><span class="cell-value">'+(i===undefined?"غير متاح":dir(direction))+'</span></td><td><span class="cell-label">الضغط الجوي</span><span class="cell-value">'+fmt(pressure)+' hPa</span></td><td><span class="cell-label">حرارة الهواء</span><span class="cell-value">'+fmt(temperature,1)+'°</span></td><td><span class="cell-label">ارتفاع الموج</span><span class="cell-value">'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</span></td><td><span class="cell-label">فترة الموج</span><span class="cell-value">'+fmt(p,1)+' ث</span></td><td><span class="cell-label">المد والجزر</span><span class="cell-value">غير متاح حالياً</span></td></tr>';
+   const wd=mi>=0&&Array.isArray(m.wave_direction)?m.wave_direction[mi]:null;
+   const weather=rain==null?"—":Number(rain)>=1?"🌧️":Number(rain)>0?"🌦️":"☀️";
+   const windArrow=direction==null?"":'<span class="wind-direction" style="transform:rotate('+Number(direction)+'deg)">↑</span>';
+   html+='<tr><td><span class="cell-value time-value">'+row.hour+'</span></td><td><span class="wind '+windClass(w)+'">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit())+'</span><span class="wind-detail">'+windArrow+' '+(i===undefined?"—":dir(direction))+'</span></td><td><span class="weather-icon">'+weather+'</span><span class="weather-detail">'+(rain!=null&&Number(rain)>0?fmt(rain,1)+" مم":"")+'</span></td><td><span class="air-temp">'+fmt(temperature,1)+'°</span><span class="air-pressure">'+fmt(pressure)+' hPa</span></td><td><span class="wave-height">'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</span><span class="wave-detail">'+(wd==null?"":Math.round(Number(wd))+"°")+" · "+fmt(p,1)+" ث"+'</span></td><td><span class="tide-unavailable">غير متاح حالياً</span></td></tr>';
   });
   html+="</tbody></table></div></article>";
  });
  $("weekly").innerHTML=html||'<div class="empty">لم يُرجع مصدر الطقس أياماً قابلة للعرض. اضغط إعادة المحاولة.</div>';
-}function checkMarineAlerts(){if(!forecast||!marine||!("Notification"in window)||Notification.permission!=="granted")return;let prefs={},leadHours=2,vibration=false;try{prefs=JSON.parse(localStorage.getItem("nashra-alert-preferences")||"{}");leadHours=Math.max(1,Math.min(3,Number(localStorage.getItem("nashra-alert-lead-hours")||2)));vibration=localStorage.getItem("nashra-alert-vibration")==="true"}catch(e){}const f=forecast.hourly,m=marine.hourly,now=Date.now(),start=f.time.findIndex(t=>new Date(t).getTime()>=now-30*60*1000);if(start<0)return;const end=Math.min(f.time.length,start+leadHours+1);for(let i=start;i<end;i++){const time=f.time[i],mi=marineIndex(time),hour=time.slice(11,16),day=time.slice(0,10);const checks=[{id:0,label:"رياح قوية",value:f.wind_speed_10m[i],unit:"كم/س",ok:v=>v>=40},{id:1,label:"أمواج عالية",value:mi>=0?m.wave_height[mi]:null,unit:"م",ok:v=>v>=2.5},{id:2,label:"أمطار غزيرة",value:Array.isArray(f.precipitation)?f.precipitation[i]:null,unit:"مم/ساعة",ok:v=>v>=10}];for(const a of checks){if(!prefs[a.id]||a.value==null||!Number.isFinite(Number(a.value))||!a.ok(Number(a.value)))continue;const key="nashra-alert-sent-"+selected+"-"+a.id+"-"+day;if(localStorage.getItem(key))continue;const lead=Math.max(0,Math.round((new Date(time).getTime()-now)/3600000));const body=a.label+" متوقعة في "+zones[selected].name+" عند "+hour+"؛ القيمة "+Number(a.value).toFixed(1)+" "+a.unit+"؛ خلال نحو "+lead+" ساعة. تنبيه آلي استرشادي.";const options={body,icon:"./icon.svg",tag:key,data:{url:"./"}};if(vibration)options.vibrate=[200,100,200];navigator.serviceWorker.ready.then(reg=>reg.showNotification("النشرة البحرية – "+a.label,options)).catch(()=>{});localStorage.setItem(key,"1");}}}
+}
+function checkMarineAlerts(){if(!forecast||!marine||!("Notification"in window)||Notification.permission!=="granted")return;let prefs={},leadHours=2,vibration=false;try{prefs=JSON.parse(localStorage.getItem("nashra-alert-preferences")||"{}");leadHours=Math.max(1,Math.min(3,Number(localStorage.getItem("nashra-alert-lead-hours")||2)));vibration=localStorage.getItem("nashra-alert-vibration")==="true"}catch(e){}const f=forecast.hourly,m=marine.hourly,now=Date.now(),start=f.time.findIndex(t=>new Date(t).getTime()>=now-30*60*1000);if(start<0)return;const end=Math.min(f.time.length,start+leadHours+1);for(let i=start;i<end;i++){const time=f.time[i],mi=marineIndex(time),hour=time.slice(11,16),day=time.slice(0,10);const checks=[{id:0,label:"رياح قوية",value:f.wind_speed_10m[i],unit:"كم/س",ok:v=>v>=40},{id:1,label:"أمواج عالية",value:mi>=0?m.wave_height[mi]:null,unit:"م",ok:v=>v>=2.5},{id:2,label:"أمطار غزيرة",value:Array.isArray(f.precipitation)?f.precipitation[i]:null,unit:"مم/ساعة",ok:v=>v>=10}];for(const a of checks){if(!prefs[a.id]||a.value==null||!Number.isFinite(Number(a.value))||!a.ok(Number(a.value)))continue;const key="nashra-alert-sent-"+selected+"-"+a.id+"-"+day;if(localStorage.getItem(key))continue;const lead=Math.max(0,Math.round((new Date(time).getTime()-now)/3600000));const body=a.label+" متوقعة في "+zones[selected].name+" عند "+hour+"؛ القيمة "+Number(a.value).toFixed(1)+" "+a.unit+"؛ خلال نحو "+lead+" ساعة. تنبيه آلي استرشادي.";const options={body,icon:"./icon.svg",tag:key,data:{url:"./"}};if(vibration)options.vibrate=[200,100,200];navigator.serviceWorker.ready.then(reg=>reg.showNotification("النشرة البحرية – "+a.label,options)).catch(()=>{});localStorage.setItem(key,"1");}}}
 async function fetchWithTimeout(url,ms=15000){
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),ms);
