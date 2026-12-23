@@ -147,9 +147,9 @@ body{background:linear-gradient(155deg,#cce8f2 0%,#eaf6fb 48%,#c8e4ef 100%)}
 #bulletinPage .day .table-wrap{flex:1;display:flex;align-items:stretch;overflow:visible;padding:0}
 #bulletinPage .day table{min-width:0;width:100%;table-layout:fixed}
 #bulletinPage .day tbody{display:block;width:100%}
-#bulletinPage .day tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;padding:6px 7px;min-height:0;border-bottom:1px solid #b9dce9}
-#bulletinPage .day tbody td{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:5px;padding:4px 3px;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.35;border:0}
-#bulletinPage .day tbody td:before{font-size:11px;font-weight:800;color:#315f78;flex:0 0 auto}
+#bulletinPage .day tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 5px;padding:5px 6px;min-height:0;border-bottom:1px solid #b9dce9}
+#bulletinPage .day tbody td{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:3px 1px;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:11px;line-height:1.25;border:0}
+#bulletinPage .day tbody td:before{font-size:9px;font-weight:800;color:#315f78;flex:0 0 auto}
 #bulletinPage .day tbody td:nth-child(1):before{content:"الساعة"}
 #bulletinPage .day tbody td:nth-child(2):before{content:"سرعة الرياح"}
 #bulletinPage .day tbody td:nth-child(3):before{content:"الاتجاه"}
@@ -168,7 +168,7 @@ body{background:linear-gradient(155deg,#cce8f2 0%,#eaf6fb 48%,#c8e4ef 100%)}
 #settingsPage,#alertsPage{min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:flex-start}
 #settingsPage .panel,#alertsPage .panel{margin:6px 0;padding:10px}
 #settingsPage label,#alertsPage label{padding:7px 8px;margin:3px 0;font-size:13px}
-@media(max-width:600px){#bulletinPage .day{min-height:calc(100svh - 225px)}#bulletinPage .day tbody td{font-size:11px}#bulletinPage .day tbody td:before{font-size:10px}#homePage .marine-map{height:clamp(390px,66svh,700px)}}
+@media(max-width:600px){#bulletinPage .day{min-height:calc(100svh - 225px)}#bulletinPage .day tbody td{font-size:10px}#bulletinPage .day tbody td:before{font-size:9px}#homePage .marine-map{height:clamp(390px,66svh,700px)}}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
