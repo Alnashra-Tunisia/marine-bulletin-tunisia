@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#123B59"><meta name="description" content="النشرة البحرية – تونس: متابعة الرياح والأمواج وأحوال البحر على المناطق البحرية التونسية.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
 <title>النشرة البحرية – تونس</title>
 <style>
 :root{--ocean:#123B59;--turq:#20A6A6;--ice:#E6F0F4;--sand:#E6B65C;--ink:#123B59;--muted:#587786;--white:#fff;--line:#C5D9E2;--green:#16C653;--yellow:#FFDD00;--orange:#FF8A00;--red:#F32727;--purple:#A900E8}
@@ -169,6 +169,9 @@ body{background:linear-gradient(155deg,#cce8f2 0%,#eaf6fb 48%,#c8e4ef 100%)}
 #settingsPage .panel,#alertsPage .panel{margin:6px 0;padding:10px}
 #settingsPage label,#alertsPage label{padding:7px 8px;margin:3px 0;font-size:13px}
 @media(max-width:600px){#bulletinPage .day{min-height:calc(100svh - 225px)}#bulletinPage .day tbody td{font-size:10px}#bulletinPage .day tbody td:before{font-size:9px}#homePage .marine-map{height:clamp(390px,66svh,700px)}}
+
+/* Approved home: marine regions first; no map. */
+#homePage{display:block!important;min-height:calc(100svh - 185px);padding:12px;border:1px solid #9cc8da;border-radius:17px;background:linear-gradient(155deg,#d5edf6,#edf8fb 55%,#cce6f0)}#homePage .section-head{padding:10px 12px;margin:0 0 12px;border-radius:12px;background:linear-gradient(100deg,#073b66,#087b9d);border-bottom:3px solid #f4c64e}#homePage .section-head h2{color:#fff}#homePage .section-head .pill{background:#fff2c8;color:#073b66}#homePage .panel{margin:10px 0;background:linear-gradient(145deg,#fff,#eaf7fc);border:1px solid #a9d4e6;border-radius:14px;padding:12px}#homePage .zones-intro{font-size:13px;color:#315f78;line-height:1.8;margin:0 0 8px}#homePage .zone-row{display:flex;align-items:center;gap:9px;padding:9px 7px;border-radius:10px;margin:5px 0;background:linear-gradient(90deg,#eaf7fb,#d9eef5);border:1px solid #c0deea}#homePage .zone-thumb{width:48px;height:44px;flex:0 0 48px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:23px;background:linear-gradient(145deg,#0b4e7a,#11a9bd 60%,#f2c34d);border:1px solid #f4c64e}#homePage .zone-name{flex:1;text-align:right;border:0!important;background:transparent!important;font-weight:900;color:#073b66;font-size:14px;padding:8px 3px}#homePage .fav-btn:not(.zone-name){background:#fff2c8;border-color:#e2bb52;color:#684c00;padding:8px 11px}#homePage .panel h3{font-size:15px;color:#063b66;border-bottom:1px solid #9ccbdc;padding-bottom:8px;margin:0 0 8px}.app[data-page="homePage"] .topline{display:none}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
@@ -182,39 +185,29 @@ body{background:linear-gradient(155deg,#cce8f2 0%,#eaf6fb 48%,#c8e4ef 100%)}
 <div class="app" data-page="homePage">
 <header class="hero">
 <div class="brand"><div class="logo" aria-hidden="true"><img src="icon.svg" alt=""></div><div><h1>النشرة البحرية – تونس</h1><p>متابعة أحوال البحر والرياح على السواحل التونسية</p></div></div>
-<div class="topline"><div><small>المنطقة البحرية</small><div style="font-weight:800;margin-top:4px" id="zoneTitle">الساحل الشمالي</div></div><div class="select-wrap"><select id="zoneSelect" aria-label="اختر المنطقة البحرية"></select></div></div>
 <div class="status" id="status">جارٍ تجهيز النشرة…</div>
 </header>
 <main class="main">
-<section id="homePage">
-<div class="section-head"><h2>ملخص الحالة البحرية</h2><small id="updated">—</small></div>
-<div class="grid">
-<div class="metric accent"><div class="k">سرعة الرياح</div><div class="v" id="windNow">—</div><div class="sub" id="windDir">الاتجاه —</div></div>
-<div class="metric waves"><div class="k">ارتفاع الأمواج</div><div class="v" id="waveNow">—</div><div class="sub" id="wavePeriod">الفترة —</div></div>
-<div class="metric"><div class="k">حرارة الهواء</div><div class="v" id="tempNow">—</div><div class="sub">درجة حرارة الهواء قرب سطح الأرض</div></div>
-<div class="metric"><div class="k">الضغط الجوي</div><div class="v" id="pressureNow">—</div><div class="sub">هيكتوباسكال</div></div>
-</div>
-<div class="notice"><strong>المد والجزر:</strong> غير متاح حالياً لعدم توفر مصدر بيانات موثوق معتمد في هذه النسخة.</div>
-<div class="panel home-map-panel"><div class="section-head"><h2>الخريطة البحرية</h2><span class="pill">11 منطقة بحرية</span></div><div class="panel"><h3>حالة الرياح والأمواج على الساحل التونسي</h3><div id="marineMap" class="marine-map" aria-label="خريطة المناطق البحرية التونسية"></div><div class="map-tools"><span class="map-time" id="mapTimeLabel">—</span><input id="mapHour" type="range" min="0" max="23" value="0" step="1" aria-label="ساعة التوقعات"></div><div class="legend"><span><i class="dot" style="background:var(--green)"></i>ضعيفة</span><span><i class="dot" style="background:var(--yellow)"></i>متوسطة</span><span><i class="dot" style="background:var(--orange)"></i>قوية</span><span><i class="dot" style="background:var(--red)"></i>قوية جداً</span><span><i class="dot" style="background:var(--purple)"></i>شديدة</span></div><div id="mapSummary" class="map-summary"></div><div id="mapStatus" class="map-note">تُحمّل بيانات المناطق البحرية عند فتح الخريطة.</div><p class="map-note">الخريطة تحتاج إلى الإنترنت. خرائط الأساس © OpenStreetMap contributors؛ لا تُحمّل الخرائط مسبقاً للاستخدام دون اتصال.</p></div></div></section>
+<section id="homePage"><div class="section-head"><h2>اختر المنطقة البحرية</h2><span class="pill">11 منطقة</span></div><div class="panel"><p class="zones-intro">اختر منطقتك البحرية لفتح النشرة الأسبوعية مباشرة، ويمكنك حفظ المناطق المفضلة بالنجمة.</p><div id="zoneList"></div></div><div class="panel"><h3>المناطق المفضلة</h3><div id="favoritesList"></div></div></section>
 <section id="bulletinPage" class="hidden"><div class="section-head"><h2>النشرة البحرية الأسبوعية</h2><small id="bulletinZoneName">—</small></div>
 <div class="legend"><span><i class="dot" style="background:var(--green)"></i>رياح ضعيفة</span><span><i class="dot" style="background:var(--yellow)"></i>متوسطة</span><span><i class="dot" style="background:var(--orange)"></i>قوية</span><span><i class="dot" style="background:var(--red)"></i>قوية جداً</span><span><i class="dot" style="background:var(--purple)"></i>شديدة</span></div>
 <div class="notice bulletin-guide"><strong>طريقة التصفح:</strong> كل قسم أدناه يمثل يوماً كاملاً من 24 ساعة. مرّر الشاشة إلى أعلى للانتقال إلى اليوم التالي، وواصل التمرير لمتابعة بقية الأسبوع.</div><div id="weekly"><div class="empty">سيتم عرض التوقعات هنا بعد جلب البيانات.</div></div></section>
 
-<section id="zonesPage" class="hidden"><div class="section-head"><h2>المناطق البحرية</h2><span class="pill">11 منطقة</span></div><div class="panel"><p style="font-size:13px;color:#587786">اختر المنطقة البحرية لعرض نشرتها، واضغط النجمة لإضافتها إلى المفضلة.</p><div id="zoneList"></div></div><div class="panel"><h3>المناطق المفضلة</h3><div id="favoritesList"></div></div></section>
+
 <section id="alertsPage" class="hidden"><div class="section-head"><h2>التنبيهات البحرية</h2></div><div class="panel"><h3>إعداد التنبيهات</h3><p style="font-size:12px;color:#587786">اختر أنواع التنبيهات ومدة التحذير المسبق. يجري الفحص عند فتح التطبيق وتحديث النشرة فقط؛ هذه حدود استرشادية وليست إنذاراً رسمياً.</p><label style="display:block;padding:10px 0;font-weight:700">مدة التحذير المسبق　<select id="alertLeadHours"><option value="1">قبل ساعة</option><option value="2">قبل ساعتين</option><option value="3">قبل 3 ساعات</option></select></label><label style="display:block;padding:10px 0;border-top:1px solid #edf2f4"><input id="alertVibration" type="checkbox"> تفعيل الاهتزاز مع الإشعار (إذا كان الجهاز والمتصفح يدعمانه)</label><div id="alertPermission" style="font-size:12px;margin:8px 0;color:#587786" aria-live="polite"></div><button id="enableAlertNotifications" class="primary" type="button">تفعيل إشعارات الهاتف / اختبار</button><div id="alertOptions"></div><p style="font-size:11px;color:#587786">صوت الإشعار يخضع لإعدادات الهاتف والمتصفح. لا تعمل التنبيهات في الخلفية إذا كان التطبيق مغلقاً.</p></div></section>
 <section id="settingsPage" class="hidden"><div class="section-head"><h2>الإعدادات</h2></div><div class="panel"><h3>وحدات القياس</h3><label>وحدة سرعة الرياح　<select id="windUnit"><option value="kmh">كم/س</option><option value="kn">عقدة</option><option value="ms">م/ث</option></select></label><p style="font-size:11px;color:#587786">يتم تحويل سرعة الرياح المعروضة وفق اختيارك.</p><label>وحدة ارتفاع الأمواج　<select id="waveUnit"><option value="m">متر</option><option value="ft">قدم</option></select></label></div><div class="panel"><h3>عرض اتجاه الرياح</h3><label>طريقة عرض الاتجاه　<select id="directionFormat"><option value="cardinal">حروف الاتجاه</option><option value="arrows">أسهم الاتجاه</option><option value="degrees">درجات</option></select></label><p style="font-size:11px;color:#587786">يُطبّق الاختيار على النشرة والملخصات.</p></div><div class="panel"><h3>مصدر البيانات</h3><p style="font-size:12px;color:#587786">Open-Meteo للطقس وبيانات الأمواج البحرية، مع إظهار آخر نشرة محفوظة عند تعذر الاتصال.</p></div></section>
 </main>
 <div class="footer-note">النشرة البحرية – تونس · بيانات الطقس والأمواج: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. المعلومات للتوعية ولا تعوّض تعليمات السلامة الرسمية.</div>
 </div>
-<nav class="bottom"><div class="bottom-inner"><button class="nav active" data-page="homePage"><i>⌂</i>الرئيسية</button><button class="nav" data-page="bulletinPage"><i>▤</i>النشرة</button><button class="nav" data-page="zonesPage"><i>◉</i>المناطق</button><button class="nav" data-page="alertsPage"><i>♧</i>التنبيهات</button><button class="nav" data-page="settingsPage"><i>⚙</i>الإعدادات</button></div></nav>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<nav class="bottom"><div class="bottom-inner"><button class="nav active" data-page="homePage"><i>◉</i>المناطق</button><button class="nav" data-page="bulletinPage"><i>▤</i>النشرة</button><button class="nav" data-page="alertsPage"><i>♧</i>التنبيهات</button><button class="nav" data-page="settingsPage"><i>⚙</i>الإعدادات</button></div></nav>
+
 <script>
 const zones=[
 {name:"طبرقة – عين دراهم",lat:36.96,lon:8.76},{name:"بنزرت – الساحل الشمالي",lat:37.28,lon:9.87},{name:"تونس – خليج تونس",lat:36.88,lon:10.35},{name:"نابل – الوطن القبلي",lat:36.47,lon:10.82},{name:"سوسة – الساحل الأوسط",lat:35.85,lon:10.65},{name:"المنستير – الساحل الشرقي",lat:35.78,lon:10.83},{name:"المهدية – الساحل الجنوبي الشرقي",lat:35.50,lon:11.07},{name:"صفاقس – خليج قابس الشمالي",lat:34.74,lon:10.78},{name:"قرقنة – الجزر",lat:34.70,lon:11.18},{name:"قابس – خليج قابس",lat:33.88,lon:10.12},{name:"جرجيس – الجنوب الشرقي",lat:33.50,lon:11.12}
 ];
 const $=id=>document.getElementById(id);let selected=0,forecast=null,marine=null;
 const cachedKey="nashra-weekly-cache-v2",favKey="nashra-favorites-v1";
-const sel=$("zoneSelect");zones.forEach((z,i)=>{let o=document.createElement("option");o.value=i;o.textContent=z.name;sel.append(o)});
+
 function speed(v){if(v==null||!Number.isFinite(Number(v)))return null;const u=$("windUnit").value;return u==="kn"?v*.539957:u==="ms"?v/3.6:v}
 function speedUnit(){return $("windUnit").value==="kn"?"عقدة":$("windUnit").value==="ms"?"م/ث":"كم/س"}
 function wave(v){if(v==null||!Number.isFinite(Number(v)))return null;return $("waveUnit").value==="ft"?v*3.28084:v}
@@ -233,97 +226,26 @@ const chosenHours=["01:00","04:00","07:00","10:00","13:00","16:00","19:00","22:0
 indexes.forEach(i=>{let w=f.wind_speed_10m[i],mi=marineIndex(f.time[i]),h=mi>=0?m.wave_height[mi]:null,p=mi>=0?m.wave_period[mi]:null;html+='<tr><td>'+f.time[i].slice(11,16)+'</td><td><span class="wind '+windClass(w)+'">'+fmt(speed(w))+' '+speedUnit()+'</span></td><td>'+dir(f.wind_direction_10m[i])+'</td><td>'+fmt(f.surface_pressure[i])+' hPa</td><td>'+fmt(f.temperature_2m[i],1)+'°</td><td>'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+(p!=null?'<small class="wave-period">الفترة '+fmt(p,1)+' ث</small>':'')+'</td><td>غير متاح حالياً</td></tr>'});html+="</tbody></table></div></article>"});
 $("weekly").innerHTML=html||'<div class="empty">لا توجد بيانات أسبوعية متاحة حالياً.</div>'}
 function checkMarineAlerts(){if(!forecast||!marine||!("Notification"in window)||Notification.permission!=="granted")return;let prefs={},leadHours=2,vibration=false;try{prefs=JSON.parse(localStorage.getItem("nashra-alert-preferences")||"{}");leadHours=Math.max(1,Math.min(3,Number(localStorage.getItem("nashra-alert-lead-hours")||2)));vibration=localStorage.getItem("nashra-alert-vibration")==="true"}catch(e){}const f=forecast.hourly,m=marine.hourly,now=Date.now(),start=f.time.findIndex(t=>new Date(t).getTime()>=now-30*60*1000);if(start<0)return;const end=Math.min(f.time.length,start+leadHours+1);for(let i=start;i<end;i++){const time=f.time[i],mi=marineIndex(time),hour=time.slice(11,16),day=time.slice(0,10);const checks=[{id:0,label:"رياح قوية",value:f.wind_speed_10m[i],unit:"كم/س",ok:v=>v>=40},{id:1,label:"أمواج عالية",value:mi>=0?m.wave_height[mi]:null,unit:"م",ok:v=>v>=2.5},{id:2,label:"أمطار غزيرة",value:Array.isArray(f.precipitation)?f.precipitation[i]:null,unit:"مم/ساعة",ok:v=>v>=10}];for(const a of checks){if(!prefs[a.id]||a.value==null||!Number.isFinite(Number(a.value))||!a.ok(Number(a.value)))continue;const key="nashra-alert-sent-"+selected+"-"+a.id+"-"+day;if(localStorage.getItem(key))continue;const lead=Math.max(0,Math.round((new Date(time).getTime()-now)/3600000));const body=a.label+" متوقعة في "+zones[selected].name+" عند "+hour+"؛ القيمة "+Number(a.value).toFixed(1)+" "+a.unit+"؛ خلال نحو "+lead+" ساعة. تنبيه آلي استرشادي.";const options={body,icon:"./icon.svg",tag:key,data:{url:"./"}};if(vibration)options.vibrate=[200,100,200];navigator.serviceWorker.ready.then(reg=>reg.showNotification("النشرة البحرية – "+a.label,options)).catch(()=>{});localStorage.setItem(key,"1");}}}
-async function load(){const z=zones[selected];$("zoneTitle").textContent=z.name;$("bulletinZoneName").textContent=z.name;setStatus("جارٍ جلب توقعات الطقس والأمواج…");$("updated").textContent="تحديث مباشر";
+async function load(){const z=zones[selected];$("bulletinZoneName").textContent=z.name;setStatus("جارٍ جلب توقعات الطقس والأمواج…");$("updated").textContent="تحديث مباشر";
 const weatherURL="https://api.open-meteo.com/v1/forecast?latitude="+z.lat+"&longitude="+z.lon+"&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m,precipitation&forecast_days=7&timezone=Africa%2FTunis";
 const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction&forecast_days=7&cell_selection=sea&timezone=Africa%2FTunis";
 try{const [a,b]=await Promise.all([fetch(weatherURL),fetch(marineURL)]);if(!a.ok||!b.ok)throw Error("تعذر الاتصال بمصدر البيانات");const [wf,mf]=await Promise.all([a.json(),b.json()]);if(!wf.hourly||!mf.hourly||!wf.hourly.time?.length||!mf.hourly.time?.length)throw Error("البيانات الأسبوعية غير مكتملة");if(!Array.isArray(mf.hourly.wave_height)||!mf.hourly.wave_height.some(v=>v!==null&&Number.isFinite(Number(v))))throw Error("لا تتوفر قيم أمواج بحرية صالحة لهذه المنطقة");if(!Array.isArray(wf.hourly.wind_speed_10m)||!wf.hourly.wind_speed_10m.some(v=>v!==null&&Number.isFinite(Number(v))))throw Error("لا تتوفر قيم رياح صالحة لهذه المنطقة");if(!Array.isArray(wf.hourly.temperature_2m)||!Array.isArray(wf.hourly.surface_pressure))throw Error("بيانات الطقس غير مكتملة");forecast=wf;marine=mf;localStorage.setItem(cachedKey+"-"+selected,JSON.stringify({zone:selected,forecast,marine,saved:Date.now()}));renderCurrent();renderWeek();checkMarineAlerts();$("updated").textContent="آخر تحديث "+new Date().toLocaleTimeString("ar-TN",{hour:"2-digit",minute:"2-digit"});setStatus("تم جلب البيانات بنجاح · توقعات آلية وليست قياسات ميدانية.");}catch(e){let c=localStorage.getItem(cachedKey+"-"+selected);if(c){try{let x=JSON.parse(c);if(x.zone===selected){forecast=x.forecast;marine=x.marine;renderCurrent();renderWeek();$("updated").textContent="آخر نسخة محفوظة";setStatus("تعذر التحديث؛ تعرض آخر نشرة محفوظة دون اتصال.");return}}catch(_){}}
 setStatus("تعذر جلب البيانات حالياً. تحقق من الاتصال ثم أعد المحاولة.");$("weekly").innerHTML='<div class="empty">لا تتوفر بيانات مباشرة أو نسخة محفوظة لهذه المنطقة.</div>';}}
-sel.addEventListener("change",()=>{selected=Number(sel.value);load();});
-const directionSelect=$("directionFormat");directionSelect.value=localStorage.getItem("nashra-direction-format")||"cardinal";directionSelect.addEventListener("change",()=>{localStorage.setItem("nashra-direction-format",directionSelect.value);renderCurrent();renderWeek();if(marineMap)renderMapMarkers();});
-function showPage(page){document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));["homePage","bulletinPage","zonesPage","alertsPage","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==page));document.querySelector(".app").dataset.page=page;if(page==="zonesPage"){renderZones();renderFavs()}if(page==="alertsPage")renderAlerts();window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+const directionSelect=$("directionFormat");directionSelect.value=localStorage.getItem("nashra-direction-format")||"cardinal";directionSelect.addEventListener("change",()=>{localStorage.setItem("nashra-direction-format",directionSelect.value);renderCurrent();renderWeek();});
+function showPage(page){document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));["homePage","bulletinPage","alertsPage","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==page));document.querySelector(".app").dataset.page=page;if(page==="homePage"){renderZones();renderFavs()}if(page==="alertsPage")renderAlerts();window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function getFav(){try{return JSON.parse(localStorage.getItem(favKey)||"[]")}catch(e){return[]}}
 function renderZones(){$("zoneList").innerHTML=zones.map((z,i)=>'<div class="zone-row"><div class="zone-thumb" aria-hidden="true">🌊</div><button class="fav-btn zone-name" onclick="selectZone('+i+')">'+z.name+'</button><button class="fav-btn" aria-label="إضافة إلى المفضلة" onclick="toggleFav('+i+')">'+(getFav().includes(i)?"★":"☆")+'</button></div>').join("")}
-function selectZone(i){selected=i;sel.value=i;load();$("bulletinZoneName").textContent=zones[i].name;showPage("bulletinPage")}
-let marineMap=null,mapLayer=null,mapData=null,mapHour=0,mapLoading=false,mapSelected=0;
-function mapWindColor(v){return v==null?"#9aaeb7":v<12?"#16C653":v<25?"#FFDD00":v<40?"#FF8A00":v<55?"#F32727":"#A900E8"}
-function ensureMarineMap(){
- if(marineMap)return true;
- if(!window.L){$("mapStatus").textContent="تعذر تحميل مكتبة الخريطة؛ تحقق من الاتصال.";return false}
- marineMap=L.map("marineMap",{scrollWheelZoom:false}).setView([35.35,10.45],6);
- L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(marineMap);
- mapLayer=L.layerGroup().addTo(marineMap);
- marineMap.on("click",()=>{});
- setTimeout(()=>marineMap.invalidateSize(),150);
- return true;
-}
-function mapNearestIndex(times){
- let best=0,now=Date.now(),distance=Infinity;
- times.forEach((t,i)=>{const d=Math.abs(new Date(t).getTime()-now);if(d<distance){distance=d;best=i}});
- return best;
-}
-function updateMapSummary(i){
- mapSelected=i;const z=zones[i],d=mapData&&mapData[i];if(!d){$("mapSummary").innerHTML='<div class="map-stat"><small>المنطقة</small><b>'+z.name+'</b></div>';return}
- const h=Math.min(mapHour,d.wind.length-1),wind=d.wind[h],direction=d.direction[h],waveHeight=d.wave[h],temp=d.temp[h],pressure=d.pressure?d.pressure[h]:null;
- $("mapSummary").innerHTML='<div class="map-stat"><small>'+z.name+'</small><b>المنطقة البحرية</b></div><div class="map-stat"><small>سرعة الرياح</small><b>'+fmt(speed(wind))+' '+speedUnit()+'</b></div><div class="map-stat"><small>اتجاه الرياح</small><b>'+dir(direction)+'</b></div><div class="map-stat"><small>الضغط الجوي</small><b>'+fmt(pressure)+' hPa</b></div><div class="map-stat"><small>ارتفاع الأمواج</small><b>'+fmt(wave(waveHeight),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</b></div><div class="map-stat"><small>حرارة الهواء</small><b>'+fmt(temp,1)+'°</b></div>';
-}
-function renderMapMarkers(){
- if(!marineMap||!mapLayer||!mapData)return;
- mapLayer.clearLayers();
- zones.forEach((z,i)=>{
-  const d=mapData[i];if(!d)return;
-  const h=Math.min(mapHour,d.wind.length-1),wind=d.wind[h],direction=d.direction[h],color=mapWindColor(wind);
-  const arrow=direction==null?"●":'<span style="color:'+color+';transform:rotate('+((Number(direction)+180)%360)+'deg)">➤</span>';
-  const icon=L.divIcon({className:"wind-arrow-icon",html:arrow,iconSize:[30,30],iconAnchor:[15,15]});
-  const marker=L.marker([z.lat,z.lon],{icon}).addTo(mapLayer);
-  marker.bindPopup('<strong>'+z.name+'</strong><br>الرياح: '+fmt(speed(wind))+' '+speedUnit()+'<br>الاتجاه: '+dir(direction)+'<br>الضغط: '+fmt(d.pressure?d.pressure[h]:null)+' hPa<br>الأمواج: '+fmt(wave(d.wave[h]),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'<br>حرارة الهواء: '+fmt(d.temp[h],1)+'°');
-  marker.on("click",()=>updateMapSummary(i));
- });
- $("mapTimeLabel").textContent=mapData[0]&&mapData[0].times[mapHour]?mapData[0].times[mapHour].slice(11,16):"—";
- updateMapSummary(mapSelected);
-}
-async function loadMap(){
- if(!ensureMarineMap())return;
- setTimeout(()=>marineMap.invalidateSize(),120);
- if(mapData){renderMapMarkers();$("mapStatus").textContent="تُعرض البيانات المحفوظة مؤقتاً؛ جارٍ تحديثها من المصدر.";}
- try{const saved=localStorage.getItem("nashra-map-data-v1");if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed)&&parsed.length===zones.length)mapData=parsed}}catch(e){}
- if(mapData){mapHour=mapNearestIndex(mapData[0].times);$("mapHour").value=mapHour;renderMapMarkers();$("mapStatus").textContent="تعرض آخر بيانات خريطة محفوظة؛ جارٍ محاولة التحديث."; }
- if(mapLoading)return;
- mapLoading=true;$("mapStatus").textContent="جارٍ جلب الرياح والأمواج للمناطق الإحدى عشرة…";
- const result=new Array(zones.length);let cursor=0,errors=0;
- async function worker(){
-  while(cursor<zones.length){
-   const i=cursor++,z=zones[i],common="latitude="+z.lat+"&longitude="+z.lon+"&forecast_days=1&timezone=Africa%2FTunis";
-   const wu="https://api.open-meteo.com/v1/forecast?"+common+"&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m";
-   const mu="https://marine-api.open-meteo.com/v1/marine?"+common+"&cell_selection=sea&hourly=wave_height";
-   try{
-    const [wr,mr]=await Promise.all([fetch(wu),fetch(mu)]);
-    if(!wr.ok||!mr.ok)throw Error("API");
-    const [wf,mf]=await Promise.all([wr.json(),mr.json()]);
-    if(!wf.hourly||!mf.hourly||!wf.hourly.time||!mf.hourly.time)throw Error("بيانات غير مكتملة");
-    const marineTimes=new Map(mf.hourly.time.map((t,j)=>[t,j]));
-    const times=wf.hourly.time,mi=times.map(t=>marineTimes.has(t)?marineTimes.get(t):-1);
-    result[i]={times,wind:times.map((t,j)=>wf.hourly.wind_speed_10m[j]),direction:times.map((t,j)=>wf.hourly.wind_direction_10m[j]),pressure:times.map((t,j)=>wf.hourly.surface_pressure[j]),temp:times.map((t,j)=>wf.hourly.temperature_2m[j]),wave:mi.map(j=>j>=0?mf.hourly.wave_height[j]:null)};
-   }catch(e){errors++;result[i]={times:Array.from({length:24},(_,j)=>new Date(Date.now()+j*3600000).toISOString()),wind:Array(24).fill(null),direction:Array(24).fill(null),pressure:Array(24).fill(null),temp:Array(24).fill(null),wave:Array(24).fill(null)}}
-  }
- }
- await Promise.all([worker(),worker(),worker()]);
- if(result.every(d=>d&&d.times&&d.times.length)){
-  mapData=result;mapHour=mapNearestIndex(mapData[0].times);$("mapHour").value=mapHour;
-  try{localStorage.setItem("nashra-map-data-v1",JSON.stringify(mapData))}catch(e){}
-  renderMapMarkers();$("mapStatus").textContent=errors?"اكتمل التحديث مع تعذر جلب بيانات بعض المناطق؛ ستظهر القيم غير المتاحة بشرطة.":"تم تحديث بيانات الرياح والأمواج للمناطق الإحدى عشرة.";
- }else{$("mapStatus").textContent="تعذر تحميل بيانات الخريطة حالياً؛ يمكنك متابعة النشرة الأسبوعية."}
- mapLoading=false;
-}
-
+function selectZone(i){selected=i;$("bulletinZoneName").textContent=zones[i].name;showPage("bulletinPage");load()}
 function toggleFav(i){let a=getFav();a=a.includes(i)?a.filter(x=>x!==i):[...a,i];localStorage.setItem(favKey,JSON.stringify(a));renderZones();renderFavs()}
 function openFavorite(i){selectZone(i)}
 function renderFavs(){let a=getFav();$("favoritesList").innerHTML=a.length?a.map(i=>'<div style="padding:10px 0;border-bottom:1px solid #edf2f4"><button class="fav-btn" onclick="openFavorite('+i+')">'+zones[i].name+' · عرض النشرة</button> <button class="fav-btn" onclick="toggleFav('+i+')">إزالة ★</button></div>').join(""):'<div class="empty">لم تحفظ أي منطقة بعد.</div>'}
 async function renderAlerts(){let saved={};try{saved=JSON.parse(localStorage.getItem("nashra-alert-preferences")||"{}")}catch(e){}const lead=$("alertLeadHours");lead.value=localStorage.getItem("nashra-alert-lead-hours")||"2";lead.onchange=()=>localStorage.setItem("nashra-alert-lead-hours",lead.value);const vibration=$("alertVibration");vibration.checked=localStorage.getItem("nashra-alert-vibration")==="true";vibration.onchange=()=>localStorage.setItem("nashra-alert-vibration",String(vibration.checked));$("alertOptions").innerHTML=["رياح قوية","أمواج عالية","أمطار غزيرة"].map((s,i)=>'<label style="display:block;padding:10px 0;border-bottom:1px solid #edf2f4"><input type="checkbox" data-alert="'+i+'" '+(saved[i]?"checked":"")+' > '+s+'</label>').join("");$("alertOptions").querySelectorAll("[data-alert]").forEach(el=>el.addEventListener("change",()=>{let a={};$("alertOptions").querySelectorAll("[data-alert]").forEach(x=>a[x.dataset.alert]=x.checked);localStorage.setItem("nashra-alert-preferences",JSON.stringify(a))}));const status=$("alertPermission"),btn=$("enableAlertNotifications");const supported=("Notification"in window)&&("serviceWorker"in navigator);status.textContent=supported?"حالة الإشعارات: "+Notification.permission:"هذا المتصفح لا يدعم إشعارات التطبيق.";btn.disabled=!supported;btn.onclick=async()=>{if(!supported)return;try{let permission=Notification.permission;if(permission!=="granted")permission=await Notification.requestPermission();status.textContent="حالة الإشعارات: "+permission;if(permission!=="granted")return;const reg=await navigator.serviceWorker.ready;if(reg&&reg.showNotification)await reg.showNotification("النشرة البحرية – تونس",{body:"تم تفعيل الإشعارات بنجاح على هذا الجهاز. هذا إشعار تجريبي.",icon:"./icon.svg",tag:"nashra-test",vibrate:vibration.checked?[200,100,200]:undefined});else new Notification("النشرة البحرية – تونس",{body:"هذا إشعار تجريبي."});}catch(e){status.textContent="تعذر إرسال الإشعار. تحقق من صلاحيات المتصفح والاتصال الآمن."}}}
-try{const p=JSON.parse(localStorage.getItem("nashra-display-preferences")||"{}");if(p.wind)$("windUnit").value=p.wind;if(p.wave)$("waveUnit").value=p.wave}catch(e){}function saveDisplayPreferences(){localStorage.setItem("nashra-display-preferences",JSON.stringify({wind:$("windUnit").value,wave:$("waveUnit").value}));if(forecast&&marine){renderCurrent();renderWeek()}if(mapData)renderMapMarkers()}$("windUnit").addEventListener("change",saveDisplayPreferences);$("waveUnit").addEventListener("change",saveDisplayPreferences);
-$("mapHour").addEventListener("input",()=>{mapHour=Number($("mapHour").value);renderMapMarkers()});
+try{const p=JSON.parse(localStorage.getItem("nashra-display-preferences")||"{}");if(p.wind)$("windUnit").value=p.wind;if(p.wave)$("waveUnit").value=p.wave}catch(e){}function saveDisplayPreferences(){localStorage.setItem("nashra-display-preferences",JSON.stringify({wind:$("windUnit").value,wave:$("waveUnit").value}));if(forecast&&marine){renderCurrent();renderWeek()}}$("windUnit").addEventListener("change",saveDisplayPreferences);$("waveUnit").addEventListener("change",saveDisplayPreferences);
+
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 const splashScreen=$("splashScreen");
 $("startApp").addEventListener("click",()=>{localStorage.setItem("nashra-welcome-seen","1");splashScreen.classList.add("hidden");});
 if(localStorage.getItem("nashra-welcome-seen")==="1")splashScreen.classList.add("hidden");
-load().then(()=>loadMap());
+renderZones();renderFavs();load();
 </script></body></html>
