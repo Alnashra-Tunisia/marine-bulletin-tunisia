@@ -668,11 +668,11 @@ function tideEventsForDate(date){
  const day=tideData.days.find(x=>String(x.date||"").slice(0,10)===date);
  return day&&Array.isArray(day.tides)?day.tides.slice().sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)):[];
 }
-function tideClock(event){return event&&event.time?new Date(event.time).toLocaleTimeString("ar-TN",{hour:"2-digit",minute:"2-digit",hour12:false}):"—"}
+function tideClock(event){return event&&event.time?new Date(event.time).toLocaleTimeString("ar-TN",{timeZone:"Africa/Tunis",hour:"2-digit",minute:"2-digit",hour12:false}):"—"}
 function tideCell(dateTime){
  if(!tideData||!Array.isArray(tideData.days))return '<span class="tide-unavailable">غير متاح حالياً</span>';
  const events=tideData.days.flatMap(day=>Array.isArray(day.tides)?day.tides:[]).filter(e=>e&&e.time&&["high","low"].includes(e.type)).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
- const target=Date.parse(dateTime);
+ const target=Date.parse(dateTime+"+01:00");
  if(!Number.isFinite(target)||!events.length)return '<span class="tide-unavailable">غير متاح حالياً</span>';
  const previous=events.filter(e=>Date.parse(e.time)<=target).slice(-1)[0];
  const next=events.find(e=>Date.parse(e.time)>target);
@@ -700,7 +700,7 @@ function renderWeek(){
  Object.keys(days).slice(0,7).forEach((d,di)=>{
   const rows=chosenHours.map(hour=>({hour,index:days[d].find(i=>String(f.time[i]).slice(11,16)===hour)}));
   const label=new Date(d+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});
-  const tideEvents=tideEventsForDate(d);const highEvent=tideEvents.find(e=>e.type==="high");const lowEvent=tideEvents.find(e=>e.type==="low");const tideSummary=tideData?'<div class="tide-day-summary"><span>▲ المد العالي: '+(highEvent?tideClock(highEvent):"—")+'</span><span>▼ الجزر المنخفض: '+(lowEvent?tideClock(lowEvent):"—")+'</span><span>المصدر: Sun &amp; Moon · EOT20</span><small>توقع فلكي وليس قياساً ميدانياً</small></div>':"";
+  const tideEvents=tideEventsForDate(d);const highEvent=tideEvents.find(e=>e.type==="high");const lowEvent=tideEvents.find(e=>e.type==="low");const tideSummary=tideData?'<div class="tide-day-summary"><span>▲ المد العالي: '+(highEvent?tideClock(highEvent):"—")+'</span><span>▼ الجزر المنخفض: '+(lowEvent?tideClock(lowEvent):"—")+'</span><span>المصدر: Sun &amp; Moon · نموذج فلكي</span><small>توقع فلكي وليس قياساً ميدانياً</small></div>':"";
   html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد ثابتة</span></div>'+tideSummary+'<div class="table-wrap"><table><thead><tr><th>الساعة</th><th>الرياح</th><th>الطقس</th><th>الهواء</th><th>الأمواج</th><th>المد والجزر</th></tr></thead><tbody>';
   rows.forEach(row=>{
    const i=row.index;
