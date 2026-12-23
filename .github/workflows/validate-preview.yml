@@ -42,7 +42,7 @@ jobs:
           }
           if (!fs.existsSync('sw.js')) fail('service worker file is missing');
           const sw = fs.readFileSync('sw.js', 'utf8');
-          for (const file of ['./', './index.html', './manifest.webmanifest', './icon.svg']) {
+          for (const file of ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png']) {
             if (!sw.includes(file)) fail('offline shell does not cache ' + file);
           }
           const cacheVersion = sw.match(/const CACHE=['"]([^'"]+)['"]/);
