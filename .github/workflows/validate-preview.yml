@@ -73,3 +73,5 @@ jobs:
           NODE
       - name: Check live weather and marine data for all sea regions
         run: node scripts/check-data-sources.mjs
+      - name: Validate astronomical tide API for four priority regions
+        run: node scripts/check-tide-api.mjs
