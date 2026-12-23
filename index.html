@@ -700,7 +700,7 @@ function renderWeek(){
  Object.keys(days).slice(0,7).forEach((d,di)=>{
   const rows=chosenHours.map(hour=>({hour,index:days[d].find(i=>String(f.time[i]).slice(11,16)===hour)}));
   const label=new Date(d+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});
-  const tideEvents=tideEventsForDate(d);const highEvent=tideEvents.find(e=>e.type==="high");const lowEvent=tideEvents.find(e=>e.type==="low");const tideSummary=tideData?'<div class="tide-day-summary"><span>▲ المد العالي: '+(highEvent?tideClock(highEvent):"—")+'</span><span>▼ الجزر المنخفض: '+(lowEvent?tideClock(lowEvent):"—")+'</span></div>':"";
+  const tideEvents=tideEventsForDate(d);const highEvent=tideEvents.find(e=>e.type==="high");const lowEvent=tideEvents.find(e=>e.type==="low");const tideSummary=tideData?'<div class="tide-day-summary"><span>▲ المد العالي: '+(highEvent?tideClock(highEvent):"—")+'</span><span>▼ الجزر المنخفض: '+(lowEvent?tideClock(lowEvent):"—")+'</span><span>المصدر: Sun &amp; Moon · EOT20</span><small>توقع فلكي وليس قياساً ميدانياً</small></div>':"";
   html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد ثابتة</span></div>'+tideSummary+'<div class="table-wrap"><table><thead><tr><th>الساعة</th><th>الرياح</th><th>الطقس</th><th>الهواء</th><th>الأمواج</th><th>المد والجزر</th></tr></thead><tbody>';
   rows.forEach(row=>{
    const i=row.index;
