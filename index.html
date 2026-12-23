@@ -315,7 +315,7 @@ async function load(){
   }
   localStorage.setItem(cachedKey+"-"+selected,JSON.stringify({zone:selected,forecast,marine,saved:Date.now()}));
   try{renderCurrent();renderWeek();}catch(renderError){$("weekly").innerHTML='<div class="empty">وصلت البيانات لكن تعذّر عرضها: '+String(renderError.message||renderError)+'</div>';throw renderError;}checkMarineAlerts();
-  $("updated").textContent="آخر تحديث "+new Date().toLocaleTimeString("ar-TN",{hour:"2-digit",minute:"2-digit"});
+  if($("updated"))$("updated").textContent="آخر تحديث "+new Date().toLocaleTimeString("ar-TN",{hour:"2-digit",minute:"2-digit"});
   setStatus(marineAvailable?"تم جلب بيانات الطقس والأمواج بنجاح · توقعات آلية وليست قياسات ميدانية.":"تم جلب بيانات الطقس؛ "+marineError+"، لذلك تظهر الأمواج «غير متاح حالياً».");
  }catch(e){
   if(requestId!==loadSequence)return;
@@ -327,7 +327,7 @@ async function load(){
      forecast=x.forecast;
      marine=x.marine||{hourly:{time:forecast.hourly.time,wave_height:forecast.hourly.time.map(()=>null),wave_period:forecast.hourly.time.map(()=>null),wave_direction:forecast.hourly.time.map(()=>null)}};
      renderCurrent();renderWeek();
-     $("updated").textContent="آخر نسخة محفوظة";
+     if($("updated"))$("updated").textContent="آخر نسخة محفوظة";
      setStatus("تعذر التحديث؛ تعرض آخر نشرة محفوظة دون اتصال.");
      return;
     }
