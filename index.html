@@ -223,7 +223,7 @@ body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#
 const zones=[
 {name:"طبرقة – عين دراهم",lat:36.96,lon:8.76},{name:"بنزرت – الساحل الشمالي",lat:37.28,lon:9.87},{name:"تونس – خليج تونس",lat:36.88,lon:10.35},{name:"نابل – الوطن القبلي",lat:36.47,lon:10.82},{name:"سوسة – الساحل الأوسط",lat:35.85,lon:10.65},{name:"المنستير – الساحل الشرقي",lat:35.78,lon:10.83},{name:"المهدية – الساحل الجنوبي الشرقي",lat:35.50,lon:11.07},{name:"صفاقس – خليج قابس الشمالي",lat:34.74,lon:10.78},{name:"قرقنة – الجزر",lat:34.70,lon:11.18},{name:"قابس – خليج قابس",lat:33.88,lon:10.12},{name:"جرجيس – الجنوب الشرقي",lat:33.50,lon:11.12}
 ];
-const $=id=>document.getElementById(id);let selected=0,forecast=null,marine=null;
+const $=id=>document.getElementById(id);let selected=0,forecast=null,marine=null,loadSequence=0;
 const cachedKey="nashra-weekly-cache-v2",favKey="nashra-favorites-v1";
 
 function speed(v){if(v==null||!Number.isFinite(Number(v)))return null;const u=$("windUnit").value;return u==="kn"?v*.539957:u==="ms"?v/3.6:v}
@@ -280,6 +280,7 @@ async function fetchWithTimeout(url,ms=15000){
  finally{clearTimeout(timer)}
 }
 async function load(){
+ const requestId=++loadSequence;
  const z=zones[selected];
  $("bulletinZoneName").textContent=z.name;
  setStatus("جارٍ جلب توقعات الطقس والأمواج…");
@@ -289,21 +290,26 @@ async function load(){
  const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction&forecast_days=7&cell_selection=sea&timezone=Africa%2FTunis";
  try{
   const wr=await fetchWithTimeout(weatherURL);
+  if(requestId!==loadSequence)return;
   if(!wr.ok)throw Error("تعذر جلب بيانات الطقس");
   const wf=await wr.json();
+  if(requestId!==loadSequence)return;
   if(!wf.hourly||!Array.isArray(wf.hourly.time)||!wf.hourly.time.length)throw Error("بيانات الطقس الأسبوعية غير مكتملة");
   if(!Array.isArray(wf.hourly.wind_speed_10m)||!Array.isArray(wf.hourly.temperature_2m)||!Array.isArray(wf.hourly.surface_pressure))throw Error("بيانات الطقس الأساسية غير مكتملة");
   forecast=wf;
   let marineAvailable=false,marineError="";
   try{
    const mr=await fetchWithTimeout(marineURL);
+   if(requestId!==loadSequence)return;
    if(!mr.ok)throw Error("مصدر الأمواج غير متاح");
    const mf=await mr.json();
+   if(requestId!==loadSequence)return;
    if(!mf.hourly||!Array.isArray(mf.hourly.time)||!Array.isArray(mf.hourly.wave_height))throw Error("بيانات الأمواج غير مكتملة");
    marine=mf;
    marineAvailable=mf.hourly.wave_height.some(v=>v!==null&&Number.isFinite(Number(v)));
    if(!marineAvailable)marineError="لا تتوفر قيم أمواج صالحة لهذه المنطقة حالياً";
   }catch(me){
+   if(requestId!==loadSequence)return;
    marineError=me.message||"تعذر جلب بيانات الأمواج";
    marine={hourly:{time:wf.hourly.time,wave_height:wf.hourly.time.map(()=>null),wave_period:wf.hourly.time.map(()=>null),wave_direction:wf.hourly.time.map(()=>null)}};
   }
@@ -312,6 +318,7 @@ async function load(){
   $("updated").textContent="آخر تحديث "+new Date().toLocaleTimeString("ar-TN",{hour:"2-digit",minute:"2-digit"});
   setStatus(marineAvailable?"تم جلب بيانات الطقس والأمواج بنجاح · توقعات آلية وليست قياسات ميدانية.":"تم جلب بيانات الطقس؛ "+marineError+"، لذلك تظهر الأمواج «غير متاح حالياً».");
  }catch(e){
+  if(requestId!==loadSequence)return;
   let c=localStorage.getItem(cachedKey+"-"+selected);
   if(c){
    try{
@@ -334,11 +341,11 @@ async function load(){
 }
 
 const directionSelect=$("directionFormat");directionSelect.value=localStorage.getItem("nashra-direction-format")||"cardinal";directionSelect.addEventListener("change",()=>{localStorage.setItem("nashra-direction-format",directionSelect.value);renderCurrent();renderWeek();});
-function showPage(page){document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));["homePage","bulletinPage","alertsPage","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==page));document.querySelector(".app").dataset.page=page;if(page==="homePage"){renderZones();renderFavs()}if(page==="bulletinPage"&&!forecast){load()}if(page==="alertsPage")renderAlerts();window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function showPage(page){document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));["homePage","bulletinPage","alertsPage","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==page));document.querySelector(".app").dataset.page=page;if(page==="homePage"){renderZones();renderFavs()}if(page==="bulletinPage"){load()}if(page==="alertsPage")renderAlerts();window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 function getFav(){try{return JSON.parse(localStorage.getItem(favKey)||"[]")}catch(e){return[]}}
 
 function renderZones(){$("zoneList").innerHTML=zones.map((z,i)=>'<div class="zone-row"><div class="zone-thumb" aria-hidden="true">🌊</div><button class="fav-btn zone-name" onclick="selectZone('+i+')">'+z.name+'</button><button class="fav-btn" aria-label="إضافة إلى المفضلة" onclick="toggleFav('+i+')">'+(getFav().includes(i)?"★":"☆")+'</button></div>').join("")}
-function selectZone(i){selected=i;$("bulletinZoneName").textContent=zones[i].name;showPage("bulletinPage");load()}
+function selectZone(i){selected=i;$("bulletinZoneName").textContent=zones[i].name;showPage("bulletinPage")}
 function toggleFav(i){let a=getFav();a=a.includes(i)?a.filter(x=>x!==i):[...a,i];localStorage.setItem(favKey,JSON.stringify(a));renderZones();renderFavs()}
 function openFavorite(i){selectZone(i)}
 function renderFavs(){let a=getFav();$("favoritesList").innerHTML=a.length?a.map(i=>'<div style="padding:10px 0;border-bottom:1px solid #edf2f4"><button class="fav-btn" onclick="openFavorite('+i+')">'+zones[i].name+' · عرض النشرة</button> <button class="fav-btn" onclick="toggleFav('+i+')">إزالة ★</button></div>').join(""):'<div class="empty">لم تحفظ أي منطقة بعد.</div>'}
