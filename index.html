@@ -328,6 +328,63 @@ body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#
 #bulletinPage .bulletin-guide{background:linear-gradient(110deg,#D5F1F5,#BFE8F0);border-color:#20A6A6;color:#123B59}
 #bulletinPage .legend{background:linear-gradient(110deg,#BFE8F0,#DDF5F8);color:#123B59}
 
+
+/* V14: saturated approved marine palette across every screen; remove pale/white page surfaces. */
+html,body{background:#123B59!important}
+body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!important;color:#E6F0F4}
+.app{background:linear-gradient(160deg,#123B59 0%,#185B73 55%,#123B59 100%)!important}
+.main{background:linear-gradient(145deg,#123B59 0%,#185B73 52%,#20A6A6 100%)!important}
+#homePage,#bulletinPage,#zonesPage,#settingsPage,#alertsPage,#favoritesPage{
+ background:linear-gradient(145deg,#123B59 0%,#185B73 52%,#20A6A6 100%)!important;
+ border:1px solid #E6B65C!important;color:#E6F0F4!important;
+ box-shadow:inset 0 1px 0 #ffffff20,0 6px 18px #061e30a0!important
+}
+#homePage .panel,#homePage .home-map-panel,#homePage .home-map-panel>.panel,
+#zonesPage .panel,#settingsPage .panel,#alertsPage .panel,#favoritesPage .panel,
+#homePage .notice,#zonesPage .zone-row{
+ background:linear-gradient(135deg,#185B73 0%,#20A6A6 100%)!important;
+ border:1px solid #E6B65C!important;color:#fff!important
+}
+#homePage .panel h3,#zonesPage .panel h3,#settingsPage .panel h3,#alertsPage .panel h3,
+#homePage .zones-intro,#homePage .section-head small,#homePage .section-head h2,
+#homePage .zone-name,#zonesPage .zone-name,#settingsPage label,#alertsPage label,
+#zonesPage .panel>p,#settingsPage .panel>p,#alertsPage .panel>p{color:#fff!important}
+#homePage .metric,#homePage .metric.accent,#homePage .metric.waves{
+ background:linear-gradient(145deg,#20A6A6 0%,#185B73 100%)!important;
+ border:1px solid #E6B65C!important;color:#fff!important
+}
+#homePage .metric .k,#homePage .metric .v,#homePage .metric .sub{color:#fff!important}
+#homePage .fav-btn:not(.zone-name){background:#E6B65C!important;color:#123B59!important;border-color:#E6B65C!important}
+#bulletinPage .legend,#bulletinPage .bulletin-guide{
+ background:linear-gradient(120deg,#185B73,#20A6A6)!important;
+ border:1px solid #E6B65C!important;color:#fff!important
+}
+#bulletinPage .day{
+ background:linear-gradient(155deg,#123B59 0%,#185B73 52%,#20A6A6 100%)!important;
+ border:2px solid #E6B65C!important;color:#fff!important;
+ box-shadow:0 6px 20px #061e30a0!important
+}
+#bulletinPage .day tbody tr:nth-child(odd),
+#bulletinPage .day tbody tr:nth-child(even){
+ background:linear-gradient(90deg,#185B73,#147f83)!important;
+ border-bottom:1px solid #ffffff35!important
+}
+#bulletinPage .day tbody td,#bulletinPage .day tbody td .air-temp,
+#bulletinPage .day tbody td .air-pressure,#bulletinPage .day tbody td .wave-height,
+#bulletinPage .day tbody td .wave-detail,#bulletinPage .day tbody td .wind-detail,
+#bulletinPage .day tbody td .weather-detail{color:#fff!important}
+#bulletinPage .day tbody td:before{color:#E6F0F4!important}
+#bulletinPage .day-title{background:linear-gradient(90deg,#123B59,#20A6A6)!important;border-bottom:3px solid #E6B65C!important}
+#zonesPage .zone-thumb{background:linear-gradient(145deg,#123B59,#20A6A6)!important;border:1px solid #E6B65C!important}
+#settingsPage label,#alertsPage label{background:#185B73!important;border-bottom:1px solid #E6B65C!important}
+#settingsPage select,#alertsPage select{background:#E6F0F4!important;color:#123B59!important;border:1px solid #E6B65C!important}
+#bulletinPage .tide-unavailable{color:#E6F0F4!important}
+.notice,.panel{color:#fff}
+@media(max-width:600px){
+ #homePage,#bulletinPage,#zonesPage,#settingsPage,#alertsPage,#favoritesPage{padding:9px}
+ #bulletinPage .day{background:linear-gradient(155deg,#123B59,#185B73 52%,#20A6A6)!important}
+}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
