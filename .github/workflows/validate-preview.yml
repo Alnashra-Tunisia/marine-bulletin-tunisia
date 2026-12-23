@@ -3,7 +3,7 @@ name: Validate marine bulletin preview
 on:
   push:
     branches:
-      - redesign/approved-marine-bulletin
+      - main
   workflow_dispatch:
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
           const fail = message => { console.error('UI contract failed: ' + message); process.exit(1); };
           if (!/<html[^>]*lang=["']ar["'][^>]*dir=["']rtl["']|<html[^>]*dir=["']rtl["'][^>]*lang=["']ar["']/i.test(html)) fail('Arabic RTL document metadata is missing');
           if (!html.includes('--ocean:#123B59;--turq:#20A6A6;--ice:#E6F0F4;--sand:#E6B65C;')) fail('approved color palette is missing');
-          const regions = ['طبرقة','بنزرت','تونس','نابل','سوسة','المنستير','المهدية','صفاقس','قرقنة','قابس','جرجيس'];
+          const regions = ['طبرقة','بنزرت','تونس','نابل','سوسة','المنستير','المهدية','صفاقس','المحرس','قرقنة','قابس','جرجيس'];
           for (const region of regions) if (!html.includes(region)) fail('marine region missing: ' + region);
           const times = ['01:00','04:00','07:00','10:00','13:00','16:00','19:00','22:00'];
           for (const time of times) if (!html.includes(time)) fail('bulletin time missing: ' + time);
@@ -40,7 +40,7 @@ jobs:
           if (!html.includes('غير متاح حالياً')) fail('unavailable tide-data fallback is missing');
           if (/<(?:div|section|aside)[^>]+(?:marine-map|home-map-panel)/i.test(html)) fail('unapproved map markup is present');
           if (/unpkg\.com\/leaflet|leaflet\.js/i.test(html)) fail('external Leaflet dependency is still present');
-          console.log('UI contract passed: 11 regions, 8 daily times, approved palette, no map, explicit air temperature and tide fallback.');
+          console.log('UI contract passed: 12 regions, 8 daily times, approved palette, no map, explicit air temperature and tide fallback.');
           NODE
       - name: Validate PWA manifest and offline shell
         run: |
