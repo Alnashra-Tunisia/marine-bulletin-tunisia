@@ -26,6 +26,32 @@ jobs:
         run: node --check /tmp/marine-bulletin.js
       - name: Validate PWA manifest and offline shell
         run: |
-          node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8')); if(!m.name||m.lang!=='ar'||m.dir!=='rtl'||m.display!=='standalone') throw new Error('PWA manifest metadata is incomplete'); if(!Array.isArray(m.icons)||m.icons.length===0) throw new Error('PWA icons are missing'); for(const i of m.icons){if(!i.src||!fs.existsSync(i.src)) throw new Error('Missing app icon: '+i.src)} if(!fs.existsSync('sw.js')) throw new Error('Service worker is missing'); const sw=fs.readFileSync('sw.js','utf8'); for(const f of ['./','./index.html','./manifest.webmanifest','./icon.svg']) if(!sw.includes(f)) throw new Error('Offline shell does not cache '+f); if(!/const CACHE=['\\"]nashra-tunisia-v3['\\"]/.test(sw)) throw new Error('Service worker cache version is not v3'); for(const token of ['self.skipWaiting()','self.clients.claim()','caches.delete(k)']) if(!sw.includes(token)) throw new Error('Service worker lifecycle check failed: '+token); console.log('PWA manifest, icon files, and service worker v3 checks passed');"
+          node <<'NODE'
+          const fs = require('fs');
+          const fail = message => { console.error('PWA validation failed: ' + message); process.exit(1); };
+          const manifestPath = 'manifest.webmanifest';
+          if (!fs.existsSync(manifestPath)) fail('manifest.webmanifest is missing');
+          let manifest;
+          try { manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8')); }
+          catch (error) { fail('manifest JSON is invalid: ' + error.message); }
+          if (!manifest.name || manifest.lang !== 'ar' || manifest.dir !== 'rtl' || manifest.display !== 'standalone') fail('manifest metadata is incomplete');
+          if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) fail('manifest icons are missing');
+          for (const icon of manifest.icons) {
+            if (!icon.src) fail('an icon entry has no src');
+            if (!fs.existsSync(icon.src)) fail('icon file does not exist: ' + icon.src);
+          }
+          if (!fs.existsSync('sw.js')) fail('service worker file is missing');
+          const sw = fs.readFileSync('sw.js', 'utf8');
+          for (const file of ['./', './index.html', './manifest.webmanifest', './icon.svg']) {
+            if (!sw.includes(file)) fail('offline shell does not cache ' + file);
+          }
+          const cacheVersion = sw.match(/const CACHE=['"]([^'"]+)['"]/);
+          if (!cacheVersion) fail('cache name declaration was not found');
+          if (cacheVersion[1] !== 'nashra-tunisia-v3') fail('expected cache v3, found ' + cacheVersion[1]);
+          for (const token of ['self.skipWaiting()', 'self.clients.claim()', 'caches.delete(k)']) {
+            if (!sw.includes(token)) fail('service worker lifecycle code is missing: ' + token);
+          }
+          console.log('PWA validation passed: manifest, ' + manifest.icons.length + ' icon(s), offline shell, and service worker ' + cacheVersion[1]);
+          NODE
       - name: Check live weather and marine data for all sea regions
         run: node scripts/check-data-sources.mjs
