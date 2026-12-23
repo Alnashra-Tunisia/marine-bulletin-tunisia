@@ -255,15 +255,22 @@ function renderWeek(){
  $("weekly").innerHTML=html||'<div class="empty">لم يُرجع مصدر الطقس ساعات أسبوعية قابلة للعرض. اضغط إعادة المحاولة.</div>';
 }
 function checkMarineAlerts(){if(!forecast||!marine||!("Notification"in window)||Notification.permission!=="granted")return;let prefs={},leadHours=2,vibration=false;try{prefs=JSON.parse(localStorage.getItem("nashra-alert-preferences")||"{}");leadHours=Math.max(1,Math.min(3,Number(localStorage.getItem("nashra-alert-lead-hours")||2)));vibration=localStorage.getItem("nashra-alert-vibration")==="true"}catch(e){}const f=forecast.hourly,m=marine.hourly,now=Date.now(),start=f.time.findIndex(t=>new Date(t).getTime()>=now-30*60*1000);if(start<0)return;const end=Math.min(f.time.length,start+leadHours+1);for(let i=start;i<end;i++){const time=f.time[i],mi=marineIndex(time),hour=time.slice(11,16),day=time.slice(0,10);const checks=[{id:0,label:"رياح قوية",value:f.wind_speed_10m[i],unit:"كم/س",ok:v=>v>=40},{id:1,label:"أمواج عالية",value:mi>=0?m.wave_height[mi]:null,unit:"م",ok:v=>v>=2.5},{id:2,label:"أمطار غزيرة",value:Array.isArray(f.precipitation)?f.precipitation[i]:null,unit:"مم/ساعة",ok:v=>v>=10}];for(const a of checks){if(!prefs[a.id]||a.value==null||!Number.isFinite(Number(a.value))||!a.ok(Number(a.value)))continue;const key="nashra-alert-sent-"+selected+"-"+a.id+"-"+day;if(localStorage.getItem(key))continue;const lead=Math.max(0,Math.round((new Date(time).getTime()-now)/3600000));const body=a.label+" متوقعة في "+zones[selected].name+" عند "+hour+"؛ القيمة "+Number(a.value).toFixed(1)+" "+a.unit+"؛ خلال نحو "+lead+" ساعة. تنبيه آلي استرشادي.";const options={body,icon:"./icon.svg",tag:key,data:{url:"./"}};if(vibration)options.vibrate=[200,100,200];navigator.serviceWorker.ready.then(reg=>reg.showNotification("النشرة البحرية – "+a.label,options)).catch(()=>{});localStorage.setItem(key,"1");}}}
+async function fetchWithTimeout(url,ms=15000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),ms);
+ try{return await fetch(url,{signal:controller.signal});}
+ finally{clearTimeout(timer)}
+}
 async function load(){
  const z=zones[selected];
  $("bulletinZoneName").textContent=z.name;
  setStatus("جارٍ جلب توقعات الطقس والأمواج…");
  $("updated").textContent="تحديث مباشر";
+ $("weekly").innerHTML='<div class="empty">جارٍ تحميل بيانات النشرة… يرجى الانتظار قليلاً.</div>';
  const weatherURL="https://api.open-meteo.com/v1/forecast?latitude="+z.lat+"&longitude="+z.lon+"&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m,precipitation&forecast_days=7&timezone=Africa%2FTunis";
  const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction&forecast_days=7&cell_selection=sea&timezone=Africa%2FTunis";
  try{
-  const wr=await fetch(weatherURL);
+  const wr=await fetchWithTimeout(weatherURL);
   if(!wr.ok)throw Error("تعذر جلب بيانات الطقس");
   const wf=await wr.json();
   if(!wf.hourly||!Array.isArray(wf.hourly.time)||!wf.hourly.time.length)throw Error("بيانات الطقس الأسبوعية غير مكتملة");
@@ -271,7 +278,7 @@ async function load(){
   forecast=wf;
   let marineAvailable=false,marineError="";
   try{
-   const mr=await fetch(marineURL);
+   const mr=await fetchWithTimeout(marineURL);
    if(!mr.ok)throw Error("مصدر الأمواج غير متاح");
    const mf=await mr.json();
    if(!mf.hourly||!Array.isArray(mf.hourly.time)||!Array.isArray(mf.hourly.wave_height))throw Error("بيانات الأمواج غير مكتملة");
@@ -302,8 +309,9 @@ async function load(){
    }catch(_){}
   }
   forecast=null;marine=null;
-  $("weekly").innerHTML='<div class="empty">تعذر جلب بيانات الطقس حالياً. <button class="primary" type="button" onclick="load()">إعادة المحاولة</button></div>';
-  setStatus((e.message||"تعذر جلب البيانات")+" · اضغط إعادة المحاولة.");
+  const reason=e&&e.name==="AbortError"?"انتهت مهلة الاتصال بمصدر الطقس بعد 15 ثانية.":(e.message||"تعذر جلب البيانات");
+  $("weekly").innerHTML='<div class="empty">تعذر تحميل النشرة: '+reason+' <button class="primary" type="button" onclick="load()">إعادة المحاولة</button></div>';
+  setStatus(reason+" · اضغط إعادة المحاولة.");
  }
 }
 
