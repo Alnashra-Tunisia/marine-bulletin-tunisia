@@ -223,7 +223,7 @@ function windClass(v){return v==null||!Number.isFinite(Number(v))?"wna":v<12?"w0
 function fmt(v,n=0){return v==null||!Number.isFinite(Number(v))?"—":Number(v).toFixed(n)}
 function setStatus(t){$("status").textContent=t}
 function renderCurrent(){if(!forecast||!marine)return;let f=forecast.hourly,m=marine.hourly;const now=Date.now()/1000;let i=0;for(let j=0;j<f.time.length;j++){if(Math.abs(new Date(f.time[j]).getTime()/1000-now)<Math.abs(new Date(f.time[i]).getTime()/1000-now))i=j}
-$("windNow").innerHTML='<span class="wind '+windClass(f.wind_speed_10m[i])+'">'+fmt(speed(f.wind_speed_10m[i]))+" "+speedUnit()+'</span>';$("windDir").textContent="الاتجاه "+dir(f.wind_direction_10m[i])+" · "+fmt(f.wind_direction_10m[i])+"°";
+$("windNow").innerHTML='<span class="wind '+windClass(f.wind_speed_10m[i])+'">'+fmt(speed(f.wind_speed_10m[i]))+" "+speedUnit()+'</span>';$("windDir").textContent="الاتجاه "+dir(f.wind_direction_10m[i]);
 $("tempNow").textContent=fmt(f.temperature_2m[i],1)+"°";$("pressureNow").textContent=fmt(f.surface_pressure[i])+" hPa";
 const mi=marineIndex(f.time[i]);$("waveNow").textContent=fmt(mi>=0?wave(m.wave_height[mi]):null,1)+" "+($("waveUnit").value==="ft"?"قدم":"م");$("wavePeriod").textContent="الفترة "+fmt(mi>=0?m.wave_period[mi]:null,1)+" ث";
 }
@@ -263,8 +263,8 @@ function mapNearestIndex(times){
 }
 function updateMapSummary(i){
  mapSelected=i;const z=zones[i],d=mapData&&mapData[i];if(!d){$("mapSummary").innerHTML='<div class="map-stat"><small>المنطقة</small><b>'+z.name+'</b></div>';return}
- const h=Math.min(mapHour,d.wind.length-1),wind=d.wind[h],direction=d.direction[h],waveHeight=d.wave[h],temp=d.temp[h];
- $("mapSummary").innerHTML='<div class="map-stat"><small>'+z.name+'</small><b>المنطقة البحرية</b></div><div class="map-stat"><small>سرعة الرياح</small><b>'+fmt(speed(wind))+' '+speedUnit()+'</b></div><div class="map-stat"><small>اتجاه الرياح</small><b>'+dir(direction)+' · '+fmt(direction)+'°</b></div><div class="map-stat"><small>ارتفاع الأمواج</small><b>'+fmt(wave(waveHeight),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</b></div><div class="map-stat"><small>حرارة الهواء</small><b>'+fmt(temp,1)+'°</b></div>';
+ const h=Math.min(mapHour,d.wind.length-1),wind=d.wind[h],direction=d.direction[h],waveHeight=d.wave[h],temp=d.temp[h],pressure=d.pressure?d.pressure[h]:null;
+ $("mapSummary").innerHTML='<div class="map-stat"><small>'+z.name+'</small><b>المنطقة البحرية</b></div><div class="map-stat"><small>سرعة الرياح</small><b>'+fmt(speed(wind))+' '+speedUnit()+'</b></div><div class="map-stat"><small>اتجاه الرياح</small><b>'+dir(direction)+'</b></div><div class="map-stat"><small>الضغط الجوي</small><b>'+fmt(pressure)+' hPa</b></div><div class="map-stat"><small>ارتفاع الأمواج</small><b>'+fmt(wave(waveHeight),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</b></div><div class="map-stat"><small>حرارة الهواء</small><b>'+fmt(temp,1)+'°</b></div>';
 }
 function renderMapMarkers(){
  if(!marineMap||!mapLayer||!mapData)return;
@@ -275,7 +275,7 @@ function renderMapMarkers(){
   const arrow=direction==null?"●":'<span style="color:'+color+';transform:rotate('+((Number(direction)+180)%360)+'deg)">➤</span>';
   const icon=L.divIcon({className:"wind-arrow-icon",html:arrow,iconSize:[30,30],iconAnchor:[15,15]});
   const marker=L.marker([z.lat,z.lon],{icon}).addTo(mapLayer);
-  marker.bindPopup('<strong>'+z.name+'</strong><br>الرياح: '+fmt(speed(wind))+' '+speedUnit()+'<br>الاتجاه: '+dir(direction)+' · '+fmt(direction)+'°<br>الأمواج: '+fmt(wave(d.wave[h]),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'<br>حرارة الهواء: '+fmt(d.temp[h],1)+'°');
+  marker.bindPopup('<strong>'+z.name+'</strong><br>الرياح: '+fmt(speed(wind))+' '+speedUnit()+'<br>الاتجاه: '+dir(direction)+'<br>الضغط: '+fmt(d.pressure?d.pressure[h]:null)+' hPa<br>الأمواج: '+fmt(wave(d.wave[h]),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'<br>حرارة الهواء: '+fmt(d.temp[h],1)+'°');
   marker.on("click",()=>updateMapSummary(i));
  });
  $("mapTimeLabel").textContent=mapData[0]&&mapData[0].times[mapHour]?mapData[0].times[mapHour].slice(11,16):"—";
@@ -293,7 +293,7 @@ async function loadMap(){
  async function worker(){
   while(cursor<zones.length){
    const i=cursor++,z=zones[i],common="latitude="+z.lat+"&longitude="+z.lon+"&forecast_days=1&timezone=Africa%2FTunis";
-   const wu="https://api.open-meteo.com/v1/forecast?"+common+"&hourly=temperature_2m,wind_speed_10m,wind_direction_10m";
+   const wu="https://api.open-meteo.com/v1/forecast?"+common+"&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m";
    const mu="https://marine-api.open-meteo.com/v1/marine?"+common+"&cell_selection=sea&hourly=wave_height";
    try{
     const [wr,mr]=await Promise.all([fetch(wu),fetch(mu)]);
@@ -302,8 +302,8 @@ async function loadMap(){
     if(!wf.hourly||!mf.hourly||!wf.hourly.time||!mf.hourly.time)throw Error("بيانات غير مكتملة");
     const marineTimes=new Map(mf.hourly.time.map((t,j)=>[t,j]));
     const times=wf.hourly.time,mi=times.map(t=>marineTimes.has(t)?marineTimes.get(t):-1);
-    result[i]={times,wind:times.map((t,j)=>wf.hourly.wind_speed_10m[j]),direction:times.map((t,j)=>wf.hourly.wind_direction_10m[j]),temp:times.map((t,j)=>wf.hourly.temperature_2m[j]),wave:mi.map(j=>j>=0?mf.hourly.wave_height[j]:null)};
-   }catch(e){errors++;result[i]={times:Array.from({length:24},(_,j)=>new Date(Date.now()+j*3600000).toISOString()),wind:Array(24).fill(null),direction:Array(24).fill(null),temp:Array(24).fill(null),wave:Array(24).fill(null)}}
+    result[i]={times,wind:times.map((t,j)=>wf.hourly.wind_speed_10m[j]),direction:times.map((t,j)=>wf.hourly.wind_direction_10m[j]),pressure:times.map((t,j)=>wf.hourly.surface_pressure[j]),temp:times.map((t,j)=>wf.hourly.temperature_2m[j]),wave:mi.map(j=>j>=0?mf.hourly.wave_height[j]:null)};
+   }catch(e){errors++;result[i]={times:Array.from({length:24},(_,j)=>new Date(Date.now()+j*3600000).toISOString()),wind:Array(24).fill(null),direction:Array(24).fill(null),pressure:Array(24).fill(null),temp:Array(24).fill(null),wave:Array(24).fill(null)}}
   }
  }
  await Promise.all([worker(),worker(),worker()]);
