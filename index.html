@@ -73,7 +73,7 @@ sel.addEventListener("change",()=>{selected=Number(sel.value);load();});
 document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x===b));["homePage","mapPage","favoritesPage","alertsPage","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.page));if(b.dataset.page==="mapPage"){renderZones();loadMap();}if(b.dataset.page==="favoritesPage")renderFavs();if(b.dataset.page==="alertsPage")renderAlerts()}));
 function getFav(){try{return JSON.parse(localStorage.getItem(favKey)||"[]")}catch(e){return[]}}
 function renderZones(){$("zoneList").innerHTML=zones.map((z,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #edf2f4"><span>'+z.name+'</span><button class="fav-btn" onclick="toggleFav('+i+')">'+(getFav().includes(i)?"★":"☆")+'</button></div>').join("")}
-let marineMap=null,mapLayer=null,mapData=null,mapHour=0,mapLoading=false;
+let marineMap=null,mapLayer=null,mapData=null,mapHour=0,mapLoading=false,mapSelected=0;
 function mapWindColor(v){return v==null?"#9aaeb7":v<12?"#299b63":v<25?"#e4b52f":v<40?"#e78332":v<55?"#d94b4b":"#8752b8"}
 function ensureMarineMap(){
  if(marineMap)return true;
@@ -91,7 +91,7 @@ function mapNearestIndex(times){
  return best;
 }
 function updateMapSummary(i){
- const z=zones[i],d=mapData&&mapData[i];if(!d){$("mapSummary").innerHTML='<div class="map-stat"><small>المنطقة</small><b>'+z.name+'</b></div>';return}
+ mapSelected=i;const z=zones[i],d=mapData&&mapData[i];if(!d){$("mapSummary").innerHTML='<div class="map-stat"><small>المنطقة</small><b>'+z.name+'</b></div>';return}
  const h=Math.min(mapHour,d.wind.length-1),wind=d.wind[h],direction=d.direction[h],waveHeight=d.wave[h],temp=d.temp[h];
  $("mapSummary").innerHTML='<div class="map-stat"><small>'+z.name+'</small><b>المنطقة البحرية</b></div><div class="map-stat"><small>سرعة الرياح</small><b>'+fmt(speed(wind))+' '+speedUnit()+'</b></div><div class="map-stat"><small>اتجاه الرياح</small><b>'+dir(direction)+' · '+fmt(direction)+'°</b></div><div class="map-stat"><small>ارتفاع الأمواج</small><b>'+fmt(wave(waveHeight),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</b></div><div class="map-stat"><small>حرارة الهواء</small><b>'+fmt(temp,1)+'°</b></div>';
 }
@@ -108,7 +108,7 @@ function renderMapMarkers(){
   marker.on("click",()=>updateMapSummary(i));
  });
  $("mapTimeLabel").textContent=mapData[0]&&mapData[0].times[mapHour]?mapData[0].times[mapHour].slice(11,16):"—";
- updateMapSummary(selected);
+ updateMapSummary(mapSelected);
 }
 async function loadMap(){
  if(!ensureMarineMap())return;
