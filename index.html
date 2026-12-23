@@ -309,6 +309,7 @@ async function load(){
    marineAvailable=mf.hourly.wave_height.some(v=>v!==null&&Number.isFinite(Number(v)));
    if(!marineAvailable)marineError="لا تتوفر قيم أمواج صالحة لهذه المنطقة حالياً";
   }catch(me){
+   if(requestId!==loadSequence)return;
    marineError=me.message||"تعذر جلب بيانات الأمواج";
    marine={hourly:{time:wf.hourly.time,wave_height:wf.hourly.time.map(()=>null),wave_period:wf.hourly.time.map(()=>null),wave_direction:wf.hourly.time.map(()=>null)}};
   }
