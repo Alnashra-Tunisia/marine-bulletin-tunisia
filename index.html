@@ -226,11 +226,57 @@ const chosenHours=["01:00","04:00","07:00","10:00","13:00","16:00","19:00","22:0
 indexes.forEach(i=>{let w=f.wind_speed_10m[i],mi=marineIndex(f.time[i]),h=mi>=0?m.wave_height[mi]:null,p=mi>=0?m.wave_period[mi]:null;html+='<tr><td>'+f.time[i].slice(11,16)+'</td><td><span class="wind '+windClass(w)+'">'+fmt(speed(w))+' '+speedUnit()+'</span></td><td>'+dir(f.wind_direction_10m[i])+'</td><td>'+fmt(f.surface_pressure[i])+' hPa</td><td>'+fmt(f.temperature_2m[i],1)+'°</td><td>'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+(p!=null?'<small class="wave-period">الفترة '+fmt(p,1)+' ث</small>':'')+'</td><td>غير متاح حالياً</td></tr>'});html+="</tbody></table></div></article>"});
 $("weekly").innerHTML=html||'<div class="empty">لا توجد بيانات أسبوعية متاحة حالياً.</div>'}
 function checkMarineAlerts(){if(!forecast||!marine||!("Notification"in window)||Notification.permission!=="granted")return;let prefs={},leadHours=2,vibration=false;try{prefs=JSON.parse(localStorage.getItem("nashra-alert-preferences")||"{}");leadHours=Math.max(1,Math.min(3,Number(localStorage.getItem("nashra-alert-lead-hours")||2)));vibration=localStorage.getItem("nashra-alert-vibration")==="true"}catch(e){}const f=forecast.hourly,m=marine.hourly,now=Date.now(),start=f.time.findIndex(t=>new Date(t).getTime()>=now-30*60*1000);if(start<0)return;const end=Math.min(f.time.length,start+leadHours+1);for(let i=start;i<end;i++){const time=f.time[i],mi=marineIndex(time),hour=time.slice(11,16),day=time.slice(0,10);const checks=[{id:0,label:"رياح قوية",value:f.wind_speed_10m[i],unit:"كم/س",ok:v=>v>=40},{id:1,label:"أمواج عالية",value:mi>=0?m.wave_height[mi]:null,unit:"م",ok:v=>v>=2.5},{id:2,label:"أمطار غزيرة",value:Array.isArray(f.precipitation)?f.precipitation[i]:null,unit:"مم/ساعة",ok:v=>v>=10}];for(const a of checks){if(!prefs[a.id]||a.value==null||!Number.isFinite(Number(a.value))||!a.ok(Number(a.value)))continue;const key="nashra-alert-sent-"+selected+"-"+a.id+"-"+day;if(localStorage.getItem(key))continue;const lead=Math.max(0,Math.round((new Date(time).getTime()-now)/3600000));const body=a.label+" متوقعة في "+zones[selected].name+" عند "+hour+"؛ القيمة "+Number(a.value).toFixed(1)+" "+a.unit+"؛ خلال نحو "+lead+" ساعة. تنبيه آلي استرشادي.";const options={body,icon:"./icon.svg",tag:key,data:{url:"./"}};if(vibration)options.vibrate=[200,100,200];navigator.serviceWorker.ready.then(reg=>reg.showNotification("النشرة البحرية – "+a.label,options)).catch(()=>{});localStorage.setItem(key,"1");}}}
-async function load(){const z=zones[selected];$("bulletinZoneName").textContent=z.name;setStatus("جارٍ جلب توقعات الطقس والأمواج…");$("updated").textContent="تحديث مباشر";
-const weatherURL="https://api.open-meteo.com/v1/forecast?latitude="+z.lat+"&longitude="+z.lon+"&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m,precipitation&forecast_days=7&timezone=Africa%2FTunis";
-const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction&forecast_days=7&cell_selection=sea&timezone=Africa%2FTunis";
-try{const [a,b]=await Promise.all([fetch(weatherURL),fetch(marineURL)]);if(!a.ok||!b.ok)throw Error("تعذر الاتصال بمصدر البيانات");const [wf,mf]=await Promise.all([a.json(),b.json()]);if(!wf.hourly||!mf.hourly||!wf.hourly.time?.length||!mf.hourly.time?.length)throw Error("البيانات الأسبوعية غير مكتملة");if(!Array.isArray(mf.hourly.wave_height)||!mf.hourly.wave_height.some(v=>v!==null&&Number.isFinite(Number(v))))throw Error("لا تتوفر قيم أمواج بحرية صالحة لهذه المنطقة");if(!Array.isArray(wf.hourly.wind_speed_10m)||!wf.hourly.wind_speed_10m.some(v=>v!==null&&Number.isFinite(Number(v))))throw Error("لا تتوفر قيم رياح صالحة لهذه المنطقة");if(!Array.isArray(wf.hourly.temperature_2m)||!Array.isArray(wf.hourly.surface_pressure))throw Error("بيانات الطقس غير مكتملة");forecast=wf;marine=mf;localStorage.setItem(cachedKey+"-"+selected,JSON.stringify({zone:selected,forecast,marine,saved:Date.now()}));renderCurrent();renderWeek();checkMarineAlerts();$("updated").textContent="آخر تحديث "+new Date().toLocaleTimeString("ar-TN",{hour:"2-digit",minute:"2-digit"});setStatus("تم جلب البيانات بنجاح · توقعات آلية وليست قياسات ميدانية.");}catch(e){let c=localStorage.getItem(cachedKey+"-"+selected);if(c){try{let x=JSON.parse(c);if(x.zone===selected){forecast=x.forecast;marine=x.marine;renderCurrent();renderWeek();$("updated").textContent="آخر نسخة محفوظة";setStatus("تعذر التحديث؛ تعرض آخر نشرة محفوظة دون اتصال.");return}}catch(_){}}
-setStatus("تعذر جلب البيانات حالياً. تحقق من الاتصال ثم أعد المحاولة.");$("weekly").innerHTML='<div class="empty">لا تتوفر بيانات مباشرة أو نسخة محفوظة لهذه المنطقة.</div>';}}
+async function load(){
+ const z=zones[selected];
+ $("bulletinZoneName").textContent=z.name;
+ setStatus("جارٍ جلب توقعات الطقس والأمواج…");
+ $("updated").textContent="تحديث مباشر";
+ const weatherURL="https://api.open-meteo.com/v1/forecast?latitude="+z.lat+"&longitude="+z.lon+"&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m,precipitation&forecast_days=7&timezone=Africa%2FTunis";
+ const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction&forecast_days=7&cell_selection=sea&timezone=Africa%2FTunis";
+ try{
+  const wr=await fetch(weatherURL);
+  if(!wr.ok)throw Error("تعذر جلب بيانات الطقس");
+  const wf=await wr.json();
+  if(!wf.hourly||!Array.isArray(wf.hourly.time)||!wf.hourly.time.length)throw Error("بيانات الطقس الأسبوعية غير مكتملة");
+  if(!Array.isArray(wf.hourly.wind_speed_10m)||!Array.isArray(wf.hourly.temperature_2m)||!Array.isArray(wf.hourly.surface_pressure))throw Error("بيانات الطقس الأساسية غير مكتملة");
+  forecast=wf;
+  let marineAvailable=false,marineError="";
+  try{
+   const mr=await fetch(marineURL);
+   if(!mr.ok)throw Error("مصدر الأمواج غير متاح");
+   const mf=await mr.json();
+   if(!mf.hourly||!Array.isArray(mf.hourly.time)||!Array.isArray(mf.hourly.wave_height))throw Error("بيانات الأمواج غير مكتملة");
+   marine=mf;
+   marineAvailable=mf.hourly.wave_height.some(v=>v!==null&&Number.isFinite(Number(v)));
+   if(!marineAvailable)marineError="لا تتوفر قيم أمواج صالحة لهذه المنطقة حالياً";
+  }catch(me){
+   marineError=me.message||"تعذر جلب بيانات الأمواج";
+   marine={hourly:{time:wf.hourly.time,wave_height:wf.hourly.time.map(()=>null),wave_period:wf.hourly.time.map(()=>null),wave_direction:wf.hourly.time.map(()=>null)}};
+  }
+  localStorage.setItem(cachedKey+"-"+selected,JSON.stringify({zone:selected,forecast,marine,saved:Date.now()}));
+  renderCurrent();renderWeek();checkMarineAlerts();
+  $("updated").textContent="آخر تحديث "+new Date().toLocaleTimeString("ar-TN",{hour:"2-digit",minute:"2-digit"});
+  setStatus(marineAvailable?"تم جلب بيانات الطقس والأمواج بنجاح · توقعات آلية وليست قياسات ميدانية.":"تم جلب بيانات الطقس؛ "+marineError+"، لذلك تظهر الأمواج «غير متاح حالياً».");
+ }catch(e){
+  let c=localStorage.getItem(cachedKey+"-"+selected);
+  if(c){
+   try{
+    let x=JSON.parse(c);
+    if(x.zone===selected&&x.forecast){
+     forecast=x.forecast;
+     marine=x.marine||{hourly:{time:forecast.hourly.time,wave_height:forecast.hourly.time.map(()=>null),wave_period:forecast.hourly.time.map(()=>null),wave_direction:forecast.hourly.time.map(()=>null)}};
+     renderCurrent();renderWeek();
+     $("updated").textContent="آخر نسخة محفوظة";
+     setStatus("تعذر التحديث؛ تعرض آخر نشرة محفوظة دون اتصال.");
+     return;
+    }
+   }catch(_){}
+  }
+  forecast=null;marine=null;
+  $("weekly").innerHTML='<div class="empty">تعذر جلب بيانات الطقس حالياً. <button class="primary" type="button" onclick="load()">إعادة المحاولة</button></div>';
+  setStatus((e.message||"تعذر جلب البيانات")+" · اضغط إعادة المحاولة.");
+ }
+}
 
 const directionSelect=$("directionFormat");directionSelect.value=localStorage.getItem("nashra-direction-format")||"cardinal";directionSelect.addEventListener("change",()=>{localStorage.setItem("nashra-direction-format",directionSelect.value);renderCurrent();renderWeek();});
 function showPage(page){document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));["homePage","bulletinPage","alertsPage","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==page));document.querySelector(".app").dataset.page=page;if(page==="homePage"){renderZones();renderFavs()}if(page==="alertsPage")renderAlerts();window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
