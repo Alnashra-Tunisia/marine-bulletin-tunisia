@@ -619,7 +619,7 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 
 
 /* Beaufort-based wind colors and compact horizontal speed indicator. */
-#bulletinPage .wind-meter{display:block;width:100%;height:5px;margin:3px 0 2px;border-radius:8px;background:#d5e6ec;overflow:hidden}
+#bulletinPage .wind-meter{display:block;width:100%;height:7px;margin:3px 0 2px;border-radius:8px;background:#d5e6ec;overflow:hidden}
 #bulletinPage .wind-meter-fill{display:block;height:100%;border-radius:8px;min-width:3px;transition:width .25s ease}
 #bulletinPage .wind-meter-fill.w0{background:#16A765}
 #bulletinPage .wind-meter-fill.w1{background:#E4C329}
@@ -627,7 +627,7 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 #bulletinPage .wind-meter-fill.w3{background:#D94343}
 #bulletinPage .wind-meter-fill.w4{background:#8E45B8}
 #bulletinPage .wind-meter-fill.wna{background:#91A8B2}
-@media(max-width:600px){#bulletinPage .wind-meter{height:5px;margin:2px 0 1px}#bulletinPage .day .wind-gust{font-size:8px;line-height:1.15;font-weight:700;color:#8a4b12}#bulletinPage .day .wind-detail{font-size:8px;line-height:1.15}}
+@media(max-width:600px){#bulletinPage .wind-meter{height:7px;margin:2px 0 1px}#bulletinPage .day .wind-gust{font-size:8px;line-height:1.15;font-weight:700;color:#8a4b12}#bulletinPage .day .wind-detail{font-size:8px;line-height:1.15}}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
@@ -672,7 +672,7 @@ function speedUnit(){return $("windUnit").value==="kn"?"عقدة":$("windUnit").
 function wave(v){if(v==null||!Number.isFinite(Number(v)))return null;return $("waveUnit").value==="ft"?v*3.28084:v}
 function dir(d){if(d==null||!Number.isFinite(Number(d)))return"—";const i=Math.round(d/45)%8;const f=$("directionFormat")?.value||"cardinal";return f==="degrees"?Math.round(Number(d))+"°":f==="arrows"?["↑","↗","→","↘","↓","↙","←","↖"][i]:["شمال","شمال شرقي","شرق","جنوب شرقي","جنوب","جنوب غربي","غرب","شمال غربي"][i]}
 function windClass(v){if(v==null||!Number.isFinite(Number(v)))return "wna";const k=Number(v);return k<20?"w0":k<39?"w1":k<62?"w2":k<89?"w3":"w4"}
-function windBar(v){if(v==null||!Number.isFinite(Number(v)))return "";const k=Math.max(0,Number(v));const width=Math.max(3,Math.min(100,k/118*100));return '<span class="wind-meter" role="img" aria-label="مؤشر سرعة الرياح"><span class="wind-meter-fill '+windClass(k)+'" style="width:'+width.toFixed(1)+'%"></span></span>'}
+function windBar(v){if(v==null||!Number.isFinite(Number(v)))return "";const k=Math.max(0,Number(v));const width=Math.max(6,Math.min(100,k/50*100));return '<span class="wind-meter" role="img" aria-label="مؤشر سرعة الرياح"><span class="wind-meter-fill '+windClass(k)+'" style="width:'+width.toFixed(1)+'%"></span></span>'}
 function fmt(v,n=0){return v==null||!Number.isFinite(Number(v))?"—":Number(v).toFixed(n)}
 let alertAudioContext=null;
 function playAlertSound(){try{if(!localStorage.getItem("nashra-alert-sound-enabled")||localStorage.getItem("nashra-alert-sound-enabled")!=="true")return;const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;if(!alertAudioContext)alertAudioContext=new AudioCtx();if(alertAudioContext.state==="suspended")alertAudioContext.resume().catch(()=>{});const ctx=alertAudioContext;const gain=ctx.createGain(),osc=ctx.createOscillator(),volume=Math.max(0,Math.min(100,Number(localStorage.getItem("nashra-alert-sound-volume")||60)))/100;osc.type="sine";osc.frequency.setValueAtTime(740,ctx.currentTime);osc.frequency.setValueAtTime(880,ctx.currentTime+0.16);gain.gain.setValueAtTime(Math.max(0.001,volume*0.28),ctx.currentTime);gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.48);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+0.5);}catch(e){}}
