@@ -68,5 +68,56 @@ for (const [name, lat, lon] of zones) {
   }
   await sleep(1200);
 }
+
+/*
+ * Sfax wind-model diagnostic: compare the same sea grid preference and
+ * identical local hourly timestamps across the blended forecast and
+ * individually selected global models. This is diagnostic only; it does
+ * not change the application data source.
+ */
+{
+  const lat = 34.74, lon = 10.78;
+  const models = ["best_match", "icon_seamless", "ncep_gfs_seamless", "ecmwf_ifs025"];
+  const results = [];
+  for (const model of models) {
+    const url = "https://api.open-meteo.com/v1/forecast"
+      + "?latitude=" + lat + "&longitude=" + lon
+      + "&hourly=wind_speed_10m,wind_gusts_10m"
+      + "&forecast_days=1&timezone=Africa%2FTunis"
+      + "&wind_speed_unit=kmh&cell_selection=sea&models=" + encodeURIComponent(model);
+    try {
+      const response = await fetchWithRetry(url);
+      const data = await response.json();
+      const h = data.hourly;
+      if (!h?.time?.length || !Array.isArray(h.wind_speed_10m)) throw new Error(data.reason || "hourly wind data missing");
+      results.push({model, data, hourly:h});
+      process.stdout.write("Sfax model OK | " + model + " | grid " + data.latitude + "," + data.longitude + " | elevation " + data.elevation + "m\\n");
+    } catch (error) {
+      process.stdout.write("Sfax model ERROR | " + model + " | " + error.message + "\\n");
+    }
+    await sleep(1200);
+  }
+  if (results.length) {
+    const base = results[0].hourly.time;
+    const now = Date.now();
+    let index = 0, best = Infinity;
+    for (let i=0;i<base.length;i++) {
+      const delta = Math.abs(new Date(base[i]).getTime()-now);
+      if (delta<best) {best=delta;index=i;}
+    }
+    process.stdout.write("Sfax same-hour wind comparison (km/h), local time\\n");
+    for (let i=Math.max(0,index-1);i<Math.min(base.length,index+5);i++) {
+      const cells = results.map(r => {
+        const j=r.hourly.time.indexOf(base[i]);
+        if (j<0) return r.model+"=n/a";
+        const w=r.hourly.wind_speed_10m[j];
+        const g=Array.isArray(r.hourly.wind_gusts_10m)?r.hourly.wind_gusts_10m[j]:null;
+        return r.model+"="+(w==null?"n/a":Number(w).toFixed(1))+" (gust "+(g==null?"n/a":Number(g).toFixed(1))+")";
+      });
+      process.stdout.write(base[i]+" | "+cells.join(" | ")+"\\n");
+    }
+  }
+}
+
 process.stdout.write(`النتيجة: ${zones.length-failed}/${zones.length} مناطق اجتازت فحص البيانات\\n`);
 if (failed) process.exitCode = 1;
