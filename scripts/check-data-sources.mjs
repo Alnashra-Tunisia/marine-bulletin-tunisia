@@ -41,7 +41,7 @@ async function fetchWithRetry(url) {
 
 for (const [name, lat, lon] of zones) {
   const common = `latitude=${lat}&longitude=${lon}&forecast_days=7&timezone=Africa%2FTunis`;
-  const weatherUrl = `https://api.open-meteo.com/v1/forecast?${common}&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m`;
+  const weatherUrl = `https://api.open-meteo.com/v1/forecast?${common}&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation_probability`;
   const marineUrl = `https://marine-api.open-meteo.com/v1/marine?${common}&cell_selection=sea&hourly=wave_height,wave_period,wave_direction`;
   try {
     // Keep requests sequential to avoid bursts against the free public API.
@@ -52,7 +52,7 @@ for (const [name, lat, lon] of zones) {
     const marine = await marineResponse.json();
     const w = weather.hourly, m = marine.hourly;
     if (!w?.time?.length || !m?.time?.length) throw new Error("مصفوفات الساعات غير موجودة");
-    for (const field of ["temperature_2m","surface_pressure","wind_speed_10m","wind_direction_10m"]) {
+    for (const field of ["temperature_2m","surface_pressure","wind_speed_10m","wind_gusts_10m","wind_direction_10m","precipitation_probability"]) {
       if (!Array.isArray(w[field]) || w[field].length !== w.time.length || !w[field].some(finite)) throw new Error(`بيانات غير مكتملة أو بلا قيم صالحة: ${field}`);
     }
     for (const field of ["wave_height","wave_period","wave_direction"]) {
