@@ -1073,3 +1073,24 @@ $("startApp").addEventListener("click",()=>{localStorage.setItem("nashra-welcome
 if(localStorage.getItem("nashra-welcome-seen")==="1")splashScreen.classList.add("hidden");
 renderZones();renderFavs();load();
 </script></body></html>
+/* v56: give the final hourly entries room and reduce the tide header height. */
+@media(max-width:600px){
+ #bulletinPage .day-title{min-height:33px!important;padding:4px 9px!important}
+ #bulletinPage .tide-day-summary{
+  gap:1px!important;margin:2px 4px!important;padding:2px 5px!important;
+ }
+ #bulletinPage .tide-day-summary .tide-summary-high,
+ #bulletinPage .tide-day-summary .tide-summary-low{
+  padding:2px 2px 3px!important;font-size:10px!important;line-height:1.05!important;
+ }
+ #bulletinPage .tide-day-summary .tide-summary-source{
+  padding:0 3px!important;font-size:7px!important;line-height:1!important;
+ }
+ #bulletinPage .tide-day-summary small{
+  font-size:6px!important;line-height:1!important;
+ }
+ #bulletinPage .day tbody tr{
+  height:60px!important;min-height:60px!important;flex:0 0 60px!important;
+ }
+ #bulletinPage .day .table-wrap{overflow-y:visible!important}
+}
