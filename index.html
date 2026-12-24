@@ -761,7 +761,7 @@ async function load(){
  else{forecast=null;marine=null;tideData=null;showUpdateMeta(null);$("weekly").innerHTML='<div class="empty">جارٍ تحميل بيانات النشرة… يرجى الانتظار قليلاً.</div>';}
  $("bulletinZoneName").textContent=z.name;
  setStatus("جارٍ تحديث توقعات الطقس والأمواج…");
- const weatherURL="https://api.open-meteo.com/v1/forecast?latitude="+z.lat+"&longitude="+z.lon+"&hourly=temperature_2m,pressure_msl,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,precipitation_probability&forecast_days=7&timezone=Africa%2FTunis&cell_selection=sea";
+ const weatherURL="https://api.open-meteo.com/v1/forecast?latitude="+z.lat+"&longitude="+z.lon+"&hourly=temperature_2m,pressure_msl,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,precipitation_probability&forecast_days=7&timezone=Africa%2FTunis&cell_selection=sea"+(selected===7?"&models=ecmwf_ifs025":"");
  const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction&forecast_days=7&cell_selection=sea&timezone=Africa%2FTunis";
  try{
   const wr=await fetchWithTimeout(weatherURL);
