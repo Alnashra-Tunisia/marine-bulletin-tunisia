@@ -935,6 +935,65 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
  #bulletinPage .day .air-pressure,#bulletinPage .day .wave-detail{font-size:8px!important;line-height:1.1!important}
  #bulletinPage .day .weather-icon{font-size:17px!important}
 }
+
+/* v59: final phone layout correction — align all six columns and keep wind bars inside wind column. */
+@media(max-width:600px){
+ #bulletinPage .day{
+  display:flex!important;flex-direction:column!important;
+  height:calc(100svh - 235px)!important;
+  min-height:calc(100svh - 235px)!important;
+  max-height:calc(100svh - 235px)!important;
+  overflow:hidden!important;
+ }
+ #bulletinPage .day .table-wrap{
+  display:flex!important;flex:1 1 0!important;min-height:0!important;height:0!important;
+  overflow:hidden!important;padding:0!important;
+ }
+ #bulletinPage .day table{
+  display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+  table-layout:fixed!important;
+ }
+ #bulletinPage .day thead{display:block!important;flex:0 0 auto!important;width:100%!important}
+ #bulletinPage .day thead tr{
+  display:grid!important;grid-template-columns:12% 34% 8% 17% 12% 17%!important;
+  width:100%!important;
+ }
+ #bulletinPage .day tbody{
+  display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+  width:100%!important;min-height:0!important;
+ }
+ #bulletinPage .day tbody tr{
+  display:grid!important;grid-template-columns:12% 34% 8% 17% 12% 17%!important;
+  flex:1 1 0!important;min-height:0!important;height:auto!important;width:100%!important;
+  padding:1px 0!important;gap:0!important;position:relative!important;
+ }
+ #bulletinPage .day tbody tr::before{display:none!important;content:none!important}
+ #bulletinPage .day tbody td{
+  display:flex!important;position:relative!important;min-width:0!important;min-height:0!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  padding:2px 1px!important;gap:2px!important;white-space:normal!important;
+  overflow:hidden!important;line-height:1.15!important;z-index:1!important;
+ }
+ #bulletinPage .day tbody td.wind-cell{
+  overflow:hidden!important;white-space:normal!important;
+ }
+ #bulletinPage .day tbody td.wind-cell::before{
+  content:""!important;display:block!important;position:absolute!important;
+  right:0!important;top:50%!important;transform:translateY(-50%)!important;
+  width:var(--wind-line-width,0%)!important;height:12px!important;
+  background:var(--wind-line-color,transparent)!important;border:1px solid #17394a!important;
+  border-radius:4px!important;opacity:.28!important;z-index:0!important;pointer-events:none!important;
+ }
+ #bulletinPage .day tbody td.wind-cell .wind-value,
+ #bulletinPage .day tbody td.wind-cell .wind-gust{position:relative!important;z-index:1!important}
+ #bulletinPage .day .wind-value{font-size:11px!important;line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere!important}
+ #bulletinPage .day .wind-gust{font-size:8px!important;line-height:1.1!important}
+ #bulletinPage .day .time-value{font-size:12px!important;line-height:1.15!important;white-space:nowrap!important}
+ #bulletinPage .day .air-temp{font-size:12px!important;padding:2px 2px!important}
+ #bulletinPage .day .air-pressure,#bulletinPage .day .wave-detail{font-size:8px!important;line-height:1.1!important}
+ #bulletinPage .day .weather-icon{font-size:16px!important}
+}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
