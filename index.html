@@ -823,6 +823,35 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 #refreshNow{background:linear-gradient(135deg,#087FA7,#06365F)!important;border:2px solid #F4C64E!important;color:#fff!important;box-shadow:0 3px 8px #001e3b55!important;opacity:1!important}
 #bulletinPage .day .time-value{color:#E32636!important;font-weight:900!important}
 
+
+/* v55: compact tide header and fit all eight hourly rows inside the phone bulletin. */
+@media(max-width:600px){
+ #bulletinPage .day-title{min-height:36px!important;padding:6px 10px!important}
+ #bulletinPage .tide-day-summary{
+  gap:2px!important;margin:3px 5px!important;padding:3px 6px!important;
+ }
+ #bulletinPage .tide-day-summary .tide-summary-high,
+ #bulletinPage .tide-day-summary .tide-summary-low{
+  padding:3px 2px 5px!important;font-size:11px!important;line-height:1.15!important;
+ }
+ #bulletinPage .tide-day-summary .tide-summary-high:after,
+ #bulletinPage .tide-day-summary .tide-summary-low:after{bottom:1px!important}
+ #bulletinPage .tide-day-summary .tide-summary-source{
+  padding:1px 4px!important;font-size:8px!important;line-height:1.1!important;
+ }
+ #bulletinPage .tide-day-summary small{
+  font-size:7px!important;line-height:1.05!important;
+ }
+ #bulletinPage .day .table-wrap{min-height:0!important;overflow:hidden!important;padding:0!important}
+ #bulletinPage .day tbody{min-height:0!important}
+ #bulletinPage .day tbody tr{
+  height:66px!important;min-height:66px!important;flex:0 0 66px!important;
+ }
+ #bulletinPage .day tbody td{
+  padding:2px 1px!important;gap:2px!important;line-height:1.15!important;
+ }
+}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
