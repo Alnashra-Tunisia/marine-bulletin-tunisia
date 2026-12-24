@@ -638,9 +638,9 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 
 /* Separate thin wind line on every hourly row, contained within the bulletin frame. */
 #bulletinPage .day tbody tr{position:relative;isolation:isolate}
-#bulletinPage .day tbody tr::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);height:3px;width:var(--wind-line-width,0%);background:var(--wind-line-color,transparent);border-radius:3px;opacity:.95;z-index:0;pointer-events:none;transition:width .25s ease}
+#bulletinPage .day tbody tr::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);height:15px;width:var(--wind-line-width,0%);background:var(--wind-line-color,transparent);border-radius:3px;opacity:.95;z-index:0;pointer-events:none;transition:width .25s ease}
 #bulletinPage .day tbody td{position:relative;z-index:1;background:transparent}
-#bulletinPage .day .wind{background:transparent!important;color:var(--ink)!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:2px;padding-right:2px}
+#bulletinPage .day .wind,#bulletinPage .day .wind-value{background:transparent!important;color:var(--ink)!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:2px;padding-right:2px;min-width:0;font-weight:900}
 #bulletinPage .day tbody tr{border-bottom:1px solid #d4e8f0}
 #bulletinPage .day tbody tr:nth-child(odd){background:#edf7fb}
 #bulletinPage .day tbody tr:nth-child(even){background:#e2f1f7}
@@ -769,7 +769,7 @@ function renderWeek(){
    const wd=mi>=0&&Array.isArray(m.wave_direction)?m.wave_direction[mi]:null;
    const hourNumber=Number(String(row.hour).slice(0,2));const isNight=hourNumber>=19||hourNumber<6;const weather=rain==null?"—":Number(rain)>=1?"🌧️":Number(rain)>0?"🌦️":(isNight?"🌙":"☀️");
    const windArrow=direction==null?"":'<span class="wind-direction" style="transform:rotate('+Number(direction)+'deg)">↑</span>';
-   html+='<tr'+windBar(w)+'><td><span class="cell-value time-value">'+row.hour+'</span></td><td><span class="wind '+windClass(w)+'">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit())+'</span><span class="wind-gust">'+(gust!=null?"هبّات "+fmt(speed(gust))+" "+speedUnit():"")+'</span><span class="wind-detail">'+windArrow+' '+(i===undefined?"—":dir(direction))+'</span></td><td><span class="weather-icon">'+weather+'</span><span class="weather-detail">'+(rain!=null&&Number(rain)>0?fmt(rain,1)+" مم":"")+(probability!=null?" · احتمال "+fmt(probability)+"%":"")+'</span></td><td><span class="air-temp">'+fmt(temperature,1)+'°</span><span class="air-pressure">'+fmt(pressure)+' hPa</span></td><td><span class="wave-height">'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</span><span class="wave-detail">'+(wd==null?"":Math.round(Number(wd))+"°")+" · "+fmt(p,1)+" ث"+'</span></td><td>'+tideCell(d+"T"+row.hour+":00")+'</td></tr>';
+   html+='<tr'+windBar(w)+'><td><span class="cell-value time-value">'+row.hour+'</span></td><td><span class="wind-value">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit())+'</span><span class="wind-gust">'+(gust!=null?"هبّات "+fmt(speed(gust))+" "+speedUnit():"")+'</span><span class="wind-detail">'+windArrow+' '+(i===undefined?"—":dir(direction))+'</span></td><td><span class="weather-icon">'+weather+'</span><span class="weather-detail">'+(rain!=null&&Number(rain)>0?fmt(rain,1)+" مم":"")+(probability!=null?" · احتمال "+fmt(probability)+"%":"")+'</span></td><td><span class="air-temp">'+fmt(temperature,1)+'°</span><span class="air-pressure">'+fmt(pressure)+' hPa</span></td><td><span class="wave-height">'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</span><span class="wave-detail">'+(wd==null?"":Math.round(Number(wd))+"°")+" · "+fmt(p,1)+" ث"+'</span></td><td>'+tideCell(d+"T"+row.hour+":00")+'</td></tr>';
   });
   html+="</tbody></table></div></article>";
  });
