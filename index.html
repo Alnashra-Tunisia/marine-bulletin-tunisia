@@ -761,6 +761,27 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
  #bulletinPage .day .wind-cell .wind-gust{grid-column:1 / 3;grid-row:2}
 }
 
+
+/* v51 preview: balanced hourly columns, single-line wind, icon-only weather, heat scale */
+@media(max-width:600px){
+ #bulletinPage .day thead tr,#bulletinPage .day tbody tr{grid-template-columns:10% 38% 10% 19% 11% 12%!important}
+ #bulletinPage .day tbody td.wind-cell{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:1px 2px!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important}
+ #bulletinPage .day .wind-value{display:block!important;width:100%;font-size:11px!important;line-height:1.2!important;font-weight:900!important;text-align:center!important;white-space:nowrap!important;letter-spacing:-.25px}
+ #bulletinPage .day .wind-gust{display:block!important;width:100%;font-size:9px!important;line-height:1.15!important;font-weight:800!important;text-align:center!important;color:#8a4b12!important}
+ #bulletinPage .day .wind-detail,#bulletinPage .day .weather-detail{display:none!important}
+ #bulletinPage .day .weather-icon{font-size:18px!important;line-height:1.2!important}
+ #bulletinPage .day .air-temp{display:inline-block!important;font-size:11px!important;font-weight:900!important;line-height:1.2!important;padding:3px 5px!important;border:1px solid currentColor!important;border-radius:7px!important;white-space:nowrap!important;box-shadow:0 1px 2px #123b5920}
+ #bulletinPage .day .air-temp.temp-cold{background:#d9efff!important;color:#075b9a!important;border-color:#70b9e8!important}
+ #bulletinPage .day .air-temp.temp-mild{background:#dff5df!important;color:#176b35!important;border-color:#83c98d!important}
+ #bulletinPage .day .air-temp.temp-warm{background:#fff0b8!important;color:#795300!important;border-color:#e7bd48!important}
+ #bulletinPage .day .air-temp.temp-hot{background:#ffd5b8!important;color:#9b3512!important;border-color:#ed8c57!important}
+ #bulletinPage .day .air-temp.temp-na{background:#e6f0f4!important;color:#587786!important;border-color:#b7cbd4!important}
+ #bulletinPage .day .air-pressure{font-size:9px!important;line-height:1.15!important;font-weight:800!important}
+ #bulletinPage .day .wave-height{font-size:10px!important}
+ #bulletinPage .day .wave-detail{font-size:8px!important}
+ #bulletinPage .day .time-value{display:inline!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;font-size:10px!important}
+ #bulletinPage .day tbody td:first-child{border:0!important}
+}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
@@ -878,13 +899,14 @@ function renderWeek(){
    const temperature=i!==undefined&&Array.isArray(f.temperature_2m)?f.temperature_2m[i]:null;
    const rain=i!==undefined&&Array.isArray(f.precipitation)?f.precipitation[i]:null;
    const probability=i!==undefined&&Array.isArray(f.precipitation_probability)?f.precipitation_probability[i]:null;
+   const weatherCode=i!==undefined&&Array.isArray(f.weather_code)?f.weather_code[i]:null;
    const mi=i!==undefined?marineIndex(f.time[i]):-1;
    const h=mi>=0&&Array.isArray(m.wave_height)?m.wave_height[mi]:null;
    const p=mi>=0&&Array.isArray(m.wave_period)?m.wave_period[mi]:null;
    const wd=mi>=0&&Array.isArray(m.wave_direction)?m.wave_direction[mi]:null;
-   const hourNumber=Number(String(row.hour).slice(0,2));const isNight=hourNumber>=19||hourNumber<6;const weather=rain==null?"—":Number(rain)>=1?"🌧️":Number(rain)>0?"🌦️":(isNight?"🌙":"☀️");
+   const hourNumber=Number(String(row.hour).slice(0,2));const isNight=hourNumber>=19||hourNumber<6;const code=Number(weatherCode);const weather=weatherCode==null?(rain!=null&&Number(rain)>0?"🌧️":(isNight?"🌙":"☀️")):([0].includes(code)?(isNight?"🌙":"☀️"):[1,2].includes(code)?"🌤️":[3,45,48].includes(code)?"☁️":[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)?"🌧️":[71,73,75,77,85,86].includes(code)?"🌨️":(isNight?"🌙":"☁️"));
    const windArrow=direction==null?"":'<span class="wind-direction" style="transform:rotate('+Number(direction)+'deg)">↑</span>';
-   html+='<tr'+windBar(w)+'><td><span class="cell-value time-value">'+row.hour+'</span></td><td class="wind-cell"><span class="wind-value">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit())+'</span><span class="wind-detail">'+(i===undefined?"—":dir(direction))+'</span><span class="wind-gust">'+(gust!=null?fmt(speed(gust))+" "+speedUnit():"")+'</span></td><td><span class="weather-icon">'+weather+'</span><span class="weather-detail">'+(rain!=null&&Number(rain)>0?fmt(rain,1)+" مم":"")+(probability!=null?" · احتمال "+fmt(probability)+"%":"")+'</span></td><td><span class="air-temp">'+fmt(temperature,1)+'°</span><span class="air-pressure">'+fmt(pressure)+'</span></td><td><span class="wave-height">'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</span><span class="wave-detail">'+(wd==null?"":Math.round(Number(wd))+"°")+" · "+fmt(p,1)+" ث"+'</span></td><td>'+tideCell(d+"T"+row.hour+":00")+'</td></tr>';
+   html+='<tr'+windBar(w)+'><td><span class="cell-value time-value">'+row.hour+'</span></td><td class="wind-cell"><span class="wind-value">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit()+" "+dir(direction))+'</span><span class="wind-gust">'+(gust!=null?fmt(speed(gust))+" "+speedUnit():"")+'</span></td><td><span class="weather-icon">'+weather+'</span></td><td><span class="air-temp '+(temperature==null?"temp-na":Number(temperature)<10?"temp-cold":Number(temperature)<20?"temp-mild":Number(temperature)<28?"temp-warm":"temp-hot")+'">'+fmt(temperature,1)+'°</span><span class="air-pressure">'+fmt(pressure)+'</span></td><td><span class="wave-height">'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</span><span class="wave-detail">'+(wd==null?"":Math.round(Number(wd))+"°")+" · "+fmt(p,1)+" ث"+'</span></td><td>'+tideCell(d+"T"+row.hour+":00")+'</td></tr>';
   });
   html+="</tbody></table></div></article>";
  });
@@ -906,7 +928,7 @@ async function load(){
  else{forecast=null;marine=null;tideData=null;showUpdateMeta(null);$("weekly").innerHTML='<div class="empty">جارٍ تحميل بيانات النشرة… يرجى الانتظار قليلاً.</div>';}
  $("bulletinZoneName").textContent=z.name;
  setStatus("جارٍ تحديث توقعات الطقس والأمواج…");
- const weatherURL="https://api.open-meteo.com/v1/forecast?latitude="+z.lat+"&longitude="+z.lon+"&hourly=temperature_2m,pressure_msl,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,precipitation_probability&forecast_days=7&timezone=Africa%2FTunis&cell_selection=sea"+(selected===7?"&models=ecmwf_ifs025":"");
+ const weatherURL="https://api.open-meteo.com/v1/forecast?latitude="+z.lat+"&longitude="+z.lon+"&hourly=temperature_2m,pressure_msl,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,precipitation_probability,weather_code&forecast_days=7&timezone=Africa%2FTunis&cell_selection=sea"+(selected===7?"&models=ecmwf_ifs025":"");
  const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction&forecast_days=7&cell_selection=sea&timezone=Africa%2FTunis";
  try{
   const wr=await fetchWithTimeout(weatherURL);
