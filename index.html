@@ -852,6 +852,42 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
  }
 }
 
+
+/* v57: show all eight fixed hourly entries without stretching or clipping rows. */
+@media(max-width:600px){
+ #bulletinPage .day{
+  height:auto!important;min-height:0!important;display:block!important;
+ }
+ #bulletinPage .day .table-wrap{
+  display:block!important;flex:none!important;height:auto!important;min-height:0!important;
+  overflow:visible!important;padding:0!important;
+ }
+ #bulletinPage .day table{
+  display:block!important;width:100%!important;height:auto!important;min-width:0!important;
+  table-layout:fixed!important;
+ }
+ #bulletinPage .day tbody{
+  display:block!important;width:100%!important;min-height:0!important;flex:none!important;
+ }
+ #bulletinPage .day tbody tr{
+  display:grid!important;grid-template-columns:10% 38% 10% 19% 11% 12%!important;
+  flex:none!important;height:auto!important;min-height:68px!important;
+  padding:3px 0!important;gap:0!important;
+ }
+ #bulletinPage .day tbody td{
+  display:flex!important;min-width:0!important;min-height:60px!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  padding:3px 1px!important;gap:2px!important;white-space:normal!important;
+  overflow:visible!important;line-height:1.2!important;
+ }
+ #bulletinPage .day .time-value{font-size:12px!important}
+ #bulletinPage .day-title{min-height:33px!important;padding:4px 9px!important}
+ #bulletinPage .tide-day-summary{gap:1px!important;margin:2px 4px!important;padding:2px 5px!important}
+ #bulletinPage .tide-day-summary .tide-summary-high,
+ #bulletinPage .tide-day-summary .tide-summary-low{padding:2px 2px 3px!important;font-size:10px!important;line-height:1.05!important}
+ #bulletinPage .tide-day-summary .tide-summary-source{padding:0 3px!important;font-size:7px!important;line-height:1!important}
+ #bulletinPage .tide-day-summary small{font-size:6px!important;line-height:1!important}
+}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
