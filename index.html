@@ -823,6 +823,22 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 #refreshNow{background:linear-gradient(135deg,#087FA7,#06365F)!important;border:2px solid #F4C64E!important;color:#fff!important;box-shadow:0 3px 8px #001e3b55!important;opacity:1!important}
 #bulletinPage .day .time-value{color:#E32636!important;font-weight:900!important}
 
+
+/* Preview only: subtle marine emblem watermark behind the page content. */
+.main{position:relative;isolation:isolate}
+.main::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ background-image:url("icon.svg");
+ background-repeat:no-repeat;
+ background-position:center 42%;
+ background-size:min(78vw,390px) auto;
+ opacity:.075;
+}
+.main>*{position:relative;z-index:1}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
@@ -1044,18 +1060,3 @@ $("startApp").addEventListener("click",()=>{localStorage.setItem("nashra-welcome
 if(localStorage.getItem("nashra-welcome-seen")==="1")splashScreen.classList.add("hidden");
 renderZones();renderFavs();load();
 </script></body></html>
-
-/* Preview only: subtle marine emblem watermark behind every page surface. */
-.main{position:relative;isolation:isolate}
-.main::before{
- content:"";
- position:absolute;
- inset:0;
- z-index:-1;
- pointer-events:none;
- background-image:url("icon.svg");
- background-repeat:no-repeat;
- background-position:center 42%;
- background-size:min(78vw,390px) auto;
- opacity:.075;
-}
