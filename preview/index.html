@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123B59"><meta name="description" content="النشرة البحرية – تونس: متابعة الرياح والأمواج وأحوال البحر على المناطق البحرية التونسية.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<title>النشرة البحرية – تونس</title>
+<style>
+:root{--ocean:#123B59;--turq:#20A6A6;--ice:#E6F0F4;--sand:#E6B65C;--ink:#123B59;--muted:#587786;--white:#fff;--line:#C5D9E2;--green:#16C653;--yellow:#FFDD00;--orange:#FF8A00;--red:#F32727;--purple:#168BCE}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 46%,#E6F0F4 100%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}button,select{font:inherit}.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:82px}.hero{background:linear-gradient(145deg,#123B59 0%,#185B73 52%,#20A6A6 100%);color:#fff;padding:20px 18px 22px;border-radius:0 0 26px 26px;box-shadow:0 5px 18px #123b5926}.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:17px;background:#ffffff18;border:1px solid #ffffff35;display:grid;place-items:center;font-size:28px} .logo img{width:100%;height:100%;object-fit:contain;border-radius:16px}.brand h1{font-size:20px;margin:0 0 4px}.brand p{font-size:12px;margin:0;color:#DCE9EC}.topline{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}.topline small{color:#DCE9EC}.select-wrap select{background:#fff;color:var(--ocean);border:0;border-radius:12px;padding:10px 12px;max-width:210px;font-weight:700}.status{font-size:11px;margin-top:12px;color:#DCE9EC}.update-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #ffffff35;font-size:10px;color:#E6F0F4}.update-bar button{flex:0 0 auto;border:1px solid #E6B65C;border-radius:9px;background:#ffffff18;color:#fff;padding:6px 9px;font-size:10px;font-weight:800}.update-bar button:active{opacity:.75}.main{padding:16px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px}.section-head h2{font-size:17px;margin:0;color:var(--ocean)}.section-head small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:linear-gradient(145deg,#FFFFFF,#F7FAFB);border:1px solid var(--line);border-radius:17px;padding:13px;min-height:105px;box-shadow:0 3px 12px #123b5908}.metric .k{font-size:12px;color:var(--muted)}.metric .v{font-size:25px;font-weight:800;color:var(--ocean);margin:7px 0 2px;direction:ltr;text-align:right}.metric .sub{font-size:11px;color:var(--muted)}.metric.accent{background:linear-gradient(145deg,#E6F0F4,#D5ECEC);border-color:#9BC7C9}.metric.waves{background:linear-gradient(145deg,#FBF6E9,#F3E4BF);border-color:#E6B65C}.notice{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:12px;color:#587786}.notice strong{color:var(--ocean)}.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 10px}.tab{border:1px solid var(--line);background:#fff;color:var(--ocean);border-radius:20px;padding:8px 13px;white-space:nowrap;font-size:12px}.tab.active{background:var(--ocean);color:#fff;border-color:var(--ocean)}.day{background:#fff;border:1px solid #C5D9E2;border-radius:20px;margin:18px 0 26px;overflow:hidden;min-height:calc(100svh - 112px);scroll-margin-top:12px;box-shadow:0 8px 24px #123B5912}.day .table-wrap{padding-bottom:8px}.day table{min-width:720px}.day tbody tr{height:43px}.day tbody tr:nth-child(even){background:#F7FAFB}.day-title{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,#DCE9EC,#C5D9E2);padding:12px 14px;border-bottom:1px solid #9BC7C9}.day-title b{color:var(--ocean)}.day-title span{font-size:11px;color:var(--muted)}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:540px;font-size:12px;text-align:center}th{background:#DCE9EC;color:#123B59;font-weight:800;padding:10px 6px;white-space:nowrap}td{padding:10px 6px;border-top:1px solid #edf2f4;white-space:nowrap}td:first-child{font-weight:700;color:var(--ocean)}.wind{display:inline-block;border-radius:7px;padding:4px 7px;color:#17313a;font-weight:800;min-width:48px}.w0{background:#C7F7D7;color:#075B2B}.w1{background:#FFF2A6;color:#654D00}.w2{background:#FFD1A3;color:#793600}.w3{background:#FFB5B5;color:#850000}.w4{background:#E6C5FF;color:#4B0875}.wna{background:#E6F0F4;color:#587786}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}.panel h3{margin:0 0 10px;color:var(--ocean);font-size:15px}.legend{display:flex;gap:9px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:4px}.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;background:linear-gradient(180deg,#185B73,#123B59);border-top:1px solid #20A6A6;display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));}.bottom-inner{width:min(760px,100%);display:flex;justify-content:space-around}.nav{border:0;background:transparent;color:#E6F0F4;font-size:10px;padding:5px 3px;display:grid;gap:3px;justify-items:center;min-width:0}.nav i{font-style:normal;font-size:19px}.nav.active{color:#E6B65C;font-weight:900}.hidden{display:none!important}.fav-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;color:var(--ocean)}.pill{display:inline-block;background:#E6F0F4;color:#185B73;border-radius:20px;padding:4px 8px;font-size:11px}.primary{border:0;border-radius:12px;background:linear-gradient(135deg,#185B73,#123B59);color:#fff;font-weight:800;padding:11px 16px;cursor:pointer}.primary:disabled{opacity:.5;cursor:not-allowed}.footer-note{text-align:center;color:#587786;font-size:10px;padding:20px 8px}@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{margin-top:12px;border-radius:26px}.app{padding-top:0}}
+.marine-map{height:390px;width:100%;border-radius:14px;overflow:hidden;background:#E6F0F4;z-index:1}.map-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.map-stat{background:#F7FAFB;border:1px solid var(--line);border-radius:12px;padding:9px}.map-stat small{display:block;color:var(--muted);font-size:10px}.map-stat b{display:block;color:var(--ocean);font-size:15px;margin-top:4px}.map-tools{display:flex;align-items:center;gap:10px;margin:10px 0}.map-tools input{flex:1;min-width:0}.map-time{font-size:12px;color:var(--ocean);font-weight:700;min-width:58px}.wind-arrow-icon{background:transparent;border:0}.wind-arrow-icon span{display:block;font-size:27px;font-weight:900;line-height:28px;text-shadow:0 1px 3px #fff,0 0 4px #fff;transform-origin:center}.leaflet-popup-content{font-family:system-ui,Tahoma,Arial,sans-serif;line-height:1.8;text-align:right;min-width:155px}.map-note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:8px}
+/* Mobile: compact hourly detail cards, preserving all eight data fields. */
+@media(max-width:600px){
+.main{padding:12px}
+.day{min-height:calc(100svh - 104px);margin:14px 0 22px;scroll-margin-top:8px}
+.day .table-wrap{overflow:visible;padding:4px 7px 10px}
+.day table{min-width:0;width:100%;table-layout:fixed;font-size:10px}
+.day thead{display:none}
+.day tbody{display:block;width:100%}
+.day tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px 2px;border-bottom:1px solid #E6F0F4;height:auto;min-height:76px}
+.day tbody tr:nth-child(odd){background:#F7FAFB}
+.day tbody td{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 1px;border:0;white-space:normal;overflow-wrap:anywhere;font-size:10px;line-height:1.35}
+.day tbody td:before{font-size:9px;font-weight:700;color:#587786;line-height:1.2}
+.day tbody td:nth-child(1):before{content:"الساعة"}
+.day tbody td:nth-child(2):before{content:"الرياح"}
+.day tbody td:nth-child(3):before{content:"الاتجاه"}
+.day tbody td:nth-child(4):before{content:"الأمواج"}
+.day tbody td:nth-child(5):before{content:"الفترة"}
+.day tbody td:nth-child(6):before{content:"حرارة الهواء"}
+.day tbody td:nth-child(7):before{content:"الضغط"}
+.day tbody td:nth-child(8):before{content:"المد والجزر"}
+.day .wind{min-width:0;padding:3px 4px;font-size:10px}
+.day-title{gap:8px;align-items:flex-start}
+.day-title b{font-size:13px}
+.day-title span{font-size:10px;text-align:left}
+.bulletin-guide{line-height:1.8}
+}
+
+/* Approved six-screen reference redesign */
+:root{--ocean:#073B66;--turq:#13AFC0;--ice:#EAF7FC;--sand:#F4C64E;--ink:#08395D;--muted:#52768C;--line:#B7D9E9}
+body{background:linear-gradient(180deg,#d7eff8,#f5fbff 42%,#dceff7);color:var(--ink)}
+.app{max-width:560px;background:#f4fbff;box-shadow:0 0 32px #06395d22;padding-bottom:86px}
+.hero{background:linear-gradient(145deg,#052e55,#075b88 58%,#12a9ba);border-radius:0 0 22px 22px;padding:13px 15px 15px;box-shadow:0 5px 18px #052e5540;border-bottom:3px solid var(--sand)}
+.brand h1{font-size:19px;text-shadow:0 2px 3px #001c35}.logo{border-radius:50%;border:2px solid #f4c64e;background:#fff;overflow:hidden}
+.topline{margin-top:12px}.select-wrap select{border:2px solid #9edbe8;border-radius:10px}
+.main{padding:12px}.section-head{margin:5px 0 11px}.section-head h2{font-size:18px;font-weight:900}
+#homePage{display:flex;flex-direction:column;gap:9px}
+#homePage .home-map-panel{order:1;margin:0;padding:10px;border:2px solid #9bcfe3;background:linear-gradient(160deg,#fff,#e7f7fc);box-shadow:0 4px 14px #073b661a}
+#homePage .grid{order:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#homePage>.notice{order:3;margin:0}
+#homePage .home-map-panel>.panel{margin:0;padding:8px;border:0;background:transparent}
+.marine-map{height:430px;border:2px solid #fff;box-shadow:inset 0 0 0 1px #83c6df,0 3px 12px #073b6625;border-radius:13px}
+.map-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.map-stat,.metric,.panel,.day{border:1px solid #a9d4e6;box-shadow:0 4px 13px #06395d13}
+.metric{border-radius:14px;min-height:88px;padding:10px;background:linear-gradient(145deg,#fff,#e7f5fb)}
+.metric.accent{background:linear-gradient(145deg,#d8f5f8,#bde9ee);border-color:#53bdca}
+.metric.waves{background:linear-gradient(145deg,#fff8df,#f5e6b5);border-color:#e6b64d}
+.metric .v{font-size:23px}
+.notice{border:1px solid #a9d4e6;background:#fff;border-radius:12px}
+.bottom{background:linear-gradient(180deg,#087a9d,#052f57);border-top:3px solid #f4c64e;padding-top:6px}
+.bottom-inner{max-width:560px}.nav{font-size:10px;color:#eaf7fc;min-width:55px}.nav i{font-size:21px}.nav.active{color:#ffd45d}
+.tab,.pill{border-radius:9px}.primary{background:linear-gradient(135deg,#087fa7,#06365f);border:1px solid #f4c64e;box-shadow:0 3px 8px #06395d30}
+.day{border-radius:13px;border:2px solid #9bcfe3}.day-title{background:linear-gradient(90deg,#07517e,#087fa7);color:#fff;border:0}.day-title b,.day-title span{color:#fff}
+th{background:#d5edf6;color:#06395f}td{border-color:#e0eff5}.day tbody tr:nth-child(even){background:#f0f9fc}
+#zonesPage .panel,#settingsPage .panel,#alertsPage .panel{border-radius:14px;background:linear-gradient(150deg,#fff,#eaf7fc);border:1px solid #a9d4e6}
+.zone-row{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #dcecf3}
+.zone-thumb{width:58px;height:48px;flex:0 0 58px;border-radius:9px;display:grid;place-items:center;color:white;font-size:25px;background:linear-gradient(145deg,#0b4e7a,#11a9bd 60%,#f2c34d);box-shadow:inset 0 0 0 1px #fff8}
+.zone-name{flex:1;text-align:right;border:0!important;background:transparent!important;font-weight:900;color:#073b66}
+#settingsPage label,#alertsPage label{display:block;padding:11px 5px;border-bottom:1px solid #dcecf3;font-weight:700}
+#settingsPage select,#alertsPage select{border:1px solid #9bcfe3;border-radius:9px;padding:8px;background:#fff;color:#073b66}
+#alertsPage input[type=checkbox]{accent-color:#0786a9;width:18px;height:18px;vertical-align:middle}
+.footer-note{background:#e1f1f7;color:#426b81;margin-top:12px}
+.splash-screen{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;background:radial-gradient(ellipse at 50% 35%,#1486a8,#07517d 48%,#032b50);color:#fff}
+.splash-inner{width:min(420px,100%);padding:25px 18px;border:2px solid #e9bd48;border-radius:25px;background:linear-gradient(160deg,#ffffff18,#001e3b55);box-shadow:0 12px 35px #00182f88}
+.splash-logo{width:178px;height:178px;object-fit:contain;filter:drop-shadow(0 7px 8px #001d38aa);margin:0 auto 12px}
+.splash-screen h1{font-size:29px;line-height:1.5;margin:5px 0;color:#fff;text-shadow:0 3px 5px #001c35}
+.splash-screen h1 span{color:#ffd34e}.splash-screen p{font-size:14px;color:#e6f5fb;line-height:1.9}
+.splash-screen .primary{font-size:17px;padding:13px 35px;margin-top:13px}
+@media(max-width:600px){.app{width:100%}.marine-map{height:390px}.main{padding:10px}.day{margin:12px 0 20px}}
+
+/* Full-screen reading pass: page surfaces, not just colored headings. */
+html,body{min-height:100%;background:#dceef6}
+body{background:linear-gradient(155deg,#cce8f2 0%,#eaf6fb 48%,#c8e4ef 100%)}
+.app{min-height:100svh;background:linear-gradient(180deg,#e9f6fb,#d9edf5);padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.main{min-height:calc(100svh - 190px);padding:10px;background:linear-gradient(160deg,#e5f3f8,#d5eaf3 60%,#eaf6fa)}
+#bulletinPage,#zonesPage,#settingsPage,#alertsPage{min-height:calc(100svh - 205px);padding:12px;border:1px solid #9cc8da;border-radius:17px;background:linear-gradient(155deg,#d5edf6 0%,#eaf7fb 55%,#cce6f0 100%);box-shadow:inset 0 1px 0 #ffffff,0 5px 16px #073b6618}
+#bulletinPage .section-head,#zonesPage .section-head,#settingsPage .section-head,#alertsPage .section-head{padding:10px 12px;margin:-12px -12px 12px;border-radius:15px 15px 9px 9px;background:linear-gradient(100deg,#073b66,#087b9d);border-bottom:3px solid #f4c64e}
+#bulletinPage .section-head h2,#zonesPage .section-head h2,#settingsPage .section-head h2,#alertsPage .section-head h2{color:#fff}
+#bulletinPage .section-head small{color:#e4f5fb}
+#bulletinPage .legend{padding:8px 9px;border-radius:10px;background:#c4e3ef;color:#164d6c}
+.bulletin-guide{background:linear-gradient(120deg,#d3edf5,#eaf7fb);color:#164d6c;border-color:#8fc3d8}
+#bulletinPage .day{margin:10px 0 16px;min-height:calc(100svh - 235px);background:linear-gradient(160deg,#eaf7fb,#d5edf5);border:2px solid #79b9d2;box-shadow:0 5px 18px #073b6620}
+.day-title{min-height:42px;background:linear-gradient(95deg,#06365f,#087fa7);border-bottom:2px solid #f4c64e}
+.day-title b,.day-title span{color:#fff}
+#zonesPage .panel,#settingsPage .panel,#alertsPage .panel{background:linear-gradient(145deg,#eaf7fb,#cfe8f2);border:1px solid #8dbfd3;box-shadow:0 4px 12px #073b6618}
+#zonesPage .panel h3,#settingsPage .panel h3,#alertsPage .panel h3{color:#063b66;border-bottom:1px solid #9ccbdc;padding-bottom:8px}
+#zonesPage .zone-row{background:linear-gradient(90deg,#eaf7fb,#d9eef5);padding:9px 7px;border-radius:10px;margin:5px 0;border:1px solid #c0deea}
+#zonesPage .zone-thumb{border:1px solid #f4c64e}
+#zonesPage .fav-btn:not(.zone-name){background:#fff2c8;border-color:#e2bb52;color:#684c00}
+#settingsPage label,#alertsPage label{color:#104768;background:#e4f3f8;border-radius:9px;margin:5px 0;padding:10px}
+#settingsPage select,#alertsPage select{background:#fff;border:1px solid #75b5ce;color:#073b66;font-weight:700}
+#alertsPage .panel>p,#settingsPage .panel>p,#zonesPage .panel>p{color:#315f78!important;line-height:1.8}
+#homePage{min-height:calc(100svh - 205px);padding:10px;border-radius:17px;background:linear-gradient(155deg,#d5edf6,#edf8fb 55%,#cce6f0);border:1px solid #9cc8da}
+#homePage .section-head{padding:8px 10px;border-radius:10px;background:linear-gradient(100deg,#073b66,#087b9d);border-bottom:2px solid #f4c64e}
+#homePage .section-head h2,#homePage .section-head small{color:#fff}
+#homePage .home-map-panel{background:linear-gradient(145deg,#d5edf6,#edf8fb);border:1px solid #8fc3d8}
+#homePage .home-map-panel>.section-head{background:transparent;border:0;padding:0}
+#homePage .home-map-panel>.section-head h2{color:#073b66}
+#homePage .home-map-panel>.panel{background:linear-gradient(150deg,#dff1f7,#c9e5ef);border:1px solid #a5d0df}
+#homePage .metric{background:linear-gradient(145deg,#f0f9fc,#cfe9f2);border-color:#8fc3d8}
+#homePage .metric.accent{background:linear-gradient(145deg,#c5edf0,#a9dfe4)}
+#homePage .metric.waves{background:linear-gradient(145deg,#fff3ce,#f1dda0)}
+#homePage>.notice{background:linear-gradient(120deg,#eaf7fb,#cfe8f2);color:#315f78}
+.marine-map{height:clamp(300px,43svh,470px);background:#b9dce9}
+.bottom{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+@media(max-width:600px){
+ .app{max-width:none}
+ .main{padding:8px;min-height:calc(100svh - 170px)}
+ #bulletinPage,#zonesPage,#settingsPage,#alertsPage,#homePage{min-height:calc(100svh - 180px);padding:9px}
+ #bulletinPage .section-head,#zonesPage .section-head,#settingsPage .section-head,#alertsPage .section-head{margin:-9px -9px 9px}
+ #bulletinPage .legend{font-size:9px;gap:6px}
+ #bulletinPage .bulletin-guide{font-size:10px;padding:7px 9px;margin:7px 0;line-height:1.5}
+ #bulletinPage .day{min-height:calc(100svh - 205px);margin:7px 0 12px;border-radius:11px}
+ #bulletinPage .day .table-wrap{overflow-x:auto;overflow-y:hidden;padding:0}
+ #bulletinPage .day table{display:table;width:100%;min-width:650px;table-layout:auto;font-size:10px}
+ #bulletinPage .day thead{display:none}
+ #bulletinPage .day tbody{display:table-row-group}
+ #bulletinPage .day tbody tr{display:table-row;height:21px;min-height:0;padding:0;border:0}
+ #bulletinPage .day tbody tr:nth-child(odd){background:#e7f4f9}
+ #bulletinPage .day tbody tr:nth-child(even){background:#d5eaf2}
+ #bulletinPage .day tbody td{display:table-cell;padding:2px 5px;height:21px;min-width:0;white-space:nowrap;overflow-wrap:normal;font-size:10px;line-height:1.15;border-bottom:1px solid #c3dfe9}
+ #bulletinPage .day tbody td:before{content:none!important;display:none}
+ #bulletinPage .day .wind{font-size:9px;padding:2px 4px;min-width:0}
+ #bulletinPage .day-title{min-height:37px;padding:8px 10px}
+ #bulletinPage .day-title b{font-size:12px}
+ #bulletinPage .day-title span{font-size:9px}
+ #homePage .marine-map{height:clamp(280px,42svh,430px)}
+ #zonesPage .panel,#settingsPage .panel,#alertsPage .panel{padding:11px;margin:8px 0}
+}
+
+
+/* Final approved mobile layout corrections */
+.app[data-page="zonesPage"] .topline,.app[data-page="settingsPage"] .topline,.app[data-page="alertsPage"] .topline{display:none}
+.app[data-page="settingsPage"] .hero,.app[data-page="alertsPage"] .hero,.app[data-page="zonesPage"] .hero{padding-bottom:12px}
+#bulletinPage .day{min-height:calc(100svh - 230px);display:flex;flex-direction:column;margin:8px 0 14px}
+#bulletinPage .day .table-wrap{flex:1;display:flex;align-items:stretch;overflow:visible;padding:0}
+#bulletinPage .day table{min-width:0;width:100%;table-layout:fixed}
+#bulletinPage .day tbody{display:block;width:100%}
+#bulletinPage .day tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 5px;padding:5px 6px;min-height:0;border-bottom:1px solid #b9dce9}
+#bulletinPage .day tbody td{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:3px 1px;min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:11px;line-height:1.25;border:0}
+#bulletinPage .day tbody td:before{font-size:9px;font-weight:800;color:#315f78;flex:0 0 auto}
+#bulletinPage .day tbody td:nth-child(1):before{content:"الساعة"}
+#bulletinPage .day tbody td:nth-child(2):before{content:"سرعة الرياح"}
+#bulletinPage .day tbody td:nth-child(3):before{content:"الاتجاه"}
+#bulletinPage .day tbody td:nth-child(4):before{content:"الضغط"}
+#bulletinPage .day tbody td:nth-child(5):before{content:"الحرارة"}
+#bulletinPage .day tbody td:nth-child(6):before{content:"ارتفاع الموج"}
+#bulletinPage .day tbody td:nth-child(7):before{content:"المد والجزر"}
+#bulletinPage .day .wind{font-size:12px;padding:3px 7px}
+.wave-period{display:block;font-size:9px;color:#52768c}
+#bulletinPage .day-title{padding:9px 12px}
+#homePage .home-map-panel{padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#homePage .home-map-panel>.section-head,#homePage .home-map-panel>.panel>h3,#homePage .home-map-panel .map-summary,#homePage .home-map-panel .map-note{display:none!important}
+#homePage .home-map-panel>.panel{padding:0!important;margin:0!important;border:0!important;background:transparent!important}
+#homePage .marine-map{height:clamp(390px,66svh,700px);width:100%;border-radius:15px}
+.wind-arrow-icon span{opacity:.72;text-shadow:0 1px 4px #fff,0 0 7px #fff}
+#settingsPage,#alertsPage{min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:flex-start}
+#settingsPage .panel,#alertsPage .panel{margin:6px 0;padding:10px}
+#settingsPage label,#alertsPage label{padding:7px 8px;margin:3px 0;font-size:13px}
+@media(max-width:600px){#bulletinPage .day{min-height:calc(100svh - 225px)}#bulletinPage .day tbody td{font-size:10px}#bulletinPage .day tbody td:before{font-size:9px}#homePage .marine-map{height:clamp(390px,66svh,700px)}}
+
+/* Approved home: marine regions first; no map. */
+#homePage{min-height:calc(100svh - 185px);padding:12px;border:1px solid #9cc8da;border-radius:17px;background:linear-gradient(155deg,#d5edf6,#edf8fb 55%,#cce6f0)}#homePage .section-head{padding:10px 12px;margin:0 0 12px;border-radius:12px;background:linear-gradient(100deg,#073b66,#087b9d);border-bottom:3px solid #f4c64e}#homePage .section-head h2{color:#fff}#homePage .section-head .pill{background:#fff2c8;color:#073b66}#homePage .panel{margin:10px 0;background:linear-gradient(145deg,#fff,#eaf7fc);border:1px solid #a9d4e6;border-radius:14px;padding:12px}#homePage .zones-intro{font-size:13px;color:#315f78;line-height:1.8;margin:0 0 8px}#zonesPage .zone-row{display:flex;align-items:center;gap:9px;padding:9px 7px;border-radius:10px;margin:5px 0;background:linear-gradient(90deg,#eaf7fb,#d9eef5);border:1px solid #c0deea}#zonesPage .zone-thumb{width:48px;height:44px;flex:0 0 48px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:23px;background:linear-gradient(145deg,#0b4e7a,#11a9bd 60%,#f2c34d);border:1px solid #f4c64e}#zonesPage .zone-name{flex:1;text-align:right;border:0!important;background:transparent!important;font-weight:900;color:#073b66;font-size:14px;padding:8px 3px}#zonesPage .fav-btn:not(.zone-name){background:#fff2c8;border-color:#e2bb52;color:#684c00;padding:8px 11px}#homePage .panel h3{font-size:15px;color:#063b66;border-bottom:1px solid #9ccbdc;padding-bottom:8px;margin:0 0 8px}.app[data-page="homePage"] .topline{display:none}
+
+/* Final approved palette lock: keep all screens on the agreed Tunisia marine colors. */
+:root{--ocean:#123B59;--turq:#20A6A6;--ice:#E6F0F4;--sand:#E6B65C;--ink:#123B59;--muted:#587786;--line:#C5D9E2}
+body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#E6F0F4 100%)}
+.hero{background:linear-gradient(145deg,#123B59 0%,#185B73 55%,#20A6A6 100%);border-bottom:3px solid #E6B65C}
+.logo{border:2px solid #E6B65C;background:#fff}
+#homePage .section-head{background:linear-gradient(100deg,#123B59,#20A6A6);border-bottom:3px solid #E6B65C}
+#homePage .section-head h2{color:#fff}
+#homePage .zone-name{color:#123B59}
+#homePage .zone-thumb{background:linear-gradient(145deg,#123B59,#20A6A6 70%,#E6B65C);border-color:#E6B65C}
+#homePage .fav-btn:not(.zone-name){background:#fff8e8;border-color:#E6B65C;color:#684c00}
+.day-title{background:linear-gradient(90deg,#123B59,#20A6A6);border-bottom:2px solid #E6B65C}
+.day-title b,.day-title span{color:#fff}
+.bottom{background:linear-gradient(180deg,#185B73,#123B59);border-top:3px solid #E6B65C}
+.nav{color:#E6F0F4}
+.nav.active{color:#E6B65C}
+.primary{background:linear-gradient(135deg,#20A6A6,#123B59)}
+
+
+/* Corrected daily bulletin: eight fixed time slots, evenly filling each day panel. */
+#bulletinPage .day{display:flex;flex-direction:column;min-height:calc(100svh - 205px)}
+#bulletinPage .day .table-wrap{display:flex;flex:1;min-height:0;overflow:visible;padding:0}
+#bulletinPage .day table{width:100%;min-width:0;table-layout:fixed}
+#bulletinPage .day thead{display:none}
+#bulletinPage .day tbody{display:flex;flex:1;flex-direction:column;width:100%;min-height:0}
+#bulletinPage .day tbody tr{display:grid;flex:1;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2px 5px;padding:4px 6px;min-height:48px;border-bottom:1px solid #b9dce9}
+#bulletinPage .day tbody td{display:flex;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:2px 1px;white-space:normal;overflow-wrap:anywhere;font-size:10px;line-height:1.2;border:0}
+#bulletinPage .day tbody td:before{font-size:9px;font-weight:800;color:#315f78;line-height:1.2}
+#bulletinPage .day tbody td:nth-child(1):before{content:"الساعة"}
+#bulletinPage .day tbody td:nth-child(2):before{content:"سرعة الرياح"}
+#bulletinPage .day tbody td:nth-child(3):before{content:"اتجاه الرياح"}
+#bulletinPage .day tbody td:nth-child(4):before{content:"الضغط"}
+#bulletinPage .day tbody td:nth-child(5):before{content:"حرارة الهواء"}
+#bulletinPage .day tbody td:nth-child(6):before{content:"ارتفاع الموج"}
+#bulletinPage .day tbody td:nth-child(7):before{content:"فترة الموج"}
+#bulletinPage .day tbody td:nth-child(8):before{content:"المد والجزر"}
+#bulletinPage .day .wind{font-size:10px;padding:2px 4px;min-width:0}
+@media(min-width:601px){
+ #bulletinPage .day{min-height:calc(100svh - 230px)}
+ #bulletinPage .day .table-wrap{overflow-x:auto}
+ #bulletinPage .day table{min-width:720px}
+ #bulletinPage .day thead{display:table-header-group}
+ #bulletinPage .day tbody{display:table-row-group}
+ #bulletinPage .day tbody tr{display:table-row;height:48px}
+ #bulletinPage .day tbody td{display:table-cell;padding:5px 3px;white-space:nowrap}
+ #bulletinPage .day tbody td:before{content:none!important}
+}
+
+
+/* Mobile bulletin labels: override the older hidden pseudo-label rule. */
+@media(max-width:600px){
+ #bulletinPage .day tbody td:before{display:block!important}
+ #bulletinPage .day tbody td:nth-child(1):before{content:"الساعة"!important}
+ #bulletinPage .day tbody td:nth-child(2):before{content:"سرعة الرياح"!important}
+ #bulletinPage .day tbody td:nth-child(3):before{content:"اتجاه الرياح"!important}
+ #bulletinPage .day tbody td:nth-child(4):before{content:"الضغط الجوي"!important}
+ #bulletinPage .day tbody td:nth-child(5):before{content:"حرارة الهواء"!important}
+ #bulletinPage .day tbody td:nth-child(6):before{content:"ارتفاع الموج"!important}
+ #bulletinPage .day tbody td:nth-child(7):before{content:"فترة الموج"!important}
+ #bulletinPage .day tbody td:nth-child(8):before{content:"المد والجزر"!important}
+}
+
+/* Real in-cell labels on phones; no pseudo-elements. */
+@media(max-width:600px){
+ #bulletinPage .day tbody td:before{content:none!important;display:none!important}
+ #bulletinPage .day tbody td .cell-label{display:block!important;font-size:9px;font-weight:800;color:#315f78;line-height:1.2;text-align:center;white-space:normal}
+ #bulletinPage .day tbody td .cell-value{display:block!important;text-align:center}
+}
+@media(min-width:601px){#bulletinPage .day tbody td .cell-label{display:none!important}}
+
+/* Six clear marine columns, inspired by the user's reference layout. */
+@media(max-width:600px){
+ #bulletinPage .day{min-height:calc(100svh - 205px);display:flex;flex-direction:column}
+ #bulletinPage .day .table-wrap{flex:1;display:flex;overflow:visible;padding:0}
+ #bulletinPage .day table{display:flex;flex:1;flex-direction:column;width:100%;min-width:0;height:100%;table-layout:fixed;font-size:10px}
+ #bulletinPage .day thead{display:block!important}
+ #bulletinPage .day thead tr{display:grid;grid-template-columns:10% 19% 10% 17% 22% 22%;width:100%;background:#d9edf5}
+ #bulletinPage .day thead th{display:flex;align-items:center;justify-content:center;min-width:0;padding:7px 1px;font-size:9px;white-space:normal;line-height:1.2;border-left:1px solid #c3dfe9}
+ #bulletinPage .day tbody{display:flex!important;flex:1;flex-direction:column;width:100%}
+ #bulletinPage .day tbody tr{display:grid!important;grid-template-columns:10% 19% 10% 17% 22% 22%;flex:1;min-height:43px;width:100%;padding:0;gap:0;border-bottom:1px solid #c3dfe9}
+ #bulletinPage .day tbody td{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:3px 1px;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:9px;line-height:1.2;border-left:1px solid #e0eff5}
+ #bulletinPage .day tbody td:before,#bulletinPage .day tbody td .cell-label{display:none!important;content:none!important}
+ #bulletinPage .day .wind{font-size:9px;min-width:0;padding:3px 2px;white-space:normal}
+ #bulletinPage .time-value{font-weight:800;background:#e4f3f8;border-radius:12px;padding:3px 2px;white-space:nowrap}
+ #bulletinPage .wind-detail,#bulletinPage .air-pressure,#bulletinPage .wave-detail,#bulletinPage .weather-detail{font-size:8px;color:#315f78;line-height:1.25}
+ #bulletinPage .wind-gust{display:block;font-size:8px;color:#8a4b12;line-height:1.2;font-weight:700}
+ #bulletinPage .wind-direction{display:inline-block;font-size:16px;font-weight:900;line-height:1;transform-origin:center}
+ #bulletinPage .weather-icon{font-size:17px;line-height:1.1}
+ #bulletinPage .air-temp{font-size:13px;font-weight:900;background:#ffe36a;color:#263746;padding:2px 3px;border-radius:2px;white-space:nowrap}
+ #bulletinPage .wave-height{font-size:11px;font-weight:800;white-space:nowrap}
+ #bulletinPage .tide-phase{display:block;font-weight:900;color:#087b9d}.tide-next{display:block;font-size:9px;color:#315f78}.tide-day-summary{display:flex;flex-wrap:wrap;justify-content:space-around;gap:5px;padding:7px 9px;background:#dff1f7;color:#06456a;font-size:11px;font-weight:800;border-bottom:1px solid #a9d4e6}.tide-day-summary span{white-space:nowrap}.tide-unavailable{font-size:8px;color:#587786;line-height:1.35}
+}
+
+/* Six distinct app pages based on the approved reference; map removed. */
+.home-welcome{text-align:center;padding:20px 15px!important;background:linear-gradient(150deg,#fff,#E6F0F4)!important;border:1px solid #20A6A6!important}
+.home-emblem{font-size:42px;margin:0 auto 8px;width:76px;height:76px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#123B59,#20A6A6);border:3px solid #E6B65C;box-shadow:0 4px 12px #123b5928}
+.home-welcome h3{font-size:19px;margin:8px 0;color:#123B59}
+.home-welcome p{font-size:13px;line-height:1.8;color:#587786}
+.home-selected{display:flex;flex-direction:column;gap:5px;margin:15px 0;padding:12px;border-radius:12px;background:#E6F0F4;border:1px solid #C5D9E2}
+.home-selected small{font-size:11px;color:#587786}.home-selected b{font-size:15px;color:#123B59}
+.home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.home-shortcuts button{min-height:62px;border:1px solid #C5D9E2;border-radius:13px;background:linear-gradient(145deg,#fff,#E6F0F4);color:#123B59;font-weight:800;box-shadow:0 3px 10px #123b5910}
+#zonesPage .zone-row{display:flex;align-items:center;gap:9px;padding:9px 7px;border-radius:10px;margin:5px 0;background:linear-gradient(90deg,#fff,#E6F0F4);border:1px solid #C5D9E2}
+#zonesPage .zone-thumb{width:48px;height:44px;flex:0 0 48px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:23px;background:linear-gradient(145deg,#123B59,#20A6A6 70%,#E6B65C);border:1px solid #E6B65C}
+#zonesPage .zone-name{flex:1;text-align:right;border:0!important;background:transparent!important;font-weight:900;color:#123B59;font-size:14px;padding:8px 3px}
+#zonesPage .fav-btn:not(.zone-name){background:#fff8e8;border-color:#E6B65C;color:#684c00;padding:8px 11px}
+#favoritesPage .favorite-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 4px;border-bottom:1px solid #C5D9E2}
+#favoritesPage .favorite-row button{border:1px solid #9EDBE8;border-radius:9px;padding:8px;background:linear-gradient(135deg,#087FA7,#063D5A)!important;color:#fff!important;font-weight:700}
+#favoritesPage .favorite-row .open-favorite{flex:1;text-align:right}
+#favoritesPage .empty{background:#E6F0F4;border-radius:10px}
+.bottom-inner{gap:2px}.nav{flex:1;min-width:0;padding:5px 1px;font-size:9px}.nav i{font-size:18px}
+#alertsPage input[type=checkbox]{accent-color:#20A6A6}
+@media(max-width:390px){.nav{font-size:8px}.nav i{font-size:16px}.home-shortcuts button{font-size:12px}}
+
+/* Settings and alert visual language from the approved reference. */
+.palette-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.palette-preview span{display:flex;align-items:center;justify-content:center;min-height:38px;padding:6px;border-radius:9px;color:#fff;font-size:11px;font-weight:800;border:1px solid #ffffff88;box-shadow:0 2px 6px #123b5915}
+#settingsPage .panel h3,#alertsPage .panel h3{font-size:15px;font-weight:900;color:#123B59}
+#settingsPage label,#alertsPage label{background:linear-gradient(100deg,#fff,#E6F0F4);border:1px solid #C5D9E2;border-radius:10px;color:#123B59}
+#settingsPage select,#alertsPage select{border:1px solid #9BC7D5;border-radius:9px;background:#fff;color:#123B59;font-weight:800}
+#alertsPage .alert-kind{display:flex!important;align-items:center;gap:9px;min-height:48px;padding:9px 11px!important;margin:6px 0!important;border:1px solid #C5D9E2;border-right:5px solid #E6B65C;background:linear-gradient(100deg,#fff,#E6F0F4);border-radius:10px}
+#alertsPage .alert-kind[data-level="wave"]{border-right-color:#D95B5B}
+#alertsPage .alert-kind[data-level="rain"]{border-right-color:#E89A35}
+#alertsPage .alert-kind[data-level="wind"]{border-right-color:#E6B65C}
+#alertsPage .alert-kind input{width:19px;height:19px;margin:0;accent-color:#20A6A6}
+#alertsPage #enableAlertNotifications{width:100%;margin-top:8px}
+
+/* Mobile daily frame: use more of the phone's visible height. */
+@media(max-width:600px){
+ #bulletinPage .day{min-height:calc(100svh - 130px)}
+}
+
+/* Slightly taller daily bulletin frame on phones, keeping the bottom navigation visible. */
+@media(max-width:600px){#bulletinPage .day{height:calc(100svh - 155px);min-height:calc(100svh - 155px)}}
+
+/* Bulletin palette vividness pass: align with the approved home-screen sea colors. */
+#bulletinPage .day{
+ background:linear-gradient(145deg,#e4f8fc 0%,#c9edf5 55%,#b9e5ef 100%);
+ border-color:#20A6A6;
+ box-shadow:0 6px 20px #073b6628,inset 0 1px 0 #fff;
+}
+#bulletinPage .day-title{
+ background:linear-gradient(100deg,#123B59 0%,#087FA7 55%,#20A6A6 100%);
+ border-bottom:3px solid #E6B65C;
+}
+#bulletinPage .day tbody tr:nth-child(odd){background:#E8F8FC}
+#bulletinPage .day tbody tr:nth-child(even){background:#CDEEF5}
+#bulletinPage .day tbody td{border-left-color:#A9DCE8}
+#bulletinPage .day thead th{
+ background:linear-gradient(180deg,#20A6A6 0%,#087FA7 100%);
+ color:#fff;border-left:1px solid #70C8D2;
+}
+#bulletinPage .time-value{background:#123B59;color:#fff;border:1px solid #20A6A6}
+#bulletinPage .wind-detail,#bulletinPage .air-pressure,#bulletinPage .wave-detail,#bulletinPage .weather-detail{color:#123B59}
+#bulletinPage .bulletin-guide{background:linear-gradient(110deg,#D5F1F5,#BFE8F0);border-color:#20A6A6;color:#123B59}
+#bulletinPage .legend{background:linear-gradient(110deg,#BFE8F0,#DDF5F8);color:#123B59}
+
+
+/* V14: saturated approved marine palette across every screen; remove pale/white page surfaces. */
+html,body{background:#123B59!important}
+body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!important;color:#E6F0F4}
+.app{background:linear-gradient(160deg,#123B59 0%,#185B73 55%,#123B59 100%)!important}
+.main{background:linear-gradient(145deg,#123B59 0%,#185B73 52%,#20A6A6 100%)!important}
+#homePage,#bulletinPage,#zonesPage,#settingsPage,#alertsPage,#favoritesPage{
+ background:linear-gradient(145deg,#123B59 0%,#185B73 52%,#20A6A6 100%)!important;
+ border:1px solid #E6B65C!important;color:#E6F0F4!important;
+ box-shadow:inset 0 1px 0 #ffffff20,0 6px 18px #061e30a0!important
+}
+#homePage .panel,#homePage .home-map-panel,#homePage .home-map-panel>.panel,
+#zonesPage .panel,#settingsPage .panel,#alertsPage .panel,#favoritesPage .panel,
+#homePage .notice,#zonesPage .zone-row{
+ background:linear-gradient(135deg,#185B73 0%,#20A6A6 100%)!important;
+ border:1px solid #E6B65C!important;color:#fff!important
+}
+#homePage .panel h3,#zonesPage .panel h3,#settingsPage .panel h3,#alertsPage .panel h3,
+#homePage .zones-intro,#homePage .section-head small,#homePage .section-head h2,
+#homePage .zone-name,#zonesPage .zone-name,#settingsPage label,#alertsPage label,
+#zonesPage .panel>p,#settingsPage .panel>p,#alertsPage .panel>p{color:#fff!important}
+#homePage .metric,#homePage .metric.accent,#homePage .metric.waves{
+ background:linear-gradient(145deg,#20A6A6 0%,#185B73 100%)!important;
+ border:1px solid #E6B65C!important;color:#fff!important
+}
+#homePage .metric .k,#homePage .metric .v,#homePage .metric .sub{color:#fff!important}
+#homePage .fav-btn:not(.zone-name){background:#E6B65C!important;color:#123B59!important;border-color:#E6B65C!important}
+#bulletinPage .legend,#bulletinPage .bulletin-guide{
+ background:linear-gradient(120deg,#185B73,#20A6A6)!important;
+ border:1px solid #E6B65C!important;color:#fff!important
+}
+#bulletinPage .day{
+ background:linear-gradient(155deg,#123B59 0%,#185B73 52%,#20A6A6 100%)!important;
+ border:2px solid #E6B65C!important;color:#fff!important;
+ box-shadow:0 6px 20px #061e30a0!important
+}
+#bulletinPage .day tbody tr:nth-child(odd),
+#bulletinPage .day tbody tr:nth-child(even){
+ background:linear-gradient(90deg,#185B73,#147f83)!important;
+ border-bottom:1px solid #ffffff35!important
+}
+#bulletinPage .day tbody td,#bulletinPage .day tbody td .air-temp,
+#bulletinPage .day tbody td .air-pressure,#bulletinPage .day tbody td .wave-height,
+#bulletinPage .day tbody td .wave-detail,#bulletinPage .day tbody td .wind-detail,
+#bulletinPage .day tbody td .weather-detail{color:#fff!important}
+#bulletinPage .day tbody td:before{color:#E6F0F4!important}
+#bulletinPage .day-title{background:linear-gradient(90deg,#123B59,#20A6A6)!important;border-bottom:3px solid #E6B65C!important}
+#zonesPage .zone-thumb{background:linear-gradient(145deg,#123B59,#20A6A6)!important;border:1px solid #E6B65C!important}
+#settingsPage label,#alertsPage label{background:#185B73!important;border-bottom:1px solid #E6B65C!important}
+#settingsPage select,#alertsPage select{background:#E6F0F4!important;color:#123B59!important;border:1px solid #E6B65C!important}
+#bulletinPage .tide-unavailable{color:#E6F0F4!important}
+.notice,.panel{color:#fff}
+@media(max-width:600px){
+ #homePage,#bulletinPage,#zonesPage,#settingsPage,#alertsPage,#favoritesPage{padding:9px}
+ #bulletinPage .day{background:linear-gradient(155deg,#123B59,#185B73 52%,#20A6A6)!important}
+}
+
+
+/* Palette harmonized with the original marine-bulletin reference image.
+   Color-only overrides: preserve all existing layout, sizing and page backgrounds. */
+:root{
+ --ocean:#063D5A;--turq:#087F9B;--ice:#D8F0FC;--sand:#FFC928;
+ --ink:#063D5A;--muted:#37677F;--line:#9BCFE3;
+}
+.hero{background:linear-gradient(145deg,#063D5A 0%,#087F9B 58%,#20A6A6 100%)}
+.bottom{background:linear-gradient(180deg,#087F9B,#063D5A);border-top-color:#FFC928}
+.nav.active{color:#FFC928}
+#bulletinPage .section-head,
+#zonesPage .section-head,#settingsPage .section-head,#alertsPage .section-head{
+ background:linear-gradient(100deg,#063D5A,#087F9B);border-bottom-color:#FFC928
+}
+#bulletinPage .day{background:linear-gradient(160deg,#F5FBFF,#D8F0FC);border-color:#75BBD5}
+#bulletinPage .day-title{background:linear-gradient(95deg,#063D5A,#087F9B);border-bottom-color:#FFC928}
+#bulletinPage .day tbody tr:nth-child(odd){background:#D8F0FC}
+#bulletinPage .day tbody tr:nth-child(even){background:#BFE6F5}
+#bulletinPage .day tbody td{border-bottom-color:#A7D7E9;color:#063D5A}
+#bulletinPage .day tbody td:before{color:#37677F}
+#bulletinPage .day .wind.w0{background:#B9F0CC;color:#075B2B}
+#bulletinPage .day .wind.w1{background:#FFE78A;color:#654D00}
+#bulletinPage .day .wind.w2{background:#FFC18A;color:#793600}
+#bulletinPage .day .wind.w3{background:#FF9D9D;color:#850000}
+#bulletinPage .day .wind.w4{background:#D8B0F5;color:#4B0875}
+#homePage .metric{border-color:#8FC3D8}
+#homePage .metric:not(.accent):not(.waves){background:linear-gradient(145deg,#F5FBFF,#D8F0FC)}
+#homePage .metric.accent{background:linear-gradient(145deg,#BDECF0,#8ED8E4);border-color:#20A6A6}
+#homePage .metric.waves{background:linear-gradient(145deg,#FFF7D9,#FFE69A);border-color:#FFC928}
+#zonesPage .panel,#settingsPage .panel,#alertsPage .panel{
+ background:linear-gradient(145deg,#F5FBFF,#D8F0FC);border-color:#9BCFE3
+}
+#zonesPage .zone-row{background:linear-gradient(90deg,#F5FBFF,#D8F0FC);border-color:#B7DDEA}
+#zonesPage .zone-thumb{background:linear-gradient(145deg,#063D5A,#087F9B 65%,#20A6A6);border-color:#FFC928}
+#settingsPage label,#alertsPage label{background:#E8F6FC;color:#063D5A}
+#settingsPage select,#alertsPage select{border-color:#75BBD5;color:#063D5A}
+
+
+/* v16: enforce the approved reference palette over older v14 !important rules */
+:root{--ocean:#063D5A!important;--turq:#087F9B!important;--ice:#D8F0FC!important;--sand:#FFC928!important;--ink:#063D5A!important;--muted:#37677F!important;--line:#9BCFE3!important}
+.hero{background:linear-gradient(145deg,#063D5A 0%,#087F9B 58%,#20A6A6 100%)!important}
+.bottom{background:linear-gradient(180deg,#087F9B,#063D5A)!important;border-top-color:#FFC928!important}
+.nav.active{color:#FFC928!important}
+#homePage .panel,#zonesPage .panel,#settingsPage .panel,#alertsPage .panel,#favoritesPage .panel{background:linear-gradient(145deg,#F5FBFF,#D8F0FC)!important;border-color:#9BCFE3!important;color:#063D5A!important}
+#homePage .panel h3,#homePage .panel p,#homePage .panel small,#homePage .panel b{color:#063D5A!important}
+#homePage .metric,#homePage .metric:not(.accent):not(.waves){background:linear-gradient(145deg,#F5FBFF,#D8F0FC)!important;color:#063D5A!important;border-color:#8FC3D8!important}
+#homePage .metric.accent{background:linear-gradient(145deg,#BDECF0,#8ED8E4)!important;color:#063D5A!important;border-color:#20A6A6!important}
+#homePage .metric.waves{background:linear-gradient(145deg,#FFF7D9,#FFE69A)!important;color:#063D5A!important;border-color:#FFC928!important}
+#homePage .metric .k,#homePage .metric .v,#homePage .metric .sub{color:#063D5A!important}
+#homePage .section-head,#zonesPage .section-head,#settingsPage .section-head,#alertsPage .section-head,#bulletinPage .section-head{background:linear-gradient(100deg,#063D5A,#087F9B)!important;border-bottom-color:#FFC928!important}
+#bulletinPage .day{background:linear-gradient(160deg,#F5FBFF,#D8F0FC)!important;border:1px solid #75BBD5!important;color:#063D5A!important;box-shadow:0 4px 14px #063D5A20!important}
+#bulletinPage .day tbody tr:nth-child(odd){background:#D8F0FC!important}
+#bulletinPage .day tbody tr:nth-child(even){background:#BFE6F5!important}
+#bulletinPage .day tbody td,#bulletinPage .day tbody td .air-temp,#bulletinPage .day tbody td .air-pressure,#bulletinPage .day tbody td .wave-height,#bulletinPage .day tbody td .wave-detail,#bulletinPage .day tbody td .wind-detail,#bulletinPage .day tbody td .weather-detail{color:#063D5A!important}
+#bulletinPage .day tbody td:before{color:#37677F!important}
+#bulletinPage .day-title{background:linear-gradient(95deg,#063D5A,#087F9B)!important;border-bottom:2px solid #FFC928!important}
+#bulletinPage .day .wind.w0{background:#B9F0CC!important;color:#075B2B!important}
+#bulletinPage .day .wind.w1{background:#FFE78A!important;color:#654D00!important}
+#bulletinPage .day .wind.w2{background:#FFC18A!important;color:#793600!important}
+#bulletinPage .day .wind.w3{background:#FF9D9D!important;color:#850000!important}
+#bulletinPage .day .wind.w4{background:#D8B0F5!important;color:#4B0875!important}
+#zonesPage .zone-row{background:linear-gradient(90deg,#F5FBFF,#D8F0FC)!important;border-color:#B7DDEA!important}
+#zonesPage .zone-name,#zonesPage .panel p,#settingsPage label,#alertsPage label{color:#063D5A!important}
+#zonesPage .zone-thumb{background:linear-gradient(145deg,#063D5A,#087F9B 65%,#20A6A6)!important;border-color:#FFC928!important}
+#settingsPage label,#alertsPage label{background:#E8F6FC!important}
+#settingsPage select,#alertsPage select{background:#F5FBFF!important;color:#063D5A!important;border-color:#75BBD5!important}
+#bulletinPage .legend,#bulletinPage .bulletin-guide{background:linear-gradient(120deg,#063D5A,#087F9B)!important;border:1px solid #FFC928!important;color:#fff!important}
+.notice{color:#063D5A!important}
+
+
+/* v17: clearer sky-blue surfaces and blue borders instead of decorative yellow. */
+:root{--sand:#25B8D8!important;--line:#55B9D8!important}
+.bottom{border-top-color:#25B8D8!important}
+.nav.active{color:#8ED8F5!important}
+#homePage,#bulletinPage,#zonesPage,#settingsPage,#alertsPage,#favoritesPage{border-color:#25B8D8!important}
+#homePage .panel,#zonesPage .panel,#settingsPage .panel,#alertsPage .panel,#favoritesPage .panel{border-color:#55B9D8!important}
+#homePage .metric.waves{background:linear-gradient(145deg,#BCEBFA,#8ED8F5)!important;border-color:#25B8D8!important}
+#bulletinPage .section-head,#zonesPage .section-head,#settingsPage .section-head,#alertsPage .section-head{border-bottom-color:#25B8D8!important}
+#bulletinPage .day{background:linear-gradient(160deg,#BCEBFA,#8ED8F5)!important;border-color:#25B8D8!important}
+#bulletinPage .day-title{border-bottom-color:#25B8D8!important}
+#bulletinPage .day tbody tr:nth-child(odd){background:#8ED8F5!important}
+#bulletinPage .day tbody tr:nth-child(even){background:#63C5E8!important}
+#bulletinPage .day tbody td{border-bottom-color:#55B9D8!important}
+#bulletinPage .day thead th{border-left-color:#55B9D8!important}
+#bulletinPage .time-value{border-color:#25B8D8!important}
+#bulletinPage .legend,#bulletinPage .bulletin-guide{border-color:#25B8D8!important}
+#zonesPage .zone-row{border-color:#55B9D8!important}
+#zonesPage .zone-thumb{border-color:#25B8D8!important}
+#settingsPage label,#alertsPage label{border-bottom-color:#55B9D8!important}
+#settingsPage select,#alertsPage select{border-color:#55B9D8!important}
+
+
+/* v18: night-aware weather symbol, red air temperature, deeper sky-blue non-bulletin pages. */
+#bulletinPage .day .air-temp{
+ background:#F6B2B2!important;
+ color:#A31616!important;
+ border:1px solid #D94A4A!important;
+ box-shadow:0 1px 3px #7F1D1D20!important;
+}
+#bulletinPage .day tbody td .air-temp{color:#A31616!important}
+#homePage,#zonesPage,#favoritesPage,#alertsPage,#settingsPage{
+ background:linear-gradient(150deg,#168CB5 0%,#087FA7 100%)!important;
+ border-color:#25B8D8!important;
+ color:#fff!important;
+}
+#homePage .panel,#zonesPage .panel,#favoritesPage .panel,#alertsPage .panel,#settingsPage .panel,
+#homePage .metric,#homePage .metric.accent,#homePage .metric.waves,
+#zonesPage .zone-row,#favoritesPage .favorite-row{
+ background:linear-gradient(145deg,#35A9CB 0%,#238FB8 100%)!important;
+ border-color:#65C8E2!important;
+ color:#fff!important;
+}
+#homePage .panel h3,#homePage .panel p,#homePage .panel small,#homePage .panel b,
+#homePage .metric .k,#homePage .metric .v,#homePage .metric .sub,
+#zonesPage .panel h3,#zonesPage .panel p,#zonesPage .zone-name,
+#favoritesPage .favorite-row button,#settingsPage .panel h3,#settingsPage label,
+#alertsPage .panel h3,#alertsPage label{
+ color:#fff!important;
+}
+#settingsPage label,#alertsPage label{
+ background:linear-gradient(100deg,#238FB8,#187FA9)!important;
+ border-color:#65C8E2!important;
+}
+#settingsPage select,#alertsPage select{
+ background:#EAF8FD!important;
+ color:#063D5A!important;
+ border-color:#65C8E2!important;
+}
+#homePage .fav-btn:not(.zone-name),#zonesPage .fav-btn:not(.zone-name){
+ background:#D8F3FC!important;
+ color:#063D5A!important;
+ border-color:#65C8E2!important;
+}
+#zonesPage .zone-thumb{
+ background:linear-gradient(145deg,#063D5A,#087F9B 70%,#25B8D8)!important;
+ border-color:#65C8E2!important;
+}
+#favoritesPage .empty{background:#D8F3FC!important;color:#063D5A!important}
+
+
+/* v19: harmonize the five home frames with the sky-blue theme; highlight selected settings units in green. */
+#homePage .home-welcome{
+ background:linear-gradient(145deg,#087F9B 0%,#126D91 55%,#063D5A 100%)!important;
+ border:1px solid #8ED8F5!important;
+ color:#fff!important;
+}
+#homePage .home-welcome h3,#homePage .home-welcome p,
+#homePage .home-welcome .home-selected small,
+#homePage .home-welcome .home-selected b{color:#fff!important}
+#homePage .home-emblem{
+ background:linear-gradient(145deg,#35BBD2,#087F9B)!important;
+ border-color:#BCEBFA!important;
+}
+#homePage .home-selected{
+ background:linear-gradient(100deg,#168FB0,#087F9B)!important;
+ border:1px solid #8ED8F5!important;
+}
+#homePage .home-welcome .primary{
+ background:linear-gradient(135deg,#D8F3FC,#A9E5F4)!important;
+ color:#063D5A!important;border:1px solid #8ED8F5!important;
+}
+#homePage .home-shortcuts button{
+ background:linear-gradient(145deg,#35A9CB 0%,#168CB5 100%)!important;
+ color:#fff!important;border:1px solid #8ED8F5!important;
+ box-shadow:0 3px 10px #063D5A25!important;
+}
+#homePage .home-shortcuts button:nth-child(2){background:linear-gradient(145deg,#239FBA,#087F9B)!important}
+#homePage .home-shortcuts button:nth-child(3){background:linear-gradient(145deg,#168FB0,#126D91)!important}
+#homePage .home-shortcuts button:nth-child(4){background:linear-gradient(145deg,#087F9B,#063D5A)!important}
+#settingsPage select{
+ background:linear-gradient(135deg,#D7F8E2,#A9EFC0)!important;
+ color:#075B2B!important;border:1px solid #28B463!important;
+ box-shadow:inset 0 0 0 1px #FFFFFF80!important;
+ font-weight:800!important;
+}
+#settingsPage select option{background:#fff!important;color:#063D5A!important}
+
+/* v20: green active-style weekly bulletin button */
+#homePage .home-welcome > button.primary{
+ background:linear-gradient(135deg,#D7F8E2 0%,#A9EFC0 100%) !important;
+ color:#075B35 !important;
+ border:1px solid #55C982 !important;
+ box-shadow:0 4px 12px rgba(5,91,53,.20) !important;
+ font-weight:800 !important;
+}
+#homePage .home-welcome > button.primary:active{
+ background:linear-gradient(135deg,#A9EFC0 0%,#7ED99F 100%) !important;
+}
+
+
+/* v21: highlight the active alert lead-time selection in green */
+#alertsPage #alertLeadHours{
+ background:linear-gradient(135deg,#D7F8E2 0%,#A9EFC0 100%) !important;
+ color:#075B35 !important;
+ border:1px solid #55C982 !important;
+ font-weight:800 !important;
+}
+#alertsPage #alertLeadHours option{
+ background:#FFFFFF !important;
+ color:#123B59 !important;
+}
+
+
+/* v25: align the mobile bulletin labels with the six actual data columns */
+@media(max-width:600px){
+ .day tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .day tbody td:nth-child(1):before{content:"الساعة"}
+ .day tbody td:nth-child(2):before{content:"الرياح والاتجاه"}
+ .day tbody td:nth-child(3):before{content:"حالة الطقس"}
+ .day tbody td:nth-child(4):before{content:"حرارة الهواء والضغط"}
+ .day tbody td:nth-child(5):before{content:"الأمواج والفترة والاتجاه"}
+ .day tbody td:nth-child(6):before{content:"المد والجزر"}
+}
+
+/* Compact, pale tide forecast summary and uncluttered tide indicators. */
+#bulletinPage .tide-day-summary{display:flex;flex-wrap:wrap;align-items:stretch;gap:5px;margin:4px 6px;padding:6px;background:linear-gradient(180deg,#e5f9ff 0%,#c5efff 68%,#9cdef5 100%);border:0;border-radius:7px;color:#164d6c;box-shadow:inset 0 1px 0 #fff,inset 0 -5px 10px #48bce855,0 2px 8px #087fa722;overflow:hidden}
+#bulletinPage .tide-day-summary .tide-summary-high,#bulletinPage .tide-day-summary .tide-summary-low{box-sizing:border-box;display:flex;flex:1 1 calc(50% - 5px);min-width:0;justify-content:center;align-items:center;gap:5px;padding:7px 3px 9px;background:transparent;border:0;border-radius:0;font-size:12px;font-weight:900;white-space:nowrap;position:relative;text-shadow:0 1px 0 #fff}
+#bulletinPage .tide-day-summary .tide-summary-high:after,#bulletinPage .tide-day-summary .tide-summary-low:after{content:"";position:absolute;left:18%;right:18%;bottom:2px;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 7px 2px #fff9;pointer-events:none}
+#bulletinPage .tide-day-summary .tide-summary-high{color:#087b36}
+#bulletinPage .tide-day-summary .tide-summary-low{color:#c51f2b}
+#bulletinPage .tide-day-summary .tide-summary-source{flex:1 1 100%;padding:4px 8px;box-sizing:border-box;background:transparent;border:0;border-radius:0;color:#07517e;text-shadow:0 1px 0 #fff;font-size:9px;font-weight:800;text-align:center;line-height:1.2}
+#bulletinPage .tide-day-summary small{flex:1 1 100%;display:block;color:#315f78;font-size:8px;font-weight:600;text-align:center;line-height:1.15;text-shadow:0 1px 0 #fff}
+#bulletinPage .tide-phase{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;line-height:1.1;font-weight:900}
+#bulletinPage .tide-mark{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:25px}
+#bulletinPage .tide-mark b{font-size:16px;line-height:1;font-weight:1000}
+#bulletinPage .tide-mark i{display:block;width:19px;height:2px;border-radius:2px;background:currentColor}
+#bulletinPage .tide-phase.tide-flood{color:#087b36}
+#bulletinPage .tide-phase.tide-flood .tide-mark i{order:-1}
+#bulletinPage .tide-phase.tide-ebb{color:#c51f2b}
+#bulletinPage .tide-next{display:block;font-size:9px;font-weight:800;line-height:1.15;color:inherit}
+
+
+/* Beaufort-based wind colors and compact horizontal speed indicator. */
+#bulletinPage .day tbody tr{position:relative}
+#bulletinPage .day tbody td:nth-child(1),#bulletinPage .day tbody td:nth-child(2){position:relative;z-index:1;background:transparent}
+#bulletinPage .wind-meter.wind-band{position:absolute;right:0;top:1px;bottom:1px;height:auto;margin:0;border-radius:5px;z-index:0;pointer-events:none;opacity:.30;transition:width .25s ease}
+#bulletinPage .wind-meter.wind-band.w0{background:#16A765}
+#bulletinPage .wind-meter.wind-band.w1{background:#E4C329}
+#bulletinPage .wind-meter.wind-band.w2{background:#F08A32}
+#bulletinPage .wind-meter.wind-band.w3{background:#D94343}
+#bulletinPage .wind-meter.wind-band.w4{background:#8E45B8}
+#bulletinPage .wind-meter.wind-band.wna{display:none}
+#bulletinPage .wind-meter-fill.w0{background:#16A765}
+#bulletinPage .wind-meter-fill.w1{background:#E4C329}
+#bulletinPage .wind-meter-fill.w2{background:#F08A32}
+#bulletinPage .wind-meter-fill.w3{background:#D94343}
+#bulletinPage .wind-meter-fill.w4{background:#8E45B8}
+#bulletinPage .wind-meter-fill.wna{background:#91A8B2}
+@media(max-width:600px){#bulletinPage .wind-meter.wind-band{top:1px;bottom:1px}#bulletinPage .day .wind-gust{font-size:8px;line-height:1.15;font-weight:700;color:#8a4b12}#bulletinPage .day .wind-detail{font-size:8px;line-height:1.15}}
+
+/* Separate thin wind line on every hourly row, contained within the bulletin frame. */
+#bulletinPage .day tbody tr{position:relative;isolation:isolate}
+#bulletinPage .day tbody tr::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);height:15px;width:var(--wind-line-width,0%);background:var(--wind-line-color,transparent);border-radius:3px;opacity:.95;z-index:0;pointer-events:none;transition:width .25s ease}
+#bulletinPage .day tbody td{position:relative;z-index:1;background:transparent}
+#bulletinPage .day .wind,#bulletinPage .day .wind-value{background:transparent!important;color:var(--ink)!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:2px;padding-right:2px;min-width:0;font-weight:900}
+#bulletinPage .day tbody tr{border-bottom:1px solid #d4e8f0}
+#bulletinPage .day tbody tr:nth-child(odd){background:#edf7fb}
+#bulletinPage .day tbody tr:nth-child(even){background:#e2f1f7}
+#bulletinPage .day{border-color:#9bcfe3;box-shadow:0 4px 16px #073b6618}
+
+
+/* v47: softer hourly wind bars and roomier, easier-to-read phone bulletin */
+#bulletinPage .day tbody tr::before{opacity:.58!important}
+@media(max-width:600px){
+ #bulletinPage{padding-left:4px!important;padding-right:4px!important}
+ #bulletinPage .day{width:100%;margin:5px 0 10px!important;height:calc(100svh - 145px)!important;min-height:calc(100svh - 145px)!important;border-width:2px}
+ #bulletinPage .day-title{padding:10px 12px!important;min-height:43px}
+ #bulletinPage .day-title b{font-size:14px!important}
+ #bulletinPage .day-title span{font-size:10px!important}
+ #bulletinPage .day thead th{font-size:10px!important;padding:8px 2px!important;line-height:1.3}
+ #bulletinPage .day tbody tr{min-height:49px!important}
+ #bulletinPage .day tbody td{font-size:11px!important;line-height:1.3!important;padding:4px 2px!important;gap:4px!important}
+ #bulletinPage .time-value{font-size:12px!important;padding:4px 3px!important}
+ #bulletinPage .day .wind-value{font-size:13px!important;line-height:1.25!important;font-weight:900!important}
+ #bulletinPage .day .wind-gust,#bulletinPage .day .wind-detail{font-size:9px!important;line-height:1.25!important}
+ #bulletinPage .day .air-temp{font-size:14px!important;padding:3px 4px!important}
+ #bulletinPage .day .air-pressure,#bulletinPage .day .wave-detail,#bulletinPage .day .weather-detail{font-size:9px!important;line-height:1.25!important}
+ #bulletinPage .day .wave-height{font-size:12px!important}
+ #bulletinPage .day .weather-icon{font-size:19px!important}
+}
+
+
+
+/* v48: clearer transparent wind bars, larger values, and a taller phone bulletin */
+@media(max-width:600px){
+ #bulletinPage .day{
+  height:calc(100svh - 108px)!important;
+  min-height:calc(100svh - 108px)!important;
+ }
+ #bulletinPage .day tbody tr::before{opacity:.30!important}
+ #bulletinPage .day .wind-value{font-size:16px!important;line-height:1.3!important;font-weight:900!important}
+ #bulletinPage .day .time-value{font-size:14px!important;font-weight:900!important}
+ #bulletinPage .day .wave-height{font-size:14px!important;font-weight:900!important}
+ #bulletinPage .day .air-temp{font-size:16px!important;font-weight:900!important}
+ #bulletinPage .day .air-pressure,
+ #bulletinPage .day .wave-detail,
+ #bulletinPage .day .weather-detail,
+ #bulletinPage .day .wind-gust,
+ #bulletinPage .day .wind-detail{font-size:10px!important;line-height:1.25!important}
+ #bulletinPage .day tbody tr{min-height:52px!important}
+}
+
+
+/* v49: uncluttered hourly wind reading and balanced mobile column widths */
+@media(max-width:600px){
+ #bulletinPage .day thead tr,
+ #bulletinPage .day tbody tr{
+  grid-template-columns:10% 38% 10% 8% 22% 12%!important;
+ }
+ #bulletinPage .day tbody td.wind-cell{
+  align-items:flex-start!important;
+  justify-content:center!important;
+  padding-right:5px!important;
+  padding-left:2px!important;
+  gap:1px!important;
+  text-align:right!important;
+  white-space:nowrap!important;
+ }
+ #bulletinPage .day .wind-value{
+  display:block!important;
+  width:100%;
+  font-size:14px!important;
+  line-height:1.2!important;
+  font-weight:950!important;
+  color:#123B59!important;
+  white-space:nowrap!important;
+ }
+ #bulletinPage .day .wind-detail{
+  display:block!important;
+  width:100%;
+  font-size:12px!important;
+  line-height:1.2!important;
+  font-weight:900!important;
+  color:#123B59!important;
+  white-space:nowrap!important;
+  text-align:right!important;
+ }
+ #bulletinPage .day .wind-gust{
+  display:block!important;
+  width:100%;
+  font-size:12px!important;
+  line-height:1.2!important;
+  font-weight:900!important;
+  color:#8a4b12!important;
+  white-space:nowrap!important;
+  text-align:right!important;
+ }
+ #bulletinPage .day .air-pressure{
+  display:block!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+  font-weight:950!important;
+  color:#123B59!important;
+  white-space:nowrap!important;
+ }
+}
+
+
+/* v50: keep wind speed and direction on the same first line, gusts directly below */
+@media(max-width:600px){
+ #bulletinPage .day tbody td.wind-cell{
+  display:grid!important;
+  grid-template-columns:max-content max-content;
+  grid-template-rows:auto auto;
+  align-content:center;
+  justify-content:start;
+  align-items:center;
+  column-gap:5px!important;
+  row-gap:1px!important;
+ }
+ #bulletinPage .day .wind-cell .wind-value{grid-column:1;grid-row:1}
+ #bulletinPage .day .wind-cell .wind-detail{grid-column:2;grid-row:1;font-size:12px!important}
+ #bulletinPage .day .wind-cell .wind-gust{grid-column:1 / 3;grid-row:2}
+}
+
+
+/* v51 preview: balanced hourly columns, single-line wind, icon-only weather, heat scale */
+@media(max-width:600px){
+ #bulletinPage .day thead tr,#bulletinPage .day tbody tr{grid-template-columns:10% 38% 10% 19% 11% 12%!important}
+ #bulletinPage .day tbody td.wind-cell{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:1px 2px!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important}
+ #bulletinPage .day .wind-value{display:block!important;width:100%;font-size:11px!important;line-height:1.2!important;font-weight:900!important;text-align:center!important;white-space:nowrap!important;letter-spacing:-.25px}
+ #bulletinPage .day .wind-gust{display:block!important;width:100%;font-size:9px!important;line-height:1.15!important;font-weight:800!important;text-align:center!important;color:#8a4b12!important}
+ #bulletinPage .day .wind-detail,#bulletinPage .day .weather-detail{display:none!important}
+ #bulletinPage .day .weather-icon{font-size:18px!important;line-height:1.2!important}
+ #bulletinPage .day .air-temp{display:inline-block!important;font-size:11px!important;font-weight:900!important;line-height:1.2!important;padding:3px 5px!important;border:1px solid currentColor!important;border-radius:7px!important;white-space:nowrap!important;box-shadow:0 1px 2px #123b5920}
+ #bulletinPage .day .air-temp.temp-cold{background:#d9efff!important;color:#075b9a!important;border-color:#70b9e8!important}
+ #bulletinPage .day .air-temp.temp-mild{background:#dff5df!important;color:#176b35!important;border-color:#83c98d!important}
+ #bulletinPage .day .air-temp.temp-warm{background:#fff0b8!important;color:#795300!important;border-color:#e7bd48!important}
+ #bulletinPage .day .air-temp.temp-hot{background:#ffd5b8!important;color:#9b3512!important;border-color:#ed8c57!important}
+ #bulletinPage .day .air-temp.temp-na{background:#e6f0f4!important;color:#587786!important;border-color:#b7cbd4!important}
+ #bulletinPage .day .air-pressure{font-size:9px!important;line-height:1.15!important;font-weight:800!important}
+ #bulletinPage .day .wave-height{font-size:10px!important}
+ #bulletinPage .day .wave-detail{font-size:8px!important}
+ #bulletinPage .day .time-value{display:inline!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0!important;font-size:10px!important}
+ #bulletinPage .day tbody td:first-child{border:0!important}
+}
+
+/* v52: high-contrast wind-strength colors for small phone screens */
+#bulletinPage .day tbody tr::before{
+ background:var(--wind-line-color,transparent)!important;
+ opacity:1!important;
+ border:1px solid #17394a!important;
+ box-shadow:0 0 0 1px #ffffffaa!important;
+}
+#bulletinPage .wind-meter.wind-band{opacity:.48!important;border:1px solid #17394a!important}
+#bulletinPage .wind-meter.wind-band.w0,
+#bulletinPage .wind-meter-fill.w0{background:#00A84F!important}
+#bulletinPage .wind-meter.wind-band.w1,
+#bulletinPage .wind-meter-fill.w1{background:#FFD400!important}
+#bulletinPage .wind-meter.wind-band.w2,
+#bulletinPage .wind-meter-fill.w2{background:#FF6B00!important}
+#bulletinPage .wind-meter.wind-band.w3,
+#bulletinPage .wind-meter-fill.w3{background:#E32636!important}
+#bulletinPage .wind-meter.wind-band.w4,
+#bulletinPage .wind-meter-fill.w4{background:#168BCE!important}
+
+
+/* v53: requested contrast-only adjustments; all other approved UI remains unchanged */
+#bulletinPage .day .wind-meter.wind-band.w0,
+#bulletinPage .day .wind-meter-fill.w0,
+#bulletinPage .day tbody tr .wind.w0{background:#168BCE!important;color:#fff!important}
+#bulletinPage .day .wind-meter.wind-band.w1,
+#bulletinPage .day .wind-meter-fill.w1,
+#bulletinPage .day tbody tr .wind.w1{background:#00A84F!important;color:#fff!important}
+#bulletinPage .day .wind-meter.wind-band.w2,
+#bulletinPage .day .wind-meter-fill.w2,
+#bulletinPage .day tbody tr .wind.w2{background:#FFD400!important;color:#263746!important}
+#bulletinPage .day .wind-meter.wind-band.w3,
+#bulletinPage .day .wind-meter-fill.w3,
+#bulletinPage .day tbody tr .wind.w3{background:#FF8A00!important;color:#382000!important}
+#bulletinPage .day .wind-meter.wind-band.w4,
+#bulletinPage .day .wind-meter-fill.w4,
+#bulletinPage .day tbody tr .wind.w4{background:#E32636!important;color:#fff!important}
+#updateMeta{color:#42E879!important;font-weight:800!important}
+#refreshNow{background:linear-gradient(135deg,#087FA7,#06365F)!important;border:2px solid #F4C64E!important;color:#fff!important;box-shadow:0 3px 8px #001e3b55!important;opacity:1!important}
+#bulletinPage .day .time-value{color:#E32636!important;font-weight:900!important}
+
+
+/* Preview only: subtle marine emblem watermark behind the page content. */
+.main{position:relative;isolation:isolate}
+.main::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ background-image:url("icon.svg");
+ background-repeat:no-repeat;
+ background-position:center 42%;
+ background-size:min(78vw,390px) auto;
+ opacity:.075;
+}
+.main>*{position:relative;z-index:1}
+</style></head>
+<body>
+<div id="splashScreen" class="splash-screen">
+ <div class="splash-inner">
+  <img class="splash-logo" src="icon.svg" alt="منارة وقارب وخريطة تونس وبوصلة">
+  <h1>النشرة البحرية <span>– تونس –</span></h1>
+  <p>كل ما تحتاجه عن حالة البحر والرياح على السواحل التونسية<br>في تطبيق واحد</p>
+  <button id="startApp" class="primary" type="button">الدخول إلى التطبيق</button>
+ </div>
+</div>
+<div class="app" data-page="homePage">
+<header class="hero">
+<div class="brand"><div class="logo" aria-hidden="true"><img src="icon.svg" alt=""></div><div><h1>النشرة البحرية – تونس</h1><p>متابعة أحوال البحر والرياح على السواحل التونسية</p></div></div>
+<div class="status" id="status">جارٍ تجهيز النشرة…</div>
+ <div class="update-bar"><span id="updateMeta" aria-live="polite">لم يتم التحقق من وقت التحديث بعد.</span><button id="refreshNow" type="button">تحديث الآن ↻</button></div>
+</header>
+<main class="main">
+<section id="homePage"><div class="section-head"><h2>الرئيسية</h2><span class="pill">تونس</span></div><div class="panel home-welcome"><div class="home-emblem">🌊</div><h3>النشرة البحرية – تونس</h3><p>متابعة الرياح والأمواج والطقس البحري في 12 منطقة بحرية تونسية.</p><div class="home-selected"><small>المنطقة المختارة حالياً</small><b id="homeZoneName">طبرقة – عين دراهم</b></div><button class="primary" type="button" onclick="showPage('bulletinPage')">عرض النشرة الأسبوعية</button></div><div class="home-shortcuts"><button type="button" onclick="showPage('zonesPage')">🌊 المناطق البحرية</button><button type="button" onclick="showPage('favoritesPage')">★ المناطق المفضلة</button><button type="button" onclick="showPage('alertsPage')">🔔 التنبيهات البحرية</button><button type="button" onclick="showPage('settingsPage')">⚙ الإعدادات</button></div><div class="notice">بيانات استرشادية آلية، ولا تعوّض النشرات والتحذيرات الرسمية.</div></section>
+<section id="zonesPage" class="hidden"><div class="section-head"><h2>المناطق البحرية</h2><span class="pill">12 منطقة</span></div><div class="panel"><p class="zones-intro">اختر المنطقة البحرية لعرض نشرتها الأسبوعية. استخدم النجمة لحفظ المناطق المفضلة.</p><div id="zoneList"></div></div></section>
+<section id="favoritesPage" class="hidden"><div class="section-head"><h2>المناطق المفضلة</h2></div><div class="panel"><p class="zones-intro">المناطق التي حفظتها للوصول السريع إلى نشراتها.</p><div id="favoritesList"></div></div></section>
+<section id="bulletinPage" class="hidden"><div class="section-head"><h2>النشرة البحرية الأسبوعية</h2><small id="bulletinZoneName">—</small></div>
+<div class="legend"><span><i class="dot" style="background:#168BCE"></i>رياح ضعيفة</span><span><i class="dot" style="background:#00A84F"></i>متوسطة</span><span><i class="dot" style="background:#FFD400"></i>قوية</span><span><i class="dot" style="background:#FF8A00"></i>قوية جداً</span><span><i class="dot" style="background:#E32636"></i>شديدة</span></div>
+<div class="notice bulletin-guide"><strong>طريقة التصفح:</strong> كل قسم أدناه يمثل يوماً كاملاً من 24 ساعة. مرّر الشاشة إلى أعلى للانتقال إلى اليوم التالي، وواصل التمرير لمتابعة بقية الأسبوع.</div><div id="weekly"><div class="empty">سيتم عرض التوقعات هنا بعد جلب البيانات.</div></div></section>
+
+
+<section id="alertsPage" class="hidden"><div class="section-head"><h2>التنبيهات البحرية</h2></div><div class="panel"><h3>إعداد التنبيهات</h3><p style="font-size:12px;color:#587786">اختر أنواع التنبيهات ومدة التحذير المسبق. يجري الفحص عند فتح التطبيق وتحديث النشرة فقط؛ هذه حدود استرشادية وليست إنذاراً رسمياً.</p><label style="display:block;padding:10px 0;font-weight:700">مدة التحذير المسبق　<select id="alertLeadHours"><option value="1">قبل ساعة</option><option value="2">قبل ساعتين</option><option value="3">قبل 3 ساعات</option></select></label><label style="display:block;padding:10px 0;border-top:1px solid #edf2f4"><input id="alertVibration" type="checkbox"> تفعيل الاهتزاز مع الإشعار (إذا كان الجهاز والمتصفح يدعمانه)</label><div id="alertPermission" style="font-size:12px;margin:8px 0;color:#587786" aria-live="polite"></div><button id="enableAlertNotifications" class="primary" type="button">تفعيل إشعارات الهاتف / اختبار</button><div id="alertOptions"></div><p style="font-size:11px;color:#587786">صوت الإشعار يخضع لإعدادات الهاتف والمتصفح. لا تعمل التنبيهات في الخلفية إذا كان التطبيق مغلقاً.</p></div></section>
+<section id="settingsPage" class="hidden"><div class="section-head"><h2>الإعدادات</h2></div><div class="panel"><h3>وحدات القياس</h3><label>وحدة سرعة الرياح　<select id="windUnit"><option value="kmh">كم/س</option><option value="kn">عقدة</option><option value="ms">م/ث</option></select></label><p style="font-size:11px;color:#587786">يتم تحويل سرعة الرياح المعروضة وفق اختيارك.</p><label>وحدة ارتفاع الأمواج　<select id="waveUnit"><option value="m">متر</option><option value="ft">قدم</option></select></label></div><div class="panel"><h3>عرض اتجاه الرياح</h3><label>طريقة عرض الاتجاه　<select id="directionFormat"><option value="cardinal">حروف الاتجاه</option><option value="arrows">أسهم الاتجاه</option><option value="degrees">درجات</option></select></label><p style="font-size:11px;color:#587786">يُطبّق الاختيار على النشرة والملخصات.</p></div><div class="panel"><h3>صوت التنبيهات</h3><label><input id="alertSoundEnabled" type="checkbox"> تفعيل الصوت عند ظهور تنبيه أثناء فتح التطبيق</label><label>مستوى الصوت　<input id="alertSoundVolume" type="range" min="0" max="100" step="5" value="60"></label><button id="testAlertSound" class="primary" type="button">اختبار الصوت</button><p style="font-size:11px;color:#587786">يعمل الصوت داخل التطبيق عندما تسمح إعدادات الهاتف والمتصفح. لا يضمن إصدار صوت إذا كان التطبيق مغلقاً أو في الخلفية.</p></div><div class="panel"><h3>ألوان وهوية التطبيق</h3><p style="font-size:12px;color:#587786">الألوان المعتمدة للنشرة البحرية – تونس.</p><div class="palette-preview"><span style="background:#123B59">الأزرق المحيطي</span><span style="background:#20A6A6">الفيروزي</span><span style="background:#E6F0F4;color:#123B59">الجليدي</span><span style="background:#E6B65C;color:#123B59">الذهبي الرملي</span></div></div><div class="panel"><h3>مصدر البيانات</h3><p style="font-size:12px;color:#587786">Open-Meteo للطقس وبيانات الأمواج البحرية، مع إظهار آخر نشرة محفوظة عند تعذر الاتصال.</p></div></section>
+</main>
+<div class="footer-note">النشرة البحرية – تونس · بيانات الطقس والأمواج: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. المعلومات للتوعية ولا تعوّض تعليمات السلامة الرسمية.</div>
+</div>
+<nav class="bottom"><div class="bottom-inner"><button class="nav active" data-page="homePage"><i>⌂</i>الرئيسية</button><button class="nav" data-page="bulletinPage"><i>▤</i>النشرة</button><button class="nav" data-page="zonesPage"><i>🌊</i>المناطق</button><button class="nav" data-page="favoritesPage"><i>★</i>المفضلة</button><button class="nav" data-page="alertsPage"><i>♧</i>التنبيهات</button><button class="nav" data-page="settingsPage"><i>⚙</i>الإعدادات</button></div></nav>
+
+<script>
+const zones=[
+{name:"طبرقة – عين دراهم",lat:36.96,lon:8.76},{name:"بنزرت – الساحل الشمالي",lat:37.28,lon:9.87},{name:"تونس – خليج تونس",lat:36.88,lon:10.35},{name:"نابل – الوطن القبلي",lat:36.47,lon:10.82},{name:"سوسة – الساحل الأوسط",lat:35.85,lon:10.65},{name:"المنستير – الساحل الشرقي",lat:35.78,lon:10.83},{name:"المهدية – الساحل الجنوبي الشرقي",lat:35.50,lon:11.07},{name:"صفاقس – خليج قابس الشمالي",lat:34.74,lon:10.78},{name:"المحرس – الساحل",lat:34.50,lon:10.55},{name:"قرقنة – الجزر",lat:34.70,lon:11.18},{name:"قابس – خليج قابس",lat:33.88,lon:10.12},{name:"جرجيس – الجنوب الشرقي",lat:33.50,lon:11.12}
+];
+const $=id=>document.getElementById(id);let selected=0,forecast=null,marine=null,tideData=null,loadSequence=0,lastLoadStarted=0;
+const cachedKey="nashra-weekly-cache-v2",favKey="nashra-favorites-v1";
+
+function speed(v){if(v==null||!Number.isFinite(Number(v)))return null;const u=$("windUnit").value;return u==="kn"?v*.539957:u==="ms"?v/3.6:v}
+function speedUnit(){return $("windUnit").value==="kn"?"عقدة":$("windUnit").value==="ms"?"م/ث":"كم/س"}
+function wave(v){if(v==null||!Number.isFinite(Number(v)))return null;return $("waveUnit").value==="ft"?v*3.28084:v}
+function dir(d){if(d==null||!Number.isFinite(Number(d)))return"—";const i=Math.round(d/45)%8;const f=$("directionFormat")?.value||"cardinal";return f==="degrees"?Math.round(Number(d))+"°":f==="arrows"?["↑","↗","→","↘","↓","↙","←","↖"][i]:["شمال","شمال شرقي","شرق","جنوب شرقي","جنوب","جنوب غربي","غرب","شمال غربي"][i]}
+function windClass(v){if(v==null||!Number.isFinite(Number(v)))return "wna";const k=Number(v);return k<20?"w0":k<39?"w1":k<62?"w2":k<89?"w3":"w4"}
+function windBar(v){if(v==null||!Number.isFinite(Number(v)))return "";const k=Math.max(0,Number(v));const width=Math.max(4,Math.min(29,k/50*29));const colors=["#168BCE","#00A84F","#FFD400","#FF8A00","#E32636"];const cls=windClass(k);const idx=Math.max(0,Math.min(4,Number(String(cls).replace("w",""))||0));return ' style="--wind-line-width:'+width.toFixed(1)+'%;--wind-line-color:'+colors[idx]+'" '}
+function fmt(v,n=0){return v==null||!Number.isFinite(Number(v))?"—":Number(v).toFixed(n)}
+let alertAudioContext=null;
+function playAlertSound(){try{if(!localStorage.getItem("nashra-alert-sound-enabled")||localStorage.getItem("nashra-alert-sound-enabled")!=="true")return;const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;if(!alertAudioContext)alertAudioContext=new AudioCtx();if(alertAudioContext.state==="suspended")alertAudioContext.resume().catch(()=>{});const ctx=alertAudioContext;const gain=ctx.createGain(),osc=ctx.createOscillator(),volume=Math.max(0,Math.min(100,Number(localStorage.getItem("nashra-alert-sound-volume")||60)))/100;osc.type="sine";osc.frequency.setValueAtTime(740,ctx.currentTime);osc.frequency.setValueAtTime(880,ctx.currentTime+0.16);gain.gain.setValueAtTime(Math.max(0.001,volume*0.28),ctx.currentTime);gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.48);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+0.5);}catch(e){}}
+function setStatus(t){$("status").textContent=t}
+function showUpdateMeta(timestamp){const el=$("updateMeta");if(!el)return;if(timestamp&&Number.isFinite(Number(timestamp))){const d=new Date(Number(timestamp));el.textContent="آخر تحديث ناجح: "+d.toLocaleString("ar-TN",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});}else{el.textContent="لا توجد نشرة محفوظة حالياً.";}}
+function renderCurrent(){
+ if(!forecast||!forecast.hourly)return;
+ const f=forecast.hourly,m=marine&&marine.hourly?marine.hourly:{};
+ const now=Date.now()/1000;let i=0;
+ if(Array.isArray(f.time)&&f.time.length){for(let j=0;j<f.time.length;j++){if(Math.abs(new Date(f.time[j]).getTime()/1000-now)<Math.abs(new Date(f.time[i]).getTime()/1000-now))i=j}}
+ const wind=Array.isArray(f.wind_speed_10m)?f.wind_speed_10m[i]:null;
+ if($("windNow"))$("windNow").innerHTML='<span class="wind '+windClass(wind)+'">'+fmt(speed(wind))+" "+speedUnit()+'</span>';
+ if($("windDir"))$("windDir").textContent="الاتجاه "+dir(Array.isArray(f.wind_direction_10m)?f.wind_direction_10m[i]:null)+(Array.isArray(f.wind_gusts_10m)&&f.wind_gusts_10m[i]!=null?" · هبّات "+fmt(speed(f.wind_gusts_10m[i]))+" "+speedUnit():"");
+ if($("tempNow"))$("tempNow").textContent=fmt(Array.isArray(f.temperature_2m)?f.temperature_2m[i]:null,1)+"°";
+ if($("pressureNow"))$("pressureNow").textContent=fmt(Array.isArray(f.pressure_msl)&&f.pressure_msl[i]!=null?f.pressure_msl[i]:(Array.isArray(f.surface_pressure)?f.surface_pressure[i]:null))+" hPa";
+ const mi=marineIndex(f.time[i]);
+ const wh=mi>=0&&Array.isArray(m.wave_height)?m.wave_height[mi]:null;
+ const wp=mi>=0&&Array.isArray(m.wave_period)?m.wave_period[mi]:null;
+ if($("waveNow"))$("waveNow").textContent=fmt(wave(wh),1)+" "+($("waveUnit").value==="ft"?"قدم":"م");
+ if($("wavePeriod"))$("wavePeriod").textContent="الفترة "+fmt(wp,1)+" ث";
+}
+function marineIndex(time){return marine&&marine.hourly&&Array.isArray(marine.hourly.time)?marine.hourly.time.indexOf(time):-1}
+const tideRegionIndices=[2,7,4,10];
+function tideEventsForDate(date){
+ if(!tideData||!Array.isArray(tideData.days))return[];
+ const day=tideData.days.find(x=>String(x.date||"").slice(0,10)===date);
+ return day&&Array.isArray(day.tides)?day.tides.slice().sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)):[];
+}
+function tideClock(event){return event&&event.time?new Date(event.time).toLocaleTimeString("ar-TN",{timeZone:"Africa/Tunis",hour:"2-digit",minute:"2-digit",hour12:false}):"—"}
+function tideCell(dateTime){
+ if(!tideData||!Array.isArray(tideData.days))return '<span class="tide-unavailable">غير متاح حالياً</span>';
+ const events=tideData.days.flatMap(day=>Array.isArray(day.tides)?day.tides:[]).filter(e=>e&&e.time&&["high","low"].includes(e.type)).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+ const target=Date.parse(dateTime+"+01:00");
+ if(!Number.isFinite(target)||!events.length)return '<span class="tide-unavailable">غير متاح حالياً</span>';
+ const previous=events.filter(e=>Date.parse(e.time)<=target).slice(-1)[0];
+ const next=events.find(e=>Date.parse(e.time)>target);
+ const rising=previous?previous.type==="low":(next?next.type==="high":!!tideData.rising);
+ const phaseClass=rising?"tide-flood":"tide-ebb";
+ const nextTime=next?tideClock(next):"—";
+ const arrow=rising?"↑":"↓";
+ return '<span class="tide-phase '+phaseClass+'"><span class="tide-mark"><b>'+arrow+'</b><i></i></span><span class="tide-next">'+nextTime+'</span></span>';
+}
+async function fetchTidesForZone(zoneIndex){
+ if(!tideRegionIndices.includes(zoneIndex))return null;
+ const z=zones[zoneIndex];
+ const url="https://www.sunandmoon.com/api/v1/tides?lat="+z.lat+"&lon="+z.lon+"&tz=Africa%2FTunis&days=7&units=metric";
+ const response=await fetchWithTimeout(url,20000);
+ if(!response.ok)throw Error("مصدر مواعيد المد والجزر غير متاح");
+ const data=await response.json();
+ if(!data||!data.station||!Array.isArray(data.days)||data.days.length<7||!data.days.some(d=>Array.isArray(d.tides)&&d.tides.length))throw Error("بيانات المد والجزر غير مكتملة");
+ return data;
+}
+function renderWeek(){
+ if(!forecast||!forecast.hourly||!Array.isArray(forecast.hourly.time)){ $("weekly").innerHTML='<div class="empty">بيانات النشرة غير متاحة حالياً.</div>';return; }
+ const f=forecast.hourly,m=marine&&marine.hourly?marine.hourly:{},days={};
+ for(let i=0;i<f.time.length;i++){const d=String(f.time[i]).slice(0,10);if(!days[d])days[d]=[];days[d].push(i)}
+ const chosenHours=["01:00","04:00","07:00","10:00","13:00","16:00","19:00","22:00"];
+ let html="";
+ Object.keys(days).slice(0,7).forEach((d,di)=>{
+  const rows=chosenHours.map(hour=>({hour,index:days[d].find(i=>String(f.time[i]).slice(11,16)===hour)}));
+  const label=new Date(d+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});
+  const tideEvents=tideEventsForDate(d);const highEvent=tideEvents.find(e=>e.type==="high");const lowEvent=tideEvents.find(e=>e.type==="low");const tideSummary=tideData?'<div class="tide-day-summary"><span class="tide-summary-high"><b>المد العالي</b><span>↑ '+(highEvent?tideClock(highEvent):"—")+'</span></span><span class="tide-summary-low"><b>الجزر المنخفض</b><span>↓ '+(lowEvent?tideClock(lowEvent):"—")+'</span></span><span class="tide-summary-source">المصدر: Sun &amp; Moon · نموذج فلكي</span><small>توقع فلكي وليس قياساً ميدانياً</small></div>':"";
+  html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد ثابتة</span></div>'+tideSummary+'<div class="table-wrap"><table><thead><tr><th>الساعة</th><th>الرياح</th><th>الطقس</th><th>الهواء</th><th>الأمواج</th><th>المد والجزر</th></tr></thead><tbody>';
+  rows.forEach(row=>{
+   const i=row.index;
+   const w=i!==undefined&&Array.isArray(f.wind_speed_10m)?f.wind_speed_10m[i]:null;
+   const gust=i!==undefined&&Array.isArray(f.wind_gusts_10m)?f.wind_gusts_10m[i]:null;
+   const direction=i!==undefined&&Array.isArray(f.wind_direction_10m)?f.wind_direction_10m[i]:null;
+   const pressure=i!==undefined?(Array.isArray(f.pressure_msl)&&f.pressure_msl[i]!=null?f.pressure_msl[i]:(Array.isArray(f.surface_pressure)?f.surface_pressure[i]:null)):null;
+   const temperature=i!==undefined&&Array.isArray(f.temperature_2m)?f.temperature_2m[i]:null;
+   const rain=i!==undefined&&Array.isArray(f.precipitation)?f.precipitation[i]:null;
+   const probability=i!==undefined&&Array.isArray(f.precipitation_probability)?f.precipitation_probability[i]:null;
+   const weatherCode=i!==undefined&&Array.isArray(f.weather_code)?f.weather_code[i]:null;
+   const mi=i!==undefined?marineIndex(f.time[i]):-1;
+   const h=mi>=0&&Array.isArray(m.wave_height)?m.wave_height[mi]:null;
+   const p=mi>=0&&Array.isArray(m.wave_period)?m.wave_period[mi]:null;
+   const wd=mi>=0&&Array.isArray(m.wave_direction)?m.wave_direction[mi]:null;
+   const hourNumber=Number(String(row.hour).slice(0,2));const isNight=hourNumber>=19||hourNumber<6;const code=Number(weatherCode);const weather=weatherCode==null?(rain!=null&&Number(rain)>0?"🌧️":(isNight?"🌙":"☀️")):([0].includes(code)?(isNight?"🌙":"☀️"):[1,2].includes(code)?"🌤️":[3,45,48].includes(code)?"☁️":[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)?"🌧️":[71,73,75,77,85,86].includes(code)?"🌨️":(isNight?"🌙":"☁️"));
+   const windArrow=direction==null?"":'<span class="wind-direction" style="transform:rotate('+Number(direction)+'deg)">↑</span>';
+   html+='<tr'+windBar(w)+'><td><span class="cell-value time-value">'+row.hour+'</span></td><td class="wind-cell"><span class="wind-value">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit()+" "+dir(direction))+'</span><span class="wind-gust">'+(gust!=null?fmt(speed(gust))+" "+speedUnit():"")+'</span></td><td><span class="weather-icon">'+weather+'</span></td><td><span class="air-temp '+(temperature==null?"temp-na":Number(temperature)<10?"temp-cold":Number(temperature)<20?"temp-mild":Number(temperature)<28?"temp-warm":"temp-hot")+'">'+fmt(temperature,1)+'°</span><span class="air-pressure">'+fmt(pressure)+'</span></td><td><span class="wave-height">'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</span><span class="wave-detail">'+(wd==null?"":Math.round(Number(wd))+"°")+" · "+fmt(p,1)+" ث"+'</span></td><td>'+tideCell(d+"T"+row.hour+":00")+'</td></tr>';
+  });
+  html+="</tbody></table></div></article>";
+ });
+ $("weekly").innerHTML=html||'<div class="empty">لم يُرجع مصدر الطقس أياماً قابلة للعرض. اضغط إعادة المحاولة.</div>';
+}
+function checkMarineAlerts(){if(!forecast||!forecast.hourly||!marine||!marine.hourly)return;let prefs={},leadHours=2,vibration=false;try{prefs=JSON.parse(localStorage.getItem("nashra-alert-preferences")||"{}");leadHours=Math.max(1,Math.min(3,Number(localStorage.getItem("nashra-alert-lead-hours")||2)));vibration=localStorage.getItem("nashra-alert-vibration")==="true"}catch(e){}const canNotify=("Notification"in window)&&Notification.permission==="granted";const f=forecast.hourly,m=marine.hourly,now=Date.now(),start=f.time.findIndex(t=>new Date(t).getTime()>=now-30*60*1000);if(start<0)return;const end=Math.min(f.time.length,start+leadHours+1);for(let i=start;i<end;i++){const time=f.time[i],mi=marineIndex(time),hour=time.slice(11,16),day=time.slice(0,10);const checks=[{id:0,label:"رياح قوية",value:(()=>{const a=f.wind_speed_10m[i],g=Array.isArray(f.wind_gusts_10m)?f.wind_gusts_10m[i]:null;return a==null?g:g==null?a:Math.max(Number(a),Number(g))})(),unit:"كم/س",ok:v=>v>=40},{id:1,label:"أمواج عالية",value:mi>=0?m.wave_height[mi]:null,unit:"م",ok:v=>v>=2.5},{id:2,label:"أمطار غزيرة",value:Array.isArray(f.precipitation)?f.precipitation[i]:null,unit:"مم/ساعة",ok:v=>v>=10}];for(const a of checks){if(!prefs[a.id]||a.value==null||!Number.isFinite(Number(a.value))||!a.ok(Number(a.value)))continue;const key="nashra-alert-sent-"+selected+"-"+a.id+"-"+day;if(localStorage.getItem(key))continue;const lead=Math.max(0,Math.round((new Date(time).getTime()-now)/3600000));const body=a.label+" متوقعة في "+zones[selected].name+" عند "+hour+"؛ القيمة "+Number(a.value).toFixed(1)+" "+a.unit+"؛ خلال نحو "+lead+" ساعة. تنبيه آلي استرشادي.";if(localStorage.getItem("nashra-alert-sound-enabled")==="true")playAlertSound();if(canNotify){const options={body,icon:"./icon.svg",tag:key,data:{url:"./"}};if(vibration)options.vibrate=[200,100,200];navigator.serviceWorker.ready.then(reg=>reg.showNotification("النشرة البحرية – "+a.label,options)).catch(()=>{});}localStorage.setItem(key,"1");}}}
+async function fetchWithTimeout(url,ms=15000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),ms);
+ try{return await fetch(url,{signal:controller.signal});}
+ finally{clearTimeout(timer)}
+}
+async function load(){
+ const requestId=++loadSequence;
+ const z=zones[selected];
+ lastLoadStarted=Date.now();
+ let previous=null;try{previous=JSON.parse(localStorage.getItem(cachedKey+"-"+selected)||"null");}catch(_){}
+ if(previous&&previous.zone===selected&&previous.forecast&&previous.forecast.hourly){forecast=previous.forecast;marine=previous.marine||null;tideData=previous.tides||null;showUpdateMeta(previous.saved);try{renderCurrent();renderWeek();}catch(_){}}
+ else{forecast=null;marine=null;tideData=null;showUpdateMeta(null);$("weekly").innerHTML='<div class="empty">جارٍ تحميل بيانات النشرة… يرجى الانتظار قليلاً.</div>';}
+ $("bulletinZoneName").textContent=z.name;
+ setStatus("جارٍ تحديث توقعات الطقس والأمواج…");
+ const weatherURL="https://api.open-meteo.com/v1/forecast?latitude="+z.lat+"&longitude="+z.lon+"&hourly=temperature_2m,pressure_msl,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,precipitation_probability,weather_code&forecast_days=7&timezone=Africa%2FTunis&cell_selection=sea"+(selected===7?"&models=ecmwf_ifs025":"");
+ const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction&forecast_days=7&cell_selection=sea&timezone=Africa%2FTunis";
+ try{
+  const wr=await fetchWithTimeout(weatherURL);
+  if(requestId!==loadSequence)return;
+  if(!wr.ok)throw Error("تعذر جلب بيانات الطقس");
+  const wf=await wr.json();
+  if(requestId!==loadSequence)return;
+  if(!wf.hourly||!Array.isArray(wf.hourly.time)||!wf.hourly.time.length)throw Error("بيانات الطقس الأسبوعية غير مكتملة");
+  if(!Array.isArray(wf.hourly.wind_speed_10m)||!Array.isArray(wf.hourly.temperature_2m)||(!Array.isArray(wf.hourly.pressure_msl)&&!Array.isArray(wf.hourly.surface_pressure)))throw Error("بيانات الطقس الأساسية غير مكتملة");
+  forecast=wf;
+  let marineAvailable=false,marineError="";
+  try{
+   const mr=await fetchWithTimeout(marineURL);
+   if(requestId!==loadSequence)return;
+   if(!mr.ok)throw Error("مصدر الأمواج غير متاح");
+   const mf=await mr.json();
+   if(requestId!==loadSequence)return;
+   if(!mf.hourly||!Array.isArray(mf.hourly.time)||!Array.isArray(mf.hourly.wave_height))throw Error("بيانات الأمواج غير مكتملة");
+   marine=mf;
+   marineAvailable=mf.hourly.wave_height.some(v=>v!==null&&Number.isFinite(Number(v)));
+   if(!marineAvailable)marineError="لا تتوفر قيم أمواج صالحة لهذه المنطقة حالياً";
+  }catch(me){
+   if(requestId!==loadSequence)return;
+   marineError=me.message||"تعذر جلب بيانات الأمواج";
+   marine={hourly:{time:wf.hourly.time,wave_height:wf.hourly.time.map(()=>null),wave_period:wf.hourly.time.map(()=>null),wave_direction:wf.hourly.time.map(()=>null)}};
+  }
+  try{tideData=await fetchTidesForZone(selected);}catch(tideError){tideData=null;console.warn("Tide forecast unavailable:",tideError.message||tideError);}
+  const savedAt=Date.now();localStorage.setItem(cachedKey+"-"+selected,JSON.stringify({zone:selected,forecast,marine,tides:tideData,saved:savedAt}));showUpdateMeta(savedAt);
+  try{renderCurrent();renderWeek();}catch(renderError){$("weekly").innerHTML='<div class="empty">وصلت البيانات لكن تعذّر عرضها: '+String(renderError.message||renderError)+'</div>';throw renderError;}checkMarineAlerts();
+  
+  setStatus((marineAvailable?"تم جلب بيانات الطقس والأمواج بنجاح.":"تم جلب بيانات الطقس؛ "+marineError+"، لذلك تظهر الأمواج «غير متاح حالياً».")+(tideData?" · مواعيد المد والجزر توقعات فلكية وليست قياسات ميدانية.":(tideRegionIndices.includes(selected)?" · تعذر جلب مواعيد المد والجزر حالياً.":" · مواعيد المد والجزر متاحة حالياً للمناطق ذات الأولوية الأربع فقط.")));
+ }catch(e){
+  if(requestId!==loadSequence)return;
+  let c=localStorage.getItem(cachedKey+"-"+selected);
+  if(c){
+   try{
+    let x=JSON.parse(c);
+    if(x.zone===selected&&x.forecast){
+     forecast=x.forecast;
+     marine=x.marine||{hourly:{time:forecast.hourly.time,wave_height:forecast.hourly.time.map(()=>null),wave_period:forecast.hourly.time.map(()=>null),wave_direction:forecast.hourly.time.map(()=>null)}};tideData=x.tides||null;
+     renderCurrent();renderWeek();
+     
+     showUpdateMeta(x.saved);setStatus("تعذر التحديث؛ تعرض آخر نشرة محفوظة. البيانات ليست مباشرة.");
+     return;
+    }
+   }catch(_){}
+  }
+  forecast=null;marine=null;
+  const reason=e&&e.name==="AbortError"?"انتهت مهلة الاتصال بمصدر الطقس بعد 15 ثانية.":(e.message||"تعذر جلب البيانات");
+  $("weekly").innerHTML='<div class="empty">تعذر تحميل النشرة: '+reason+' <button class="primary" type="button" onclick="load()">إعادة المحاولة</button></div>';
+  setStatus(reason+" · اضغط إعادة المحاولة.");
+ }
+}
+
+$("refreshNow").addEventListener("click",()=>load());
+const directionSelect=$("directionFormat");directionSelect.value=localStorage.getItem("nashra-direction-format")||"cardinal";directionSelect.addEventListener("change",()=>{localStorage.setItem("nashra-direction-format",directionSelect.value);renderCurrent();renderWeek();});
+function showPage(page){document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===page));["homePage","bulletinPage","zonesPage","favoritesPage","alertsPage","settingsPage"].forEach(id=>$(id).classList.toggle("hidden",id!==page));document.querySelector(".app").dataset.page=page;if(page==="zonesPage")renderZones();if(page==="favoritesPage")renderFavs();if(page==="bulletinPage")load();if(page==="alertsPage")renderAlerts();window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function getFav(){try{const raw=JSON.parse(localStorage.getItem(favKey)||"[]");if(!Array.isArray(raw))return[];const clean=[...new Set(raw.map(v=>Number(v)).filter(i=>Number.isInteger(i)&&i>=0&&i<zones.length))];if(JSON.stringify(clean)!==JSON.stringify(raw))localStorage.setItem(favKey,JSON.stringify(clean));return clean}catch(e){localStorage.setItem(favKey,"[]");return[]}}
+
+function renderZones(){$("zoneList").innerHTML=zones.map((z,i)=>'<div class="zone-row"><div class="zone-thumb" aria-hidden="true">🌊</div><button class="fav-btn zone-name" onclick="selectZone('+i+')">'+z.name+'</button><button class="fav-btn" aria-label="'+(getFav().includes(i)?"إزالة من المفضلة":"إضافة إلى المفضلة")+'" title="'+(getFav().includes(i)?"إزالة من المفضلة":"إضافة إلى المفضلة")+'" onclick="toggleFav('+i+')">'+(getFav().includes(i)?"★":"☆")+'</button></div>').join("")}
+function selectZone(i){if(!Number.isInteger(i)||!zones[i])return;selected=i;$("bulletinZoneName").textContent=zones[i].name;if($("homeZoneName"))$("homeZoneName").textContent=zones[i].name;showPage("bulletinPage")}
+function toggleFav(i){i=Number(i);if(!Number.isInteger(i)||!zones[i])return;let a=getFav();a=a.includes(i)?a.filter(x=>x!==i):[...a,i];localStorage.setItem(favKey,JSON.stringify(a));renderZones();renderFavs()}
+function openFavorite(i){selectZone(Number(i))}
+function renderFavs(){const a=getFav();const host=$("favoritesList");host.innerHTML=a.length?a.map(i=>{const name=zones[i].name;return '<div class="favorite-row"><button class="open-favorite" type="button" onclick="openFavorite('+i+')">🌊 '+name+' · عرض النشرة</button><button type="button" aria-label="إزالة '+name+' من المفضلة" onclick="toggleFav('+i+')">إزالة ★</button></div>'}).join(""):'<div class="empty">لم تحفظ أي منطقة بعد. يمكنك إضافة منطقة من صفحة المناطق البحرية باستخدام النجمة.</div>'}
+async function renderAlerts(){let saved={};try{saved=JSON.parse(localStorage.getItem("nashra-alert-preferences")||"{}")}catch(e){}const lead=$("alertLeadHours");lead.value=localStorage.getItem("nashra-alert-lead-hours")||"2";lead.onchange=()=>localStorage.setItem("nashra-alert-lead-hours",lead.value);const vibration=$("alertVibration");vibration.checked=localStorage.getItem("nashra-alert-vibration")==="true";vibration.onchange=()=>localStorage.setItem("nashra-alert-vibration",String(vibration.checked));$("alertOptions").innerHTML=[{name:"رياح قوية",icon:"💨",level:"wind"},{name:"أمواج عالية",icon:"🌊",level:"wave"},{name:"أمطار غزيرة",icon:"🌧️",level:"rain"}].map((a,i)=>'<label class="alert-kind" data-level="'+a.level+'"><input type="checkbox" data-alert="'+i+'" '+(saved[i]?"checked":"")+'><span>'+a.icon+'</span><span>'+a.name+'</span></label>').join("");$("alertOptions").querySelectorAll("[data-alert]").forEach(el=>el.addEventListener("change",()=>{let a={};$("alertOptions").querySelectorAll("[data-alert]").forEach(x=>a[x.dataset.alert]=x.checked);localStorage.setItem("nashra-alert-preferences",JSON.stringify(a))}));const status=$("alertPermission"),btn=$("enableAlertNotifications");const supported=("Notification"in window)&&("serviceWorker"in navigator);status.textContent=supported?"حالة الإشعارات: "+Notification.permission:"هذا المتصفح لا يدعم إشعارات التطبيق.";btn.disabled=!supported;btn.onclick=async()=>{if(!supported)return;try{let permission=Notification.permission;if(permission!=="granted")permission=await Notification.requestPermission();status.textContent="حالة الإشعارات: "+permission;if(permission!=="granted")return;const reg=await navigator.serviceWorker.ready;if(reg&&reg.showNotification)await reg.showNotification("النشرة البحرية – تونس",{body:"تم تفعيل الإشعارات بنجاح على هذا الجهاز. هذا إشعار تجريبي.",icon:"./icon.svg",tag:"nashra-test",vibrate:vibration.checked?[200,100,200]:undefined});else new Notification("النشرة البحرية – تونس",{body:"هذا إشعار تجريبي."});}catch(e){status.textContent="تعذر إرسال الإشعار. تحقق من صلاحيات المتصفح والاتصال الآمن."}}}
+try{const p=JSON.parse(localStorage.getItem("nashra-display-preferences")||"{}");if(p.wind)$("windUnit").value=p.wind;if(p.wave)$("waveUnit").value=p.wave}catch(e){}$("alertSoundEnabled").checked=localStorage.getItem("nashra-alert-sound-enabled")==="true";$("alertSoundVolume").value=localStorage.getItem("nashra-alert-sound-volume")||"60";$("alertSoundEnabled").addEventListener("change",()=>{localStorage.setItem("nashra-alert-sound-enabled",String($("alertSoundEnabled").checked));if($("alertSoundEnabled").checked){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(AudioCtx){if(!alertAudioContext)alertAudioContext=new AudioCtx();alertAudioContext.resume().catch(()=>{});}}catch(e){}}});$("alertSoundVolume").addEventListener("input",()=>localStorage.setItem("nashra-alert-sound-volume",$("alertSoundVolume").value));$("testAlertSound").addEventListener("click",()=>{localStorage.setItem("nashra-alert-sound-enabled","true");$("alertSoundEnabled").checked=true;try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(AudioCtx&&!alertAudioContext)alertAudioContext=new AudioCtx();if(alertAudioContext)alertAudioContext.resume().then(playAlertSound).catch(()=>{});}catch(e){}});function saveDisplayPreferences(){localStorage.setItem("nashra-display-preferences",JSON.stringify({wind:$("windUnit").value,wave:$("waveUnit").value}));if(forecast&&marine){renderCurrent();renderWeek()}}$("windUnit").addEventListener("change",saveDisplayPreferences);$("waveUnit").addEventListener("change",saveDisplayPreferences);
+
+window.addEventListener("online",()=>load());document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastLoadStarted>=30*60*1000)load();});setInterval(()=>{if(!document.hidden)load();},30*60*1000);
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+const splashScreen=$("splashScreen");
+$("startApp").addEventListener("click",()=>{localStorage.setItem("nashra-welcome-seen","1");splashScreen.classList.add("hidden");});
+if(localStorage.getItem("nashra-welcome-seen")==="1")splashScreen.classList.add("hidden");
+renderZones();renderFavs();load();
+</script></body></html>
