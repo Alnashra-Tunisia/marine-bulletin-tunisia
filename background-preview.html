@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b59">
+<title>معاينة خلفية النشرة البحرية – تونس</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Tahoma,Arial,sans-serif;color:#12324b;background:#dff2fb}
+.scene{min-height:100vh;position:relative;overflow:hidden;padding:18px 14px 28px;background:linear-gradient(180deg,#168bd0 0%,#66c6ef 28%,#bcecff 43%,#168dc5 44%,#075b91 100%)}
+.sun{position:absolute;top:65px;left:8%;width:94px;height:94px;border-radius:50%;background:#ffe98a;box-shadow:0 0 35px 18px #fff2a5aa,0 0 90px 38px #fff4a455}
+.cloud{position:absolute;background:#fff;border-radius:60px;filter:drop-shadow(0 8px 7px #176b9540);height:42px;opacity:.95}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:68px;height:68px;left:22px;top:-34px}.cloud:after{width:88px;height:76px;left:62px;top:-42px}
+.c1{top:145px;left:-8px;width:175px}.c2{top:105px;right:12%;width:190px;transform:scale(.8)}.c3{top:245px;left:35%;width:130px;transform:scale(.65)}
+.horizon{position:absolute;top:42%;left:0;right:0;height:58%;background:linear-gradient(180deg,#087fb4 0%,#08689e 38%,#03466f 100%)}
+.horizon:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(177deg,transparent 0 15px,#b8f0ff40 16px,#fff2 18px,transparent 21px);opacity:.7}
+.horizon:after{content:"";position:absolute;left:-10%;right:-10%;top:-15px;height:42px;border-radius:50%;background:#d9f8ff66;filter:blur(13px)}
+.content{position:relative;z-index:2;max-width:720px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;color:white;text-shadow:0 2px 5px #06456b;padding:5px 3px 18px}
+.brand{font-size:clamp(22px,5vw,32px);font-weight:800}.sub{font-size:14px;margin-top:5px;color:#effaff}
+.pill{background:#0b7659;color:white;padding:10px 15px;border-radius:22px;font-size:13px;box-shadow:0 4px 14px #073b5840;text-align:center;margin:0 auto 18px;width:max-content;max-width:100%}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.metric{background:#f4fbfff0;border:1px solid #fff;border-radius:18px;padding:14px 8px;text-align:center;box-shadow:0 7px 18px #063e5c35}
+.metric .ico{font-size:27px}.metric b{display:block;font-size:14px;margin:6px 0}.metric strong{font-size:clamp(17px,4vw,23px);color:#123b59}
+.panel{margin-top:15px;background:#eaf8ffeF;border:1px solid #fff;border-radius:20px;padding:15px;box-shadow:0 8px 22px #053e5b40}
+.panel h2{font-size:18px;margin:0 0 10px;color:#123b59}
+.mapfake{height:170px;border-radius:14px;background:linear-gradient(130deg,#d7d0a0 0 33%,#a9c58c 34% 45%,#147eae 46% 100%);position:relative;overflow:hidden}
+.mapfake:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(165deg,transparent 0 23px,#fff3 24px 25px)}
+.pin{position:absolute;z-index:1;top:42%;right:46%;font-size:27px}
+.wind{position:absolute;z-index:1;color:#fff;font-size:24px;text-shadow:0 2px 5px #03446a}
+.w1{top:20%;right:68%}.w2{top:58%;right:75%}.w3{top:35%;right:25%}
+.legend{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px;font-size:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.link{background:#f2fbffef;border-radius:14px;text-align:center;padding:13px 5px;font-weight:bold;font-size:13px;box-shadow:0 4px 12px #063e5c35}
+nav{margin-top:15px;background:#07385f;color:white;border-radius:17px;padding:14px;display:flex;justify-content:space-around;text-align:center;font-size:13px}
+.note{text-align:center;color:#eafaff;font-size:12px;margin-top:12px;text-shadow:0 1px 4px #003b5b}
+@media(max-width:430px){.metrics{gap:7px}.metric{padding:12px 4px}.links{grid-template-columns:repeat(2,1fr)}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<div class="scene"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="horizon"></div>
+<main class="content">
+<header><div><div class="brand">🌊 النشرة البحرية – تونس</div><div class="sub">معاينة خلفية السماء والبحر</div></div><div style="font-size:27px">⚙️</div></header>
+<div class="pill">نسخة تجريبية مستقلة · لا تعرض بيانات بحرية مباشرة</div>
+<section class="metrics">
+<div class="metric"><div class="ico">🌊</div><b>ارتفاع الأمواج</b><strong>1.2 m</strong></div>
+<div class="metric"><div class="ico">💨</div><b>سرعة الرياح</b><strong>18 km/h</strong></div>
+<div class="metric"><div class="ico">🌡️</div><b>حرارة الهواء</b><strong>20 °C</strong></div>
+</section>
+<section class="panel"><h2>🧭 خريطة تونس البحرية — معاينة شكلية</h2><div class="mapfake"><span class="pin">📍</span><span class="wind w1">➤</span><span class="wind w2">➤</span><span class="wind w3">➤</span></div><div class="legend"><span><i class="dot" style="background:#20a65a"></i>ضعيفة</span><span><i class="dot" style="background:#f2d322"></i>متوسطة</span><span><i class="dot" style="background:#f28b25"></i>قوية</span><span><i class="dot" style="background:#d82b35"></i>شديدة</span></div></section>
+<div class="links"><div class="link">🔔 التنبيهات</div><div class="link">⭐ المفضلة</div><div class="link">📍 المناطق البحرية</div><div class="link">📅 النشرة اليومية</div></div>
+<nav><span>⌂<br>الرئيسية</span><span>★<br>المفضلة</span><span>♧<br>التنبيهات</span><span>⚙<br>الإعدادات</span></nav>
+<div class="note">هذه صفحة معاينة منفصلة؛ لم يتم تعديل index.html أو ملفات التطبيق الأساسية.</div>
+</main></div>
+</body></html>
