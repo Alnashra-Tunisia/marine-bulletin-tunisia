@@ -824,7 +824,7 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 #bulletinPage .day .time-value{color:#E32636!important;font-weight:900!important}
 
 
-/* Preview only: subtle marine emblem watermark behind the page content. */
+/* Preview only: gently animated marine emblem watermark behind page content. */
 .main{position:relative;isolation:isolate}
 .main::before{
  content:"";
@@ -836,9 +836,20 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
  background-repeat:no-repeat;
  background-position:center 42%;
  background-size:min(78vw,390px) auto;
- opacity:.075;
+ opacity:.065;
+ transform:translate3d(0,0,0) scale(1);
+ animation:marineWatermarkDrift 24s ease-in-out infinite alternate;
+ will-change:transform,opacity;
 }
 .main>*{position:relative;z-index:1}
+@keyframes marineWatermarkDrift{
+ 0%{transform:translate3d(0,-7px,0) scale(.985);opacity:.05}
+ 50%{transform:translate3d(0,0,0) scale(1);opacity:.075}
+ 100%{transform:translate3d(0,7px,0) scale(1.015);opacity:.055}
+}
+@media(prefers-reduced-motion:reduce){
+ .main::before{animation:none;opacity:.06}
+}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
