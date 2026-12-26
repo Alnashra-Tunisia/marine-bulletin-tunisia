@@ -11,12 +11,6 @@
   "description": "النشرة البحرية اليومية والأسبوعية للمناطق البحرية التونسية",
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
