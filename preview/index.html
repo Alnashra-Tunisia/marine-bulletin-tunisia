@@ -824,77 +824,392 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 #bulletinPage .day .time-value{color:#E32636!important;font-weight:900!important}
 
 
-/* Preview only: fixed translucent watermark stays visible above opaque cards and panels. */
-.app{position:relative}
-.app::before{
- content:"";
- position:fixed;
- inset:0;
- z-index:4;
- pointer-events:none;
- background-image:url("icon.svg");
- background-repeat:no-repeat;
- background-position:center 48%;
- background-size:min(78vw,390px) auto;
- opacity:.075;
- transform:translate3d(0,0,0) scale(1);
- animation:marineWatermarkDrift 24s ease-in-out infinite alternate;
- will-change:transform,opacity;
+
+/* v55: reference-image palette across every existing app page.
+   Color and contrast only: preserve layout, data, navigation and behavior. */
+:root{
+ --ocean:#01396E;--turq:#0476BB;--ice:#ECF7FD;--sand:#9DCFF1;
+ --ink:#012F67;--muted:#426B81;--line:#9DCFF1;
 }
-@keyframes marineWatermarkDrift{
- 0%{transform:translate3d(0,-7px,0) scale(.985);opacity:.055}
- 50%{transform:translate3d(0,0,0) scale(1);opacity:.085}
- 100%{transform:translate3d(0,7px,0) scale(1.015);opacity:.06}
+html,body{background:#DFF2FD!important;color:#012F67!important}
+body{background:linear-gradient(180deg,#DFF2FD 0%,#F6FCFE 48%,#ECF7FD 100%)!important;color:#012F67!important}
+.hero{background:linear-gradient(145deg,#012F67 0%,#014987 52%,#0476BB 100%)!important;color:#fff!important}
+.hero .brand p,.hero .topline small,.hero .status{color:#EAF6FE!important}
+.logo{background:#FFFFFF20!important;border-color:#B7DEFA!important}
+.select-wrap select{background:#F6FCFE!important;color:#012F67!important;border:1px solid #9DCFF1!important}
+.main,#homePage,#bulletinPage,#zonesPage,#settingsPage,#alertsPage,#favoritesPage{color:#012F67!important}
+.section-head,#bulletinPage .section-head,#zonesPage .section-head,#settingsPage .section-head,#alertsPage .section-head{
+ color:#012F67!important
 }
-@media(prefers-reduced-motion:reduce){
- .app::before{animation:none;opacity:.07}
+.section-head h2,.section-head small,#homePage .section-head h2,#homePage .section-head small{color:#012F67!important}
+.panel,.metric,.notice,.zone-row,.favorite-row,.home-welcome,.home-selected,
+#homePage .panel,#zonesPage .panel,#settingsPage .panel,#alertsPage .panel,#favoritesPage .panel,
+#homePage .home-map-panel,#homePage .home-map-panel>.panel{
+ background:linear-gradient(155deg,#F6FCFE 0%,#DFF2FD 100%)!important;
+ border:1px solid #9DCFF1!important;
+ color:#012F67!important;
+ box-shadow:0 3px 12px #01396E18!important
 }
+.panel h3,.panel p,.panel small,.panel b,.metric .k,.metric .v,.metric .sub,
+.zone-name,.favorite-row,.home-welcome h3,.home-welcome p,.home-selected small,.home-selected b,
+#settingsPage label,#alertsPage label,#zonesPage .panel p{color:#012F67!important}
+.metric.accent,.home-selected{background:linear-gradient(145deg,#DFF2FD,#B7DEFA)!important}
+.metric.waves{background:linear-gradient(145deg,#ECF7FD,#C8E5FD)!important}
+.metric .v{font-weight:900!important}
+.tabs,.tab,.pill{border-color:#9DCFF1!important}
+.tab,.pill{background:#ECF7FD!important;color:#014987!important}
+.tab.active,.nav.active{background:linear-gradient(135deg,#017CE1,#014987)!important;color:#fff!important}
+.primary,.home-shortcuts button,.home-welcome .primary{
+ background:linear-gradient(135deg,#017CE1,#014987)!important;color:#fff!important;
+ border:1px solid #9DCFF1!important
+}
+.bottom,.bottom-inner{background:#012F67!important;border-color:#0476BB!important}
+.nav{color:#DFF2FD!important}
+.nav.active{color:#fff!important}
+#settingsPage select,#alertsPage select,#settingsPage input,#alertsPage input,
+#zonesPage select,.map-tools input{
+ background:#F6FCFE!important;color:#012F67!important;border:1px solid #83BDE6!important
+}
+#settingsPage select option,#alertsPage select option{background:#F6FCFE!important;color:#012F67!important}
+#settingsPage .panel h3,#alertsPage .panel h3,#zonesPage .panel h3{color:#012F67!important}
+#settingsPage label,#alertsPage label{background:#EAF6FE!important;border-color:#9DCFF1!important}
+#alertsPage .alert-kind{background:#EAF6FE!important;color:#012F67!important;border-color:#9DCFF1!important}
+#homePage .home-shortcuts button{background:#DFF2FD!important;color:#014987!important;border-color:#83BDE6!important}
+#homePage .home-shortcuts button:nth-child(2),
+#homePage .home-shortcuts button:nth-child(3),
+#homePage .home-shortcuts button:nth-child(4){background:#DFF2FD!important;color:#014987!important}
+#bulletinPage .legend,#bulletinPage .bulletin-guide{
+ background:#EAF6FE!important;color:#012F67!important;border:1px solid #9DCFF1!important
+}
+#bulletinPage .day{
+ background:#F6FCFE!important;border:2px solid #0476BB!important;color:#012F67!important;
+ box-shadow:0 4px 16px #01396E20!important
+}
+#bulletinPage .day-title{background:linear-gradient(135deg,#014987,#017CE1)!important;color:#fff!important}
+#bulletinPage .day-title b,#bulletinPage .day-title span{color:#fff!important}
+#bulletinPage .day thead th{background:#B7DEFA!important;color:#012F67!important;border-color:#83BDE6!important}
+#bulletinPage .day tbody tr:nth-child(odd){background:#ECF7FD!important}
+#bulletinPage .day tbody tr:nth-child(even){background:#DFF2FD!important}
+#bulletinPage .day tbody td{color:#012F67!important;border-color:#B7DEFA!important}
+#bulletinPage .day tbody td:before,#bulletinPage .day .cell-label{color:#014987!important}
+#bulletinPage .day .time-value{color:#014987!important}
+#bulletinPage .day .wind-value,#bulletinPage .day .wind-detail,#bulletinPage .day .air-pressure,
+#bulletinPage .day .wave-detail,#bulletinPage .day .weather-detail{color:#012F67!important}
+#bulletinPage .day .wind-gust{color:#8A4B12!important}
+#bulletinPage .tide-day-summary{background:#EAF6FE!important;border-color:#9DCFF1!important;color:#012F67!important}
+#bulletinPage .tide-day-summary small{color:#315F78!important}
+#bulletinPage .tide-phase.tide-flood{color:#087B36!important}
+#bulletinPage .tide-phase.tide-ebb{color:#C51F2B!important}
+#zonesPage .zone-row,#favoritesPage .favorite-row{background:#F6FCFE!important;border-color:#9DCFF1!important}
+#zonesPage .zone-thumb{background:#B7DEFA!important;border-color:#83BDE6!important}
+#zonesPage .fav-btn:not(.zone-name),#homePage .fav-btn:not(.zone-name){background:#DFF2FD!important;color:#014987!important;border-color:#83BDE6!important}
+#favoritesPage .empty,#bulletinPage .tide-unavailable{background:#EAF6FE!important;color:#315F78!important;border-color:#9DCFF1!important}
+#updateMeta{color:#087B36!important}
+#refreshNow{background:linear-gradient(135deg,#017CE1,#014987)!important;border:1px solid #9DCFF1!important;color:#fff!important}
+.footer-note{color:#426B81!important}
+
+
+/* v56: dark, readable text on the five non-bulletin pages only.
+   Keep white text on dark action buttons, navigation, and the hero; bulletin pages are untouched. */
+#homePage :is(h2,h3,h4,p,small,b,strong,label,.zones-intro,.home-selected small,.home-selected b),
+#zonesPage :is(h2,h3,h4,p,small,b,strong,label,.zone-name),
+#favoritesPage :is(h2,h3,h4,p,small,b,strong,label,.favorite-row),
+#alertsPage :is(h2,h3,h4,p,small,b,strong,label,.alert-kind),
+#settingsPage :is(h2,h3,h4,p,small,b,strong,label){
+ color:#012F67!important;
+}
+#homePage .home-shortcuts button,
+#homePage .home-welcome .primary,
+#homePage .primary,
+#zonesPage button,
+#favoritesPage .favorite-row button,
+#alertsPage button,
+#settingsPage button,
+#homePage .nav,#zonesPage .nav,#favoritesPage .nav,#alertsPage .nav,#settingsPage .nav{
+ color:#012F67!important;
+}
+#homePage .home-shortcuts button,#homePage .home-welcome .primary,#homePage .primary,
+#favoritesPage .favorite-row button,#alertsPage button.primary,#settingsPage button.primary{
+ color:#fff!important;
+}
+#zonesPage .zone-thumb{color:#fff!important}
+
+
+/* v57: replace near-white surfaces with clearly visible sea-blue on app pages.
+   The weekly/daily bulletin keeps its white reading surface unchanged. */
+#homePage,#zonesPage,#favoritesPage,#alertsPage,#settingsPage{
+ background:linear-gradient(155deg,#B7DEFA 0%,#C8E5FD 52%,#A9D4F0 100%)!important;
+}
+#homePage .panel,#zonesPage .panel,#favoritesPage .panel,
+#alertsPage .panel,#settingsPage .panel,
+#homePage .home-map-panel,#homePage .home-map-panel>.panel{
+ background:linear-gradient(145deg,#C8E5FD,#A9D4F0)!important;
+ border-color:#75B5D8!important;
+}
+#homePage .metric,#homePage .notice,
+#zonesPage .zone-row,#favoritesPage .favorite-row,
+#alertsPage .alert-kind,#settingsPage label{
+ background:#B7DEFA!important;
+ border-color:#75B5D8!important;
+}
+#homePage .home-shortcuts button{
+ background:#B7DEFA!important;
+ border:1px solid #75B5D8!important;
+}
+#zonesPage .zone-name{color:#012F67!important}
+/* v58: stronger blue frame behind marine zone names */
+#zonesPage .zone-row{background:#398BB8!important;border-color:#246F9A!important}
+#zonesPage .fav-btn:not(.zone-name),
+#favoritesPage .favorite-row button{
+ background:#DFF2FD!important;
+ color:#012F67!important;
+ border-color:#75B5D8!important;
+}
+#alertsPage select,#settingsPage select,
+#alertsPage input:not([type=checkbox]),#settingsPage input{
+ background:#DFF2FD!important;
+ color:#012F67!important;
+ border-color:#75B5D8!important;
+}
+/* Preserve the bulletin's white reading area and its existing data styling. */
+#bulletinPage{background:#fff!important;border-color:#D7E5EC!important}
+#bulletinPage .day{background:#fff!important}
+#bulletinPage .day tbody tr:nth-child(odd){background:#fff!important}
+#bulletinPage .day tbody tr:nth-child(even){background:#F7FAFB!important}
+#bulletinPage .day tbody td{background:transparent!important}
+
+
+
+/* v67: use the exact deep ocean blue from the homepage header on non-bulletin page backgrounds only.
+   Preserve all cards, frames, borders, contents, and the entire bulletin page. */
+#homePage,#zonesPage,#favoritesPage,#alertsPage,#settingsPage{
+ background:#123B59!important;
 }
 
-/* Full-image background preview: use the approved icon artwork as the page backdrop. */
-html,body{min-height:100%;background:transparent!important}
-body{position:relative;background:transparent!important;isolation:isolate}
-body::before{
- content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
- background-image:url("./icon.svg");background-position:center center;
- background-size:cover;background-repeat:no-repeat;
+/* v65: lighten only the homepage welcome card and restore blue text. */
+#homePage .home-welcome{
+ background:linear-gradient(145deg,#B9E2F0 0%,#A9D9EA 55%,#9CCFE4 100%)!important;
+ border-color:#4B9FC2!important;
 }
-body::after{
- content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:linear-gradient(180deg,rgba(3,25,43,.30),rgba(3,35,53,.20) 48%,rgba(3,25,43,.38));
+#homePage .home-welcome h3,#homePage .home-welcome p,
+#homePage .home-welcome .home-selected small,
+#homePage .home-welcome .home-selected b{color:#123B59!important;}
+
+/* v68: exact solid ocean-blue page backgrounds across every screen.
+   Keep all cards and frames inside the bulletin unchanged. */
+html,body,.app,.main,
+#homePage,#bulletinPage,#zonesPage,#favoritesPage,#alertsPage,#settingsPage{
+ background:#123B59!important;
 }
-.app{background:transparent!important;box-shadow:none!important}
-.main{background:transparent!important}
-#homePage,#bulletinPage,#zonesPage,#settingsPage,#alertsPage{
- background:rgba(8,43,62,.24)!important;border-color:rgba(255,255,255,.38)!important;
- box-shadow:0 5px 18px rgba(0,20,35,.16)!important;backdrop-filter:blur(2px);
+
+/* v69: targeted text contrast fixes only; bulletin cards and frames remain untouched. */
+#favoritesPage>.section-head{
+ background:linear-gradient(100deg,#073B66,#087B9D)!important;
+ border-bottom:2px solid #F4C64E!important;
+ border-radius:10px!important;
+ padding:10px 12px!important;
 }
-.hero{background:rgba(3,43,68,.76)!important;backdrop-filter:blur(5px)}
-#homePage .home-map-panel,#homePage .home-map-panel>.panel,
-#homePage .metric,#homePage .metric.accent,#homePage .metric.waves,
-#homePage>.notice,.metric,.notice,.panel,.day,.map-stat,.bulletin-guide,
-#zonesPage .panel,#settingsPage .panel,#alertsPage .panel{
- background:rgba(244,250,252,.86)!important;
- border-color:rgba(255,255,255,.62)!important;
- box-shadow:0 4px 14px rgba(0,25,45,.18)!important;
- backdrop-filter:blur(5px);
+#favoritesPage>.section-head h2{color:#FFFFFF!important;font-weight:900!important}
+#updateMeta{color:#FFFFFF!important;font-weight:900!important;text-shadow:0 1px 2px #001E3B!important}
+#bulletinPage>.section-head{
+ background:linear-gradient(100deg,#073B66,#087B9D)!important;
+ border-bottom:2px solid #F4C64E!important;
+ border-radius:10px!important;
+ padding:10px 12px!important;
 }
-.day{background:rgba(244,250,252,.90)!important}
-.day-title,#bulletinPage .section-head,#zonesPage .section-head,
-#settingsPage .section-head,#alertsPage .section-head,#homePage .section-head{
- background:rgba(4,53,79,.82)!important;backdrop-filter:blur(5px)
+#bulletinPage>.section-head h2,
+#bulletinPage>#bulletinZoneName,
+#bulletinPage .section-head small#bulletinZoneName{
+ color:#FFFFFF!important;font-weight:900!important;text-shadow:0 1px 2px #001E3B!important
 }
-.day tbody tr:nth-child(odd),#bulletinPage .day tbody tr:nth-child(odd){background:rgba(232,245,250,.82)!important}
-.day tbody tr:nth-child(even),#bulletinPage .day tbody tr:nth-child(even){background:rgba(213,234,243,.82)!important}
-th{background:rgba(202,229,239,.94)!important}
-#zonesPage .zone-row,#settingsPage label,#alertsPage label{
- background:rgba(235,247,251,.82)!important
+
+/* v70 — bright marine palette across the app; bulletin day frames are intentionally excluded. */
+body{background:linear-gradient(155deg,#c7eaff 0%,#edf9ff 48%,#bfe6ff 100%)}
+.app{background:linear-gradient(180deg,#eaf8ff 0%,#d9f0ff 100%);box-shadow:0 0 34px #005bd522}
+.hero{background:linear-gradient(135deg,#003da8 0%,#0069e9 52%,#00bce8 100%);border-bottom:3px solid #75e6ff;box-shadow:0 6px 22px #004cb84a}
+.hero .brand h1,.hero .brand p,.hero .topline small,.hero .status,.hero .update-bar{color:#fff}
+.hero .logo{border-color:#8ceaff;box-shadow:0 0 15px #4ddcff88}
+.section-head:not(.day):not(.day *):not(#homePage .home-map-panel>.section-head){border-radius:12px;padding:9px 11px;background:linear-gradient(100deg,#0649bf,#087fea 68%,#12bde8);box-shadow:0 4px 12px #0066cc25}
+.section-head h2{color:#063d91}
+#homePage>.section-head h2,#homePage>.section-head small{color:#fff}
+.panel:not(.day):not(.day *),#zonesPage .panel,#settingsPage .panel,#alertsPage .panel{background:linear-gradient(145deg,#ffffff 0%,#e2f5ff 100%);border-color:#8bcff0;box-shadow:0 5px 15px #0063a51c}
+.panel h3{color:#06469f}
+.metric:not(.day):not(.day *){background:linear-gradient(145deg,#fff,#dff3ff);border-color:#8bcff0;box-shadow:0 4px 13px #0063a51c}
+.metric.accent{background:linear-gradient(145deg,#d7fbff,#aeeeff);border-color:#48cde8}
+.metric.waves{background:linear-gradient(145deg,#fff8dc,#ffedac);border-color:#edc84d}
+.notice:not(.day):not(.day *){background:linear-gradient(120deg,#fff,#e2f5ff);border-color:#8bcff0;color:#164d79}
+.tabs .tab{background:linear-gradient(180deg,#fff,#e4f5ff);border:1px solid #80c8ed;color:#06469f;font-weight:800;box-shadow:0 2px 6px #0063a51a}
+.tabs .tab.active{background:linear-gradient(135deg,#0067ed,#00b7e8);border-color:#7be6ff;color:#fff;box-shadow:0 3px 10px #0067ed55}
+button.primary,.primary:not(.day):not(.day *){background:linear-gradient(135deg,#0065ed,#00b9e8);border:1px solid #8cecff;color:#fff;font-weight:900;box-shadow:0 4px 11px #0065ed40}
+button.fav-btn,.fav-btn:not(.day):not(.day *){background:linear-gradient(145deg,#fff,#e2f5ff);border:1px solid #83cbed;color:#06469f;font-weight:800}
+.bottom{background:linear-gradient(180deg,#087de9 0%,#0346ae 100%);border-top:3px solid #70e5ff;box-shadow:0 -4px 16px #0057c533}
+.nav{color:#eafaff;font-weight:700}
+.nav.active{color:#fff17a;text-shadow:0 0 8px #fff17a88}
+#zonesPage .zone-row,#settingsPage label,#alertsPage label{background:linear-gradient(100deg,#fff,#e1f5ff);border-color:#b5e4f7;color:#084783}
+#zonesPage .zone-thumb{background:linear-gradient(145deg,#0052c9,#00bde8 70%,#ffcf45);border-color:#9beaff}
+#settingsPage select,#alertsPage select,.select-wrap select{border:1px solid #75c9ef;background:#fff;color:#06469f;font-weight:800;box-shadow:0 2px 6px #0063a51a}
+#alertsPage input[type=checkbox]{accent-color:#0075ed}
+#alertsPage .alert-kind{border:1px solid #a7ddf2;border-radius:12px}
+.footer-note{background:linear-gradient(100deg,#e8f8ff,#cceeff);color:#245b7e}
+#bulletinPage .section-head h2,#zonesPage .section-head h2,#settingsPage .section-head h2,#alertsPage .section-head h2{color:#fff}
+/* Keep every .day bulletin frame and all of its contents exactly as currently approved. */
+
+
+/* v71 — enforce the bright marine palette only on non-bulletin screens.
+   The bulletin page, daily .day frames, and all their descendants are deliberately untouched. */
+body:has(.app[data-page="homePage"]),
+body:has(.app[data-page="zonesPage"]),
+body:has(.app[data-page="favoritesPage"]),
+body:has(.app[data-page="alertsPage"]),
+body:has(.app[data-page="settingsPage"]){
+ background:linear-gradient(155deg,#c7eaff 0%,#edf9ff 48%,#bfe6ff 100%)!important;
+ color:#073b66!important;
 }
-.bottom{background:rgba(3,42,66,.90)!important;backdrop-filter:blur(8px)}
-.footer-note{background:rgba(232,245,250,.82)!important}
-.splash-screen{background:linear-gradient(145deg,rgba(3,35,59,.74),rgba(5,83,111,.62))!important;backdrop-filter:blur(2px)}
-.splash-inner{background:rgba(0,25,44,.42)!important;backdrop-filter:blur(7px)}
-@media(max-width:600px){body::before{background-position:center center;background-size:cover}}
+.app[data-page="homePage"],
+.app[data-page="zonesPage"],
+.app[data-page="favoritesPage"],
+.app[data-page="alertsPage"],
+.app[data-page="settingsPage"]{
+ background:linear-gradient(180deg,#eaf8ff 0%,#d9f0ff 100%)!important;
+}
+.app[data-page="homePage"] .main,
+.app[data-page="zonesPage"] .main,
+.app[data-page="favoritesPage"] .main,
+.app[data-page="alertsPage"] .main,
+.app[data-page="settingsPage"] .main{
+ background:linear-gradient(160deg,#e5f5ff 0%,#d7efff 58%,#edf9ff 100%)!important;
+ color:#073b66!important;
+}
+.app .hero{
+ background:linear-gradient(135deg,#003da8 0%,#0069e9 52%,#00bce8 100%)!important;
+ border-bottom:3px solid #75e6ff!important;
+ box-shadow:0 6px 22px #004cb84a!important;
+}
+.app .hero .brand h1,.app .hero .brand p,.app .hero .topline small,
+.app .hero .status,.app .hero .update-bar{color:#fff!important}
+.app .hero .logo{border-color:#8ceaff!important;box-shadow:0 0 15px #4ddcff88!important}
+.app[data-page="homePage"] #homePage,
+.app[data-page="zonesPage"] #zonesPage,
+.app[data-page="favoritesPage"] #favoritesPage,
+.app[data-page="alertsPage"] #alertsPage,
+.app[data-page="settingsPage"] #settingsPage{
+ background:linear-gradient(155deg,#dff3ff 0%,#f7fcff 52%,#d7efff 100%)!important;
+ border:1px solid #8bcff0!important;
+ color:#073b66!important;
+ box-shadow:0 5px 16px #0063a51c!important;
+}
+.app[data-page="homePage"] .section-head,
+.app[data-page="zonesPage"] .section-head,
+.app[data-page="favoritesPage"] .section-head,
+.app[data-page="alertsPage"] .section-head,
+.app[data-page="settingsPage"] .section-head{
+ background:linear-gradient(100deg,#0649bf,#087fea 68%,#12bde8)!important;
+ border-radius:12px!important;
+ padding:9px 11px!important;
+ box-shadow:0 4px 12px #0066cc25!important;
+}
+.app[data-page="homePage"] .section-head h2,
+.app[data-page="homePage"] .section-head small,
+.app[data-page="zonesPage"] .section-head h2,
+.app[data-page="zonesPage"] .section-head small,
+.app[data-page="favoritesPage"] .section-head h2,
+.app[data-page="favoritesPage"] .section-head small,
+.app[data-page="alertsPage"] .section-head h2,
+.app[data-page="alertsPage"] .section-head small,
+.app[data-page="settingsPage"] .section-head h2,
+.app[data-page="settingsPage"] .section-head small{color:#fff!important}
+.app[data-page="homePage"] .panel,
+.app[data-page="zonesPage"] .panel,
+.app[data-page="favoritesPage"] .panel,
+.app[data-page="alertsPage"] .panel,
+.app[data-page="settingsPage"] .panel{
+ background:linear-gradient(145deg,#fff 0%,#e2f5ff 100%)!important;
+ border:1px solid #8bcff0!important;
+ color:#123b59!important;
+ box-shadow:0 5px 15px #0063a51c!important;
+}
+.app[data-page="homePage"] .panel h3,
+.app[data-page="zonesPage"] .panel h3,
+.app[data-page="favoritesPage"] .panel h3,
+.app[data-page="alertsPage"] .panel h3,
+.app[data-page="settingsPage"] .panel h3{color:#06469f!important}
+.app[data-page="homePage"] .metric{
+ background:linear-gradient(145deg,#fff,#dff3ff)!important;
+ border:1px solid #8bcff0!important;color:#123b59!important;
+ box-shadow:0 4px 13px #0063a51c!important;
+}
+.app[data-page="homePage"] .metric .k,
+.app[data-page="homePage"] .metric .v,
+.app[data-page="homePage"] .metric .sub{color:#06469f!important}
+.app[data-page="homePage"] .metric.accent{background:linear-gradient(145deg,#d7fbff,#aeeeff)!important;border-color:#48cde8!important}
+.app[data-page="homePage"] .metric.waves{background:linear-gradient(145deg,#fff8dc,#ffedac)!important;border-color:#edc84d!important}
+.app[data-page="homePage"] .notice,
+.app[data-page="zonesPage"] .notice,
+.app[data-page="favoritesPage"] .notice,
+.app[data-page="alertsPage"] .notice,
+.app[data-page="settingsPage"] .notice{
+ background:linear-gradient(120deg,#fff,#e2f5ff)!important;
+ border:1px solid #8bcff0!important;color:#164d79!important;
+}
+.app[data-page="zonesPage"] .zone-row,
+.app[data-page="favoritesPage"] .favorite-row{
+ background:linear-gradient(100deg,#fff,#e1f5ff)!important;
+ border:1px solid #b5e4f7!important;color:#084783!important;
+}
+.app[data-page="zonesPage"] .zone-name,
+.app[data-page="favoritesPage"] .favorite-row,
+.app[data-page="favoritesPage"] .favorite-row *{color:#084783!important}
+.app[data-page="zonesPage"] .zone-thumb{
+ background:linear-gradient(145deg,#0052c9,#00bde8 70%,#ffcf45)!important;
+ border:1px solid #9beaff!important;
+}
+.app[data-page="alertsPage"] label,
+.app[data-page="settingsPage"] label{
+ background:linear-gradient(100deg,#fff,#e1f5ff)!important;
+ border:1px solid #b5e4f7!important;color:#084783!important;
+}
+.app[data-page="alertsPage"] select,
+.app[data-page="settingsPage"] select,
+.app[data-page="alertsPage"] input:not([type="checkbox"]),
+.app[data-page="settingsPage"] input{
+ background:#f6fcfe!important;color:#06469f!important;
+ border:1px solid #83bde6!important;
+}
+.app[data-page="alertsPage"] input[type="checkbox"]{accent-color:#0075ed!important}
+.app[data-page="homePage"] button.primary,
+.app[data-page="zonesPage"] button.primary,
+.app[data-page="favoritesPage"] button.primary,
+.app[data-page="alertsPage"] button.primary,
+.app[data-page="settingsPage"] button.primary,
+.app[data-page="homePage"] .primary,
+.app[data-page="zonesPage"] .primary,
+.app[data-page="favoritesPage"] .primary,
+.app[data-page="alertsPage"] .primary,
+.app[data-page="settingsPage"] .primary{
+ background:linear-gradient(135deg,#0065ed,#00b9e8)!important;
+ border:1px solid #8cecff!important;color:#fff!important;
+ font-weight:900!important;box-shadow:0 4px 11px #0065ed40!important;
+}
+.app[data-page="homePage"] .fav-btn,
+.app[data-page="zonesPage"] .fav-btn,
+.app[data-page="favoritesPage"] .fav-btn{
+ background:linear-gradient(145deg,#fff,#e2f5ff)!important;
+ border:1px solid #83cbed!important;color:#06469f!important;
+}
+.app .bottom{
+ background:linear-gradient(180deg,#087de9 0%,#0346ae 100%)!important;
+ border-top:3px solid #70e5ff!important;
+ box-shadow:0 -4px 16px #0057c533!important;
+}
+.app .bottom .nav{color:#eafaff!important}
+.app .bottom .nav.active{color:#fff17a!important;text-shadow:0 0 8px #fff17a88!important}
+.app[data-page="homePage"] .footer-note,
+.app[data-page="zonesPage"] .footer-note,
+.app[data-page="favoritesPage"] .footer-note,
+.app[data-page="alertsPage"] .footer-note,
+.app[data-page="settingsPage"] .footer-note{
+ background:linear-gradient(100deg,#e8f8ff,#cceeff)!important;color:#245b7e!important;
+}
 
 </style></head>
 <body>
