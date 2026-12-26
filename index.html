@@ -1022,6 +1022,38 @@ html,body,.app,.main,
 #bulletinPage .section-head small#bulletinZoneName{
  color:#FFFFFF!important;font-weight:900!important;text-shadow:0 1px 2px #001E3B!important
 }
+
+/* v70 — bright marine palette across the app; bulletin day frames are intentionally excluded. */
+body{background:linear-gradient(155deg,#c7eaff 0%,#edf9ff 48%,#bfe6ff 100%)}
+.app{background:linear-gradient(180deg,#eaf8ff 0%,#d9f0ff 100%);box-shadow:0 0 34px #005bd522}
+.hero{background:linear-gradient(135deg,#003da8 0%,#0069e9 52%,#00bce8 100%);border-bottom:3px solid #75e6ff;box-shadow:0 6px 22px #004cb84a}
+.hero .brand h1,.hero .brand p,.hero .topline small,.hero .status,.hero .update-bar{color:#fff}
+.hero .logo{border-color:#8ceaff;box-shadow:0 0 15px #4ddcff88}
+.section-head:not(.day):not(.day *):not(#homePage .home-map-panel>.section-head){border-radius:12px;padding:9px 11px;background:linear-gradient(100deg,#0649bf,#087fea 68%,#12bde8);box-shadow:0 4px 12px #0066cc25}
+.section-head h2{color:#063d91}
+#homePage>.section-head h2,#homePage>.section-head small{color:#fff}
+.panel:not(.day):not(.day *),#zonesPage .panel,#settingsPage .panel,#alertsPage .panel{background:linear-gradient(145deg,#ffffff 0%,#e2f5ff 100%);border-color:#8bcff0;box-shadow:0 5px 15px #0063a51c}
+.panel h3{color:#06469f}
+.metric:not(.day):not(.day *){background:linear-gradient(145deg,#fff,#dff3ff);border-color:#8bcff0;box-shadow:0 4px 13px #0063a51c}
+.metric.accent{background:linear-gradient(145deg,#d7fbff,#aeeeff);border-color:#48cde8}
+.metric.waves{background:linear-gradient(145deg,#fff8dc,#ffedac);border-color:#edc84d}
+.notice:not(.day):not(.day *){background:linear-gradient(120deg,#fff,#e2f5ff);border-color:#8bcff0;color:#164d79}
+.tabs .tab{background:linear-gradient(180deg,#fff,#e4f5ff);border:1px solid #80c8ed;color:#06469f;font-weight:800;box-shadow:0 2px 6px #0063a51a}
+.tabs .tab.active{background:linear-gradient(135deg,#0067ed,#00b7e8);border-color:#7be6ff;color:#fff;box-shadow:0 3px 10px #0067ed55}
+button.primary,.primary:not(.day):not(.day *){background:linear-gradient(135deg,#0065ed,#00b9e8);border:1px solid #8cecff;color:#fff;font-weight:900;box-shadow:0 4px 11px #0065ed40}
+button.fav-btn,.fav-btn:not(.day):not(.day *){background:linear-gradient(145deg,#fff,#e2f5ff);border:1px solid #83cbed;color:#06469f;font-weight:800}
+.bottom{background:linear-gradient(180deg,#087de9 0%,#0346ae 100%);border-top:3px solid #70e5ff;box-shadow:0 -4px 16px #0057c533}
+.nav{color:#eafaff;font-weight:700}
+.nav.active{color:#fff17a;text-shadow:0 0 8px #fff17a88}
+#zonesPage .zone-row,#settingsPage label,#alertsPage label{background:linear-gradient(100deg,#fff,#e1f5ff);border-color:#b5e4f7;color:#084783}
+#zonesPage .zone-thumb{background:linear-gradient(145deg,#0052c9,#00bde8 70%,#ffcf45);border-color:#9beaff}
+#settingsPage select,#alertsPage select,.select-wrap select{border:1px solid #75c9ef;background:#fff;color:#06469f;font-weight:800;box-shadow:0 2px 6px #0063a51a}
+#alertsPage input[type=checkbox]{accent-color:#0075ed}
+#alertsPage .alert-kind{border:1px solid #a7ddf2;border-radius:12px}
+.footer-note{background:linear-gradient(100deg,#e8f8ff,#cceeff);color:#245b7e}
+#bulletinPage .section-head h2,#zonesPage .section-head h2,#settingsPage .section-head h2,#alertsPage .section-head h2{color:#fff}
+/* Keep every .day bulletin frame and all of its contents exactly as currently approved. */
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
