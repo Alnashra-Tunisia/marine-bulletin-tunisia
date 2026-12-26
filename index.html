@@ -986,11 +986,14 @@ body{background:linear-gradient(180deg,#DFF2FD 0%,#F6FCFE 48%,#ECF7FD 100%)!impo
 }
 /* The bulletin page is intentionally excluded and remains unchanged. */
 
-/* v64: change only the homepage welcome card to readable sea blue. */
+/* v65: lighten only the homepage welcome card and restore blue text. */
 #homePage .home-welcome{
- background:linear-gradient(145deg,#7BA9C0 0%,#78A6BD 55%,#6F9EB7 100%)!important;
- border-color:#397FA6!important;
+ background:linear-gradient(145deg,#B9E2F0 0%,#A9D9EA 55%,#9CCFE4 100%)!important;
+ border-color:#4B9FC2!important;
 }
+#homePage .home-welcome h3,#homePage .home-welcome p,
+#homePage .home-welcome .home-selected small,
+#homePage .home-welcome .home-selected b{color:#123B59!important;}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
