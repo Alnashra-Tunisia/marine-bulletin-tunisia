@@ -896,38 +896,6 @@ th{background:rgba(202,229,239,.94)!important}
 .splash-inner{background:rgba(0,25,44,.42)!important;backdrop-filter:blur(7px)}
 @media(max-width:600px){body::before{background-position:center center;background-size:cover}}
 
-
-/* Preview: approved clean sea-and-sky background, no app icon or embedded logo. */
-html,body{min-height:100%;background:transparent!important}
-body{position:relative;isolation:isolate;background:transparent!important}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0877bd url("./sea-background.svg") center center/cover no-repeat}
-.app{background:transparent!important;box-shadow:none!important;min-height:100svh;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
-.main{background:transparent!important;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
-#homePage,#bulletinPage,#zonesPage,#favoritesPage,#alertsPage,#settingsPage{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
-#homePage .home-map-panel,#homePage .panel,#homePage .metric,#homePage>.notice,
-#bulletinPage .day,#bulletinPage .bulletin-guide,#bulletinPage .legend,
-#zonesPage .panel,#settingsPage .panel,#alertsPage .panel,
-#favoritesPage .panel,.panel,.metric,.notice,.day{
- background:rgba(235,248,253,.78)!important;
- border:1px solid rgba(255,255,255,.82)!important;
- box-shadow:0 5px 18px rgba(3,39,67,.18),inset 0 1px 0 rgba(255,255,255,.72)!important;
- -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)
-}
-#settingsPage .panel h3,#alertsPage .panel h3,#zonesPage .panel h3{color:#073b59!important}
-#settingsPage label,#alertsPage label{background:rgba(224,244,250,.76)!important;color:#073b59!important}
-#settingsPage p,#alertsPage p,#zonesPage p,.footer-note{color:#123b59!important}
-#settingsPage select,#alertsPage select{background:rgba(255,255,255,.92)!important;color:#073b59!important}
-#bulletinPage .day-title{background:linear-gradient(95deg,rgba(6,54,95,.94),rgba(8,127,167,.92))!important}
-#bulletinPage .day-title b,#bulletinPage .day-title span{color:#fff!important}
-#bulletinPage .day tbody tr:nth-child(odd){background:rgba(244,251,254,.72)!important}
-#bulletinPage .day tbody tr:nth-child(even){background:rgba(218,240,248,.72)!important}
-#bulletinPage .day tbody td{color:#123b59}
-#homePage .section-head,#bulletinPage .section-head,#zonesPage .section-head,#settingsPage .section-head,#alertsPage .section-head{background:linear-gradient(100deg,rgba(7,59,89,.96),rgba(8,123,157,.94))!important}
-.hero{background:linear-gradient(145deg,rgba(5,46,85,.96),rgba(7,91,136,.93) 58%,rgba(18,169,186,.91))!important}
-.bottom{background:linear-gradient(180deg,rgba(8,122,157,.98),rgba(5,47,87,.99))!important}
-.footer-note{background:rgba(232,247,252,.72)!important}
-@media(max-width:600px){.main{padding-bottom:calc(118px + env(safe-area-inset-bottom))}.app{padding-bottom:calc(112px + env(safe-area-inset-bottom))}}
-
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
