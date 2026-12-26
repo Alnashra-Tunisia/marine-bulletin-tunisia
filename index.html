@@ -1054,6 +1054,163 @@ button.fav-btn,.fav-btn:not(.day):not(.day *){background:linear-gradient(145deg,
 #bulletinPage .section-head h2,#zonesPage .section-head h2,#settingsPage .section-head h2,#alertsPage .section-head h2{color:#fff}
 /* Keep every .day bulletin frame and all of its contents exactly as currently approved. */
 
+
+/* v71 — enforce the bright marine palette only on non-bulletin screens.
+   The bulletin page, daily .day frames, and all their descendants are deliberately untouched. */
+body:has(.app[data-page="homePage"]),
+body:has(.app[data-page="zonesPage"]),
+body:has(.app[data-page="favoritesPage"]),
+body:has(.app[data-page="alertsPage"]),
+body:has(.app[data-page="settingsPage"]){
+ background:linear-gradient(155deg,#c7eaff 0%,#edf9ff 48%,#bfe6ff 100%)!important;
+ color:#073b66!important;
+}
+.app[data-page="homePage"],
+.app[data-page="zonesPage"],
+.app[data-page="favoritesPage"],
+.app[data-page="alertsPage"],
+.app[data-page="settingsPage"]{
+ background:linear-gradient(180deg,#eaf8ff 0%,#d9f0ff 100%)!important;
+}
+.app[data-page="homePage"] .main,
+.app[data-page="zonesPage"] .main,
+.app[data-page="favoritesPage"] .main,
+.app[data-page="alertsPage"] .main,
+.app[data-page="settingsPage"] .main{
+ background:linear-gradient(160deg,#e5f5ff 0%,#d7efff 58%,#edf9ff 100%)!important;
+ color:#073b66!important;
+}
+.app .hero{
+ background:linear-gradient(135deg,#003da8 0%,#0069e9 52%,#00bce8 100%)!important;
+ border-bottom:3px solid #75e6ff!important;
+ box-shadow:0 6px 22px #004cb84a!important;
+}
+.app .hero .brand h1,.app .hero .brand p,.app .hero .topline small,
+.app .hero .status,.app .hero .update-bar{color:#fff!important}
+.app .hero .logo{border-color:#8ceaff!important;box-shadow:0 0 15px #4ddcff88!important}
+.app[data-page="homePage"] #homePage,
+.app[data-page="zonesPage"] #zonesPage,
+.app[data-page="favoritesPage"] #favoritesPage,
+.app[data-page="alertsPage"] #alertsPage,
+.app[data-page="settingsPage"] #settingsPage{
+ background:linear-gradient(155deg,#dff3ff 0%,#f7fcff 52%,#d7efff 100%)!important;
+ border:1px solid #8bcff0!important;
+ color:#073b66!important;
+ box-shadow:0 5px 16px #0063a51c!important;
+}
+.app[data-page="homePage"] .section-head,
+.app[data-page="zonesPage"] .section-head,
+.app[data-page="favoritesPage"] .section-head,
+.app[data-page="alertsPage"] .section-head,
+.app[data-page="settingsPage"] .section-head{
+ background:linear-gradient(100deg,#0649bf,#087fea 68%,#12bde8)!important;
+ border-radius:12px!important;
+ padding:9px 11px!important;
+ box-shadow:0 4px 12px #0066cc25!important;
+}
+.app[data-page="homePage"] .section-head h2,
+.app[data-page="homePage"] .section-head small,
+.app[data-page="zonesPage"] .section-head h2,
+.app[data-page="zonesPage"] .section-head small,
+.app[data-page="favoritesPage"] .section-head h2,
+.app[data-page="favoritesPage"] .section-head small,
+.app[data-page="alertsPage"] .section-head h2,
+.app[data-page="alertsPage"] .section-head small,
+.app[data-page="settingsPage"] .section-head h2,
+.app[data-page="settingsPage"] .section-head small{color:#fff!important}
+.app[data-page="homePage"] .panel,
+.app[data-page="zonesPage"] .panel,
+.app[data-page="favoritesPage"] .panel,
+.app[data-page="alertsPage"] .panel,
+.app[data-page="settingsPage"] .panel{
+ background:linear-gradient(145deg,#fff 0%,#e2f5ff 100%)!important;
+ border:1px solid #8bcff0!important;
+ color:#123b59!important;
+ box-shadow:0 5px 15px #0063a51c!important;
+}
+.app[data-page="homePage"] .panel h3,
+.app[data-page="zonesPage"] .panel h3,
+.app[data-page="favoritesPage"] .panel h3,
+.app[data-page="alertsPage"] .panel h3,
+.app[data-page="settingsPage"] .panel h3{color:#06469f!important}
+.app[data-page="homePage"] .metric{
+ background:linear-gradient(145deg,#fff,#dff3ff)!important;
+ border:1px solid #8bcff0!important;color:#123b59!important;
+ box-shadow:0 4px 13px #0063a51c!important;
+}
+.app[data-page="homePage"] .metric .k,
+.app[data-page="homePage"] .metric .v,
+.app[data-page="homePage"] .metric .sub{color:#06469f!important}
+.app[data-page="homePage"] .metric.accent{background:linear-gradient(145deg,#d7fbff,#aeeeff)!important;border-color:#48cde8!important}
+.app[data-page="homePage"] .metric.waves{background:linear-gradient(145deg,#fff8dc,#ffedac)!important;border-color:#edc84d!important}
+.app[data-page="homePage"] .notice,
+.app[data-page="zonesPage"] .notice,
+.app[data-page="favoritesPage"] .notice,
+.app[data-page="alertsPage"] .notice,
+.app[data-page="settingsPage"] .notice{
+ background:linear-gradient(120deg,#fff,#e2f5ff)!important;
+ border:1px solid #8bcff0!important;color:#164d79!important;
+}
+.app[data-page="zonesPage"] .zone-row,
+.app[data-page="favoritesPage"] .favorite-row{
+ background:linear-gradient(100deg,#fff,#e1f5ff)!important;
+ border:1px solid #b5e4f7!important;color:#084783!important;
+}
+.app[data-page="zonesPage"] .zone-name,
+.app[data-page="favoritesPage"] .favorite-row,
+.app[data-page="favoritesPage"] .favorite-row *{color:#084783!important}
+.app[data-page="zonesPage"] .zone-thumb{
+ background:linear-gradient(145deg,#0052c9,#00bde8 70%,#ffcf45)!important;
+ border:1px solid #9beaff!important;
+}
+.app[data-page="alertsPage"] label,
+.app[data-page="settingsPage"] label{
+ background:linear-gradient(100deg,#fff,#e1f5ff)!important;
+ border:1px solid #b5e4f7!important;color:#084783!important;
+}
+.app[data-page="alertsPage"] select,
+.app[data-page="settingsPage"] select,
+.app[data-page="alertsPage"] input:not([type="checkbox"]),
+.app[data-page="settingsPage"] input{
+ background:#f6fcfe!important;color:#06469f!important;
+ border:1px solid #83bde6!important;
+}
+.app[data-page="alertsPage"] input[type="checkbox"]{accent-color:#0075ed!important}
+.app[data-page="homePage"] button.primary,
+.app[data-page="zonesPage"] button.primary,
+.app[data-page="favoritesPage"] button.primary,
+.app[data-page="alertsPage"] button.primary,
+.app[data-page="settingsPage"] button.primary,
+.app[data-page="homePage"] .primary,
+.app[data-page="zonesPage"] .primary,
+.app[data-page="favoritesPage"] .primary,
+.app[data-page="alertsPage"] .primary,
+.app[data-page="settingsPage"] .primary{
+ background:linear-gradient(135deg,#0065ed,#00b9e8)!important;
+ border:1px solid #8cecff!important;color:#fff!important;
+ font-weight:900!important;box-shadow:0 4px 11px #0065ed40!important;
+}
+.app[data-page="homePage"] .fav-btn,
+.app[data-page="zonesPage"] .fav-btn,
+.app[data-page="favoritesPage"] .fav-btn{
+ background:linear-gradient(145deg,#fff,#e2f5ff)!important;
+ border:1px solid #83cbed!important;color:#06469f!important;
+}
+.app .bottom{
+ background:linear-gradient(180deg,#087de9 0%,#0346ae 100%)!important;
+ border-top:3px solid #70e5ff!important;
+ box-shadow:0 -4px 16px #0057c533!important;
+}
+.app .bottom .nav{color:#eafaff!important}
+.app .bottom .nav.active{color:#fff17a!important;text-shadow:0 0 8px #fff17a88!important}
+.app[data-page="homePage"] .footer-note,
+.app[data-page="zonesPage"] .footer-note,
+.app[data-page="favoritesPage"] .footer-note,
+.app[data-page="alertsPage"] .footer-note,
+.app[data-page="settingsPage"] .footer-note{
+ background:linear-gradient(100deg,#e8f8ff,#cceeff)!important;color:#245b7e!important;
+}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
