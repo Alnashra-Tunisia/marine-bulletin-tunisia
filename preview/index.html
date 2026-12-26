@@ -824,31 +824,31 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 #bulletinPage .day .time-value{color:#E32636!important;font-weight:900!important}
 
 
-/* Preview only: watermark sits above each page surface and below its content. */
-.main>section{position:relative;isolation:isolate}
-.main>section::before{
+/* Preview only: fixed translucent watermark stays visible above opaque cards and panels. */
+.app{position:relative}
+.app::before{
  content:"";
- position:absolute;
+ position:fixed;
  inset:0;
- z-index:0;
+ z-index:4;
  pointer-events:none;
  background-image:url("icon.svg");
  background-repeat:no-repeat;
- background-position:center 42%;
+ background-position:center 48%;
  background-size:min(78vw,390px) auto;
- opacity:.065;
+ opacity:.075;
  transform:translate3d(0,0,0) scale(1);
  animation:marineWatermarkDrift 24s ease-in-out infinite alternate;
  will-change:transform,opacity;
 }
-.main>section>*{position:relative;z-index:1}
 @keyframes marineWatermarkDrift{
- 0%{transform:translate3d(0,-7px,0) scale(.985);opacity:.05}
- 50%{transform:translate3d(0,0,0) scale(1);opacity:.075}
- 100%{transform:translate3d(0,7px,0) scale(1.015);opacity:.055}
+ 0%{transform:translate3d(0,-7px,0) scale(.985);opacity:.055}
+ 50%{transform:translate3d(0,0,0) scale(1);opacity:.085}
+ 100%{transform:translate3d(0,7px,0) scale(1.015);opacity:.06}
 }
 @media(prefers-reduced-motion:reduce){
- .main>section::before{animation:none;opacity:.06}
+ .app::before{animation:none;opacity:.07}
+}
 }
 </style></head>
 <body>
