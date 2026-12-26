@@ -934,6 +934,48 @@ body{background:linear-gradient(180deg,#DFF2FD 0%,#F6FCFE 48%,#ECF7FD 100%)!impo
 }
 #zonesPage .zone-thumb{color:#fff!important}
 
+
+/* v57: replace near-white surfaces with clearly visible sea-blue on app pages.
+   The weekly/daily bulletin keeps its white reading surface unchanged. */
+#homePage,#zonesPage,#favoritesPage,#alertsPage,#settingsPage{
+ background:linear-gradient(155deg,#B7DEFA 0%,#C8E5FD 52%,#A9D4F0 100%)!important;
+}
+#homePage .panel,#zonesPage .panel,#favoritesPage .panel,
+#alertsPage .panel,#settingsPage .panel,
+#homePage .home-map-panel,#homePage .home-map-panel>.panel{
+ background:linear-gradient(145deg,#C8E5FD,#A9D4F0)!important;
+ border-color:#75B5D8!important;
+}
+#homePage .metric,#homePage .notice,
+#zonesPage .zone-row,#favoritesPage .favorite-row,
+#alertsPage .alert-kind,#settingsPage label{
+ background:#B7DEFA!important;
+ border-color:#75B5D8!important;
+}
+#homePage .home-shortcuts button{
+ background:#B7DEFA!important;
+ border:1px solid #75B5D8!important;
+}
+#zonesPage .zone-name{color:#012F67!important}
+#zonesPage .fav-btn:not(.zone-name),
+#favoritesPage .favorite-row button{
+ background:#DFF2FD!important;
+ color:#012F67!important;
+ border-color:#75B5D8!important;
+}
+#alertsPage select,#settingsPage select,
+#alertsPage input:not([type=checkbox]),#settingsPage input{
+ background:#DFF2FD!important;
+ color:#012F67!important;
+ border-color:#75B5D8!important;
+}
+/* Preserve the bulletin's white reading area and its existing data styling. */
+#bulletinPage{background:#fff!important;border-color:#D7E5EC!important}
+#bulletinPage .day{background:#fff!important}
+#bulletinPage .day tbody tr:nth-child(odd){background:#fff!important}
+#bulletinPage .day tbody tr:nth-child(even){background:#F7FAFB!important}
+#bulletinPage .day tbody td{background:transparent!important}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
