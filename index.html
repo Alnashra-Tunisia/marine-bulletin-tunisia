@@ -1001,6 +1001,27 @@ html,body,.app,.main,
 #homePage,#bulletinPage,#zonesPage,#favoritesPage,#alertsPage,#settingsPage{
  background:#123B59!important;
 }
+
+/* v69: targeted text contrast fixes only; bulletin cards and frames remain untouched. */
+#favoritesPage>.section-head{
+ background:linear-gradient(100deg,#073B66,#087B9D)!important;
+ border-bottom:2px solid #F4C64E!important;
+ border-radius:10px!important;
+ padding:10px 12px!important;
+}
+#favoritesPage>.section-head h2{color:#FFFFFF!important;font-weight:900!important}
+#updateMeta{color:#FFFFFF!important;font-weight:900!important;text-shadow:0 1px 2px #001E3B!important}
+#bulletinPage>.section-head{
+ background:linear-gradient(100deg,#073B66,#087B9D)!important;
+ border-bottom:2px solid #F4C64E!important;
+ border-radius:10px!important;
+ padding:10px 12px!important;
+}
+#bulletinPage>.section-head h2,
+#bulletinPage>#bulletinZoneName,
+#bulletinPage .section-head small#bulletinZoneName{
+ color:#FFFFFF!important;font-weight:900!important;text-shadow:0 1px 2px #001E3B!important
+}
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
