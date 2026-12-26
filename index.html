@@ -823,6 +823,91 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 #refreshNow{background:linear-gradient(135deg,#087FA7,#06365F)!important;border:2px solid #F4C64E!important;color:#fff!important;box-shadow:0 3px 8px #001e3b55!important;opacity:1!important}
 #bulletinPage .day .time-value{color:#E32636!important;font-weight:900!important}
 
+
+
+/* v55: reference-image palette across every existing app page.
+   Color and contrast only: preserve layout, data, navigation and behavior. */
+:root{
+ --ocean:#01396E;--turq:#0476BB;--ice:#ECF7FD;--sand:#9DCFF1;
+ --ink:#012F67;--muted:#426B81;--line:#9DCFF1;
+}
+html,body{background:#DFF2FD!important;color:#012F67!important}
+body{background:linear-gradient(180deg,#DFF2FD 0%,#F6FCFE 48%,#ECF7FD 100%)!important;color:#012F67!important}
+.hero{background:linear-gradient(145deg,#012F67 0%,#014987 52%,#0476BB 100%)!important;color:#fff!important}
+.hero .brand p,.hero .topline small,.hero .status{color:#EAF6FE!important}
+.logo{background:#FFFFFF20!important;border-color:#B7DEFA!important}
+.select-wrap select{background:#F6FCFE!important;color:#012F67!important;border:1px solid #9DCFF1!important}
+.main,#homePage,#bulletinPage,#zonesPage,#settingsPage,#alertsPage,#favoritesPage{color:#012F67!important}
+.section-head,#bulletinPage .section-head,#zonesPage .section-head,#settingsPage .section-head,#alertsPage .section-head{
+ color:#012F67!important
+}
+.section-head h2,.section-head small,#homePage .section-head h2,#homePage .section-head small{color:#012F67!important}
+.panel,.metric,.notice,.zone-row,.favorite-row,.home-welcome,.home-selected,
+#homePage .panel,#zonesPage .panel,#settingsPage .panel,#alertsPage .panel,#favoritesPage .panel,
+#homePage .home-map-panel,#homePage .home-map-panel>.panel{
+ background:linear-gradient(155deg,#F6FCFE 0%,#DFF2FD 100%)!important;
+ border:1px solid #9DCFF1!important;
+ color:#012F67!important;
+ box-shadow:0 3px 12px #01396E18!important
+}
+.panel h3,.panel p,.panel small,.panel b,.metric .k,.metric .v,.metric .sub,
+.zone-name,.favorite-row,.home-welcome h3,.home-welcome p,.home-selected small,.home-selected b,
+#settingsPage label,#alertsPage label,#zonesPage .panel p{color:#012F67!important}
+.metric.accent,.home-selected{background:linear-gradient(145deg,#DFF2FD,#B7DEFA)!important}
+.metric.waves{background:linear-gradient(145deg,#ECF7FD,#C8E5FD)!important}
+.metric .v{font-weight:900!important}
+.tabs,.tab,.pill{border-color:#9DCFF1!important}
+.tab,.pill{background:#ECF7FD!important;color:#014987!important}
+.tab.active,.nav.active{background:linear-gradient(135deg,#017CE1,#014987)!important;color:#fff!important}
+.primary,.home-shortcuts button,.home-welcome .primary{
+ background:linear-gradient(135deg,#017CE1,#014987)!important;color:#fff!important;
+ border:1px solid #9DCFF1!important
+}
+.bottom,.bottom-inner{background:#012F67!important;border-color:#0476BB!important}
+.nav{color:#DFF2FD!important}
+.nav.active{color:#fff!important}
+#settingsPage select,#alertsPage select,#settingsPage input,#alertsPage input,
+#zonesPage select,.map-tools input{
+ background:#F6FCFE!important;color:#012F67!important;border:1px solid #83BDE6!important
+}
+#settingsPage select option,#alertsPage select option{background:#F6FCFE!important;color:#012F67!important}
+#settingsPage .panel h3,#alertsPage .panel h3,#zonesPage .panel h3{color:#012F67!important}
+#settingsPage label,#alertsPage label{background:#EAF6FE!important;border-color:#9DCFF1!important}
+#alertsPage .alert-kind{background:#EAF6FE!important;color:#012F67!important;border-color:#9DCFF1!important}
+#homePage .home-shortcuts button{background:#DFF2FD!important;color:#014987!important;border-color:#83BDE6!important}
+#homePage .home-shortcuts button:nth-child(2),
+#homePage .home-shortcuts button:nth-child(3),
+#homePage .home-shortcuts button:nth-child(4){background:#DFF2FD!important;color:#014987!important}
+#bulletinPage .legend,#bulletinPage .bulletin-guide{
+ background:#EAF6FE!important;color:#012F67!important;border:1px solid #9DCFF1!important
+}
+#bulletinPage .day{
+ background:#F6FCFE!important;border:2px solid #0476BB!important;color:#012F67!important;
+ box-shadow:0 4px 16px #01396E20!important
+}
+#bulletinPage .day-title{background:linear-gradient(135deg,#014987,#017CE1)!important;color:#fff!important}
+#bulletinPage .day-title b,#bulletinPage .day-title span{color:#fff!important}
+#bulletinPage .day thead th{background:#B7DEFA!important;color:#012F67!important;border-color:#83BDE6!important}
+#bulletinPage .day tbody tr:nth-child(odd){background:#ECF7FD!important}
+#bulletinPage .day tbody tr:nth-child(even){background:#DFF2FD!important}
+#bulletinPage .day tbody td{color:#012F67!important;border-color:#B7DEFA!important}
+#bulletinPage .day tbody td:before,#bulletinPage .day .cell-label{color:#014987!important}
+#bulletinPage .day .time-value{color:#014987!important}
+#bulletinPage .day .wind-value,#bulletinPage .day .wind-detail,#bulletinPage .day .air-pressure,
+#bulletinPage .day .wave-detail,#bulletinPage .day .weather-detail{color:#012F67!important}
+#bulletinPage .day .wind-gust{color:#8A4B12!important}
+#bulletinPage .tide-day-summary{background:#EAF6FE!important;border-color:#9DCFF1!important;color:#012F67!important}
+#bulletinPage .tide-day-summary small{color:#315F78!important}
+#bulletinPage .tide-phase.tide-flood{color:#087B36!important}
+#bulletinPage .tide-phase.tide-ebb{color:#C51F2B!important}
+#zonesPage .zone-row,#favoritesPage .favorite-row{background:#F6FCFE!important;border-color:#9DCFF1!important}
+#zonesPage .zone-thumb{background:#B7DEFA!important;border-color:#83BDE6!important}
+#zonesPage .fav-btn:not(.zone-name),#homePage .fav-btn:not(.zone-name){background:#DFF2FD!important;color:#014987!important;border-color:#83BDE6!important}
+#favoritesPage .empty,#bulletinPage .tide-unavailable{background:#EAF6FE!important;color:#315F78!important;border-color:#9DCFF1!important}
+#updateMeta{color:#087B36!important}
+#refreshNow{background:linear-gradient(135deg,#017CE1,#014987)!important;border:1px solid #9DCFF1!important;color:#fff!important}
+.footer-note{color:#426B81!important}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
