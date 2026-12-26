@@ -908,6 +908,32 @@ body{background:linear-gradient(180deg,#DFF2FD 0%,#F6FCFE 48%,#ECF7FD 100%)!impo
 #refreshNow{background:linear-gradient(135deg,#017CE1,#014987)!important;border:1px solid #9DCFF1!important;color:#fff!important}
 .footer-note{color:#426B81!important}
 
+
+/* v56: dark, readable text on the five non-bulletin pages only.
+   Keep white text on dark action buttons, navigation, and the hero; bulletin pages are untouched. */
+#homePage :is(h2,h3,h4,p,small,b,strong,label,.zones-intro,.home-selected small,.home-selected b),
+#zonesPage :is(h2,h3,h4,p,small,b,strong,label,.zone-name),
+#favoritesPage :is(h2,h3,h4,p,small,b,strong,label,.favorite-row),
+#alertsPage :is(h2,h3,h4,p,small,b,strong,label,.alert-kind),
+#settingsPage :is(h2,h3,h4,p,small,b,strong,label){
+ color:#012F67!important;
+}
+#homePage .home-shortcuts button,
+#homePage .home-welcome .primary,
+#homePage .primary,
+#zonesPage button,
+#favoritesPage .favorite-row button,
+#alertsPage button,
+#settingsPage button,
+#homePage .nav,#zonesPage .nav,#favoritesPage .nav,#alertsPage .nav,#settingsPage .nav{
+ color:#012F67!important;
+}
+#homePage .home-shortcuts button,#homePage .home-welcome .primary,#homePage .primary,
+#favoritesPage .favorite-row button,#alertsPage button.primary,#settingsPage button.primary{
+ color:#fff!important;
+}
+#zonesPage .zone-thumb{color:#fff!important}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
