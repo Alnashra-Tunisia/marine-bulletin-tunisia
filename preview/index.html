@@ -850,6 +850,52 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
  .app::before{animation:none;opacity:.07}
 }
 }
+
+/* Full-image background preview: use the approved icon artwork as the page backdrop. */
+html,body{min-height:100%;background:transparent!important}
+body{position:relative;background:transparent!important;isolation:isolate}
+body::before{
+ content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background-image:url("./icon.svg");background-position:center center;
+ background-size:cover;background-repeat:no-repeat;
+}
+body::after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(180deg,rgba(3,25,43,.30),rgba(3,35,53,.20) 48%,rgba(3,25,43,.38));
+}
+.app{background:transparent!important;box-shadow:none!important}
+.main{background:transparent!important}
+#homePage,#bulletinPage,#zonesPage,#settingsPage,#alertsPage{
+ background:rgba(8,43,62,.24)!important;border-color:rgba(255,255,255,.38)!important;
+ box-shadow:0 5px 18px rgba(0,20,35,.16)!important;backdrop-filter:blur(2px);
+}
+.hero{background:rgba(3,43,68,.76)!important;backdrop-filter:blur(5px)}
+#homePage .home-map-panel,#homePage .home-map-panel>.panel,
+#homePage .metric,#homePage .metric.accent,#homePage .metric.waves,
+#homePage>.notice,.metric,.notice,.panel,.day,.map-stat,.bulletin-guide,
+#zonesPage .panel,#settingsPage .panel,#alertsPage .panel{
+ background:rgba(244,250,252,.86)!important;
+ border-color:rgba(255,255,255,.62)!important;
+ box-shadow:0 4px 14px rgba(0,25,45,.18)!important;
+ backdrop-filter:blur(5px);
+}
+.day{background:rgba(244,250,252,.90)!important}
+.day-title,#bulletinPage .section-head,#zonesPage .section-head,
+#settingsPage .section-head,#alertsPage .section-head,#homePage .section-head{
+ background:rgba(4,53,79,.82)!important;backdrop-filter:blur(5px)
+}
+.day tbody tr:nth-child(odd),#bulletinPage .day tbody tr:nth-child(odd){background:rgba(232,245,250,.82)!important}
+.day tbody tr:nth-child(even),#bulletinPage .day tbody tr:nth-child(even){background:rgba(213,234,243,.82)!important}
+th{background:rgba(202,229,239,.94)!important}
+#zonesPage .zone-row,#settingsPage label,#alertsPage label{
+ background:rgba(235,247,251,.82)!important
+}
+.bottom{background:rgba(3,42,66,.90)!important;backdrop-filter:blur(8px)}
+.footer-note{background:rgba(232,245,250,.82)!important}
+.splash-screen{background:linear-gradient(145deg,rgba(3,35,59,.74),rgba(5,83,111,.62))!important;backdrop-filter:blur(2px)}
+.splash-inner{background:rgba(0,25,44,.42)!important;backdrop-filter:blur(7px)}
+@media(max-width:600px){body::before{background-position:center center;background-size:cover}}
+
 </style></head>
 <body>
 <div id="splashScreen" class="splash-screen">
