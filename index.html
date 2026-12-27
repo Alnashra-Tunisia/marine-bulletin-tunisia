@@ -1389,12 +1389,14 @@ function tideClock(event){return event&&event.time?new Date(event.time).toLocale
 function tideSourceLabel(data){
  const safe=value=>String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  if(data&&data.station){
-  const s=data.station,parts=["المحطة: "+(s.name||"غير مسماة")];
-  if(s.source)parts.push(s.source);
-  if(s.kind)parts.push(s.kind);
+  const s=data.station,source=String(s.source||"").toLowerCase(),kind=String(s.kind||"").toLowerCase();
+  const isModel=source==="model";
+  const parts=[(isModel?"نقطة النموذج: ":"المحطة: ")+(s.name||"غير مسماة")];
+  if(s.source)parts.push("المصدر: "+(source==="model"?"نموذج بحري":source==="gauge"?"مقياس مدّ":source==="noaa"?"NOAA":s.source));
+  if(s.kind)parts.push("النوع: "+(kind==="harmonic"?"توافقي":kind==="subordinate"?"تابعة":s.kind));
   const rawDistance=data.distanceKm!=null?data.distanceKm:s.distanceKm;
   const distance=rawDistance==null?NaN:Number(rawDistance);
-  if(Number.isFinite(distance))parts.push(distance.toFixed(1)+" كم");
+  if(Number.isFinite(distance))parts.push("البعد: "+distance.toFixed(1)+" كم");
   return parts.map(safe).join(" · ");
  }
  const note=data&&data.note?safe(data.note):"";
