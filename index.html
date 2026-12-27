@@ -1392,7 +1392,7 @@ function tideSourceLabel(data){
  if(data&&data.station){
   const s=data.station,source=String(s.source||"").toLowerCase(),kind=String(s.kind||"").toLowerCase();
   const isModel=source==="model";
-  const parts=[(isModel?"نقطة النموذج: ":"المحطة: ")+(s.name||"غير مسماة")];
+  const parts=["المزود: Sun &amp; Moon",(isModel?"نقطة النموذج: ":"المحطة: ")+(s.name||"غير مسماة")];
   if(s.source)parts.push("المصدر: "+(source==="model"?"نموذج بحري":source==="gauge"?"مقياس مدّ":source==="noaa"?"NOAA":s.source));
   if(s.kind)parts.push("النوع: "+(kind==="harmonic"?"توافقي":kind==="subordinate"?"تابعة":s.kind));
   const datum=data.datum||s.datum;
@@ -1404,8 +1404,8 @@ function tideSourceLabel(data){
  }
  const rawNote=data&&data.note?String(data.note):"";
  const note=safe(rawNote);
- const fallback=/EOT20/i.test(rawNote)?"النموذج البحري EOT20 (توقع فلكي، دون محطة قياس محلية)":"لم يحدد المزود محطة أو نقطة نموذج في الاستجابة";
- return [fallback,note].filter(Boolean).join(" · ");
+ const fallback=/EOT20/i.test(rawNote)?"نموذج فلكي EOT20 (توقع فلكي، دون محطة قياس محلية)":"لم يحدد المزود محطة أو نقطة نموذج في الاستجابة";
+ return ["المزود: Sun &amp; Moon",fallback,note].filter(Boolean).join(" · ");
 }
 function tideCell(dateTime){
  if(!tideData||!Array.isArray(tideData.days))return '<span class="tide-unavailable">غير متاح حالياً</span>';
