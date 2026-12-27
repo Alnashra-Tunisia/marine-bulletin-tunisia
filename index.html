@@ -1399,8 +1399,10 @@ function tideSourceLabel(data){
   if(Number.isFinite(distance))parts.push("البعد: "+distance.toFixed(1)+" كم");
   return parts.map(safe).join(" · ");
  }
- const note=data&&data.note?safe(data.note):"";
- return ["النموذج البحري EOT20 (توقع فلكي، دون محطة قياس محلية)",note].filter(Boolean).join(" · ");
+ const rawNote=data&&data.note?String(data.note):"";
+ const note=safe(rawNote);
+ const fallback=/EOT20/i.test(rawNote)?"النموذج البحري EOT20 (توقع فلكي، دون محطة قياس محلية)":"لم يحدد المزود محطة أو نقطة نموذج في الاستجابة";
+ return [fallback,note].filter(Boolean).join(" · ");
 }
 function tideCell(dateTime){
  if(!tideData||!Array.isArray(tideData.days))return '<span class="tide-unavailable">غير متاح حالياً</span>';
