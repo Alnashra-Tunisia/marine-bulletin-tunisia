@@ -1437,7 +1437,7 @@ function seaLevelCrossCheck(date,tideEvents){
   const stamp=String(h.time[i]||"");
   const value=h.sea_level_height_msl[i];
   if(stamp.slice(0,10)!==date||value==null||!Number.isFinite(Number(value)))continue;
-  const iso=/Z$|[+-]\\d{2}:?\\d{2}$/.test(stamp)?stamp:stamp+"+01:00";
+  const iso=/Z$|[+-]\d{2}:?\d{2}$/.test(stamp)?stamp:stamp+"+01:00";
   const time=Date.parse(iso);
   if(Number.isFinite(time))samples.push({i,time,value:Number(value)});
  }
@@ -1473,7 +1473,7 @@ function renderWeek(){
  Object.keys(days).slice(0,7).forEach((d,di)=>{
   const rows=chosenHours.map(hour=>({hour,index:days[d].find(i=>String(f.time[i]).slice(11,16)===hour)}));
   const label=new Date(d+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});
-  const tideEvents=tideEventsForDate(d);const highEvents=tideEvents.filter(e=>e.type==="high").slice(0,2);const lowEvents=tideEvents.filter(e=>e.type==="low").slice(0,2);const tideSlots=[{event:highEvents[0],label:"أعلى المد",arrow:"↑",cls:"tide-summary-high"},{event:lowEvents[0],label:"أدنى الجزر",arrow:"↓",cls:"tide-summary-low"},{event:highEvents[1],label:"أعلى المد",arrow:"↑",cls:"tide-summary-high"},{event:lowEvents[1],label:"أدنى الجزر",arrow:"↓",cls:"tide-summary-low"}];const tideSummary=tideData?'<div class="tide-day-summary">'+tideSlots.map(slot=>'<span class="'+slot.cls+'"><b>'+slot.label+'</b><span>'+slot.arrow+' '+(slot.event?tideClock(slot.event):"—")+'</span></span>').join("")+'<span class="tide-summary-source">'+tideSourceLabel(tideData)+'</span><small>'+(tideDataStale?"آخر توقع محفوظ؛ تعذر تحديثه الآن. ":"")+'توقع فلكي وليس قياساً ميدانياً</small><small class="tide-crosscheck">'+seaLevelCrossCheck(d,tideEvents)+" · مقارنة أوقات فقط؛ لا نقارن الارتفاعات لاختلاف المراجع الرأسية."+"</small></div>':"";
+  const tideSummary=tideData?['<div class="tide-day-summary">',tideSlots.map(slot=>'<span class="'+slot.cls+'"><b>'+slot.label+'</b><span>'+slot.arrow+' '+(slot.event?tideClock(slot.event):"—")+'</span></span>').join(""),'<span class="tide-summary-source">'+tideSourceLabel(tideData)+'</span>','<small>'+(tideDataStale?"آخر توقع محفوظ؛ تعذر تحديثه الآن. ":"")+'توقع فلكي وليس قياساً ميدانياً</small>','<small class="tide-crosscheck">'+seaLevelCrossCheck(d,tideEvents)+' · مقارنة أوقات فقط؛ لا نقارن الارتفاعات لاختلاف المراجع الرأسية.</small>','</div>'].join(""):"";
   html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد ثابتة</span></div>'+tideSummary+'<div class="table-wrap"><table><thead><tr><th>الساعة</th><th>الرياح</th><th>الطقس</th><th>الهواء</th><th>الأمواج</th><th>المد والجزر</th></tr></thead><tbody>';
   rows.forEach(row=>{
    const i=row.index;
