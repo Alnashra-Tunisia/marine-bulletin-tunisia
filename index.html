@@ -1431,38 +1431,42 @@ async function fetchTidesForZone(zoneIndex){
 }
 function seaLevelCrossCheck(date,tideEvents){
  const h=marine&&marine.hourly?marine.hourly:{};
- if(!Array.isArray(h.time)||!Array.isArray(h.sea_level_height_msl))return "مقارنة النموذج البحري الثاني: غير متاحة حالياً.";
+ if(!Array.isArray(h.time)||!Array.isArray(h.sea_level_height_msl))return "نموذج Open-Meteo لمستوى البحر: غير متاح حالياً.";
  const samples=[];
  for(let i=0;i<h.time.length;i++){
-  const stamp=String(h.time[i]||"");
-  const value=h.sea_level_height_msl[i];
+  const stamp=String(h.time[i]||""),value=h.sea_level_height_msl[i];
   if(stamp.slice(0,10)!==date||value==null||!Number.isFinite(Number(value)))continue;
   const iso=/Z$|[+-]\d{2}:?\d{2}$/.test(stamp)?stamp:stamp+"+01:00";
   const time=Date.parse(iso);
   if(Number.isFinite(time))samples.push({i,time,value:Number(value)});
  }
- if(samples.length<3)return "مقارنة النموذج البحري الثاني: لا توجد ساعات كافية.";
+ if(samples.length<3)return "نموذج Open-Meteo لمستوى البحر: بيانات الساعات غير مكتملة.";
  const extrema={high:[],low:[]};
  for(let j=1;j<samples.length-1;j++){
   const prev=samples[j-1].value,cur=samples[j].value,next=samples[j+1].value;
   if(cur>=prev&&cur>=next&&(cur>prev||cur>next))extrema.high.push(samples[j]);
   if(cur<=prev&&cur<=next&&(cur<prev||cur<next))extrema.low.push(samples[j]);
  }
- const formatDiff=minutes=>minutes<60?minutes+" د":Math.floor(minutes/60)+" س "+(minutes%60?minutes%60+" د":"");
- const compare=(type,label)=>{
+ const clock=x=>new Date(x.time).toLocaleTimeString("ar-TN",{timeZone:"Africa/Tunis",hour:"2-digit",minute:"2-digit",hour12:false});
+ const levels=(type,label)=>extrema[type].slice(0,2).map(x=>clock(x)+" ("+x.value.toFixed(2)+" م)").join(" / ")||"—";
+ const diffText=minutes=>minutes<60?minutes+" د":Math.floor(minutes/60)+" س "+(minutes%60?minutes%60+" د":"");
+ const compare=type=>{
   const events=(Array.isArray(tideEvents)?tideEvents:[]).filter(e=>e&&e.type===type).slice(0,2);
-  if(!events.length)return label+" —";
   const candidates=extrema[type],used=[];
-  return label+" "+events.map(event=>{
+  if(!events.length||!candidates.length)return "—";
+  return events.map(event=>{
    const target=Date.parse(event.time);
-   if(!Number.isFinite(target)||!candidates.length)return "—";
-   const nearest=candidates.filter(x=>!used.includes(x.i)).sort((a,b)=>Math.abs(a.time-target)-Math.abs(b.time-target))[0];
+   if(!Number.isFinite(target))return "—";
+   const nearest=candidates.filter(x=>!used.includes(x.i)).sort((x,y)=>Math.abs(x.time-target)-Math.abs(y.time-target))[0];
    if(!nearest)return "—";
    used.push(nearest.i);
-   return formatDiff(Math.round(Math.abs(nearest.time-target)/60000));
+   return diffText(Math.round(Math.abs(nearest.time-target)/60000));
   }).join(" / ");
  };
- return "مقارنة توقيتية مع نموذج Open-Meteo (المد: "+compare("high","")+"؛ الجزر: "+compare("low","")+").";
+ const modelText="Open-Meteo: المد "+levels("high","المد")+"؛ الجزر "+levels("low","الجزر");
+ const events=Array.isArray(tideEvents)?tideEvents:[];
+ const compareText=events.length?"فرق التوقيت عن المصدر الأول: المد "+compare("high")+"؛ الجزر "+compare("low"):"لا توجد أحداث من المصدر الأول للمقارنة";
+ return modelText+". "+compareText+".";
 }
 function renderWeek(){
  if(!forecast||!forecast.hourly||!Array.isArray(forecast.hourly.time)){ $("weekly").innerHTML='<div class="empty">بيانات النشرة غير متاحة حالياً.</div>';return; }
@@ -1473,7 +1477,7 @@ function renderWeek(){
  Object.keys(days).slice(0,7).forEach((d,di)=>{
   const rows=chosenHours.map(hour=>({hour,index:days[d].find(i=>String(f.time[i]).slice(11,16)===hour)}));
   const label=new Date(d+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});
-  const tideSummary=tideData?['<div class="tide-day-summary">',tideSlots.map(slot=>'<span class="'+slot.cls+'"><b>'+slot.label+'</b><span>'+slot.arrow+' '+(slot.event?tideClock(slot.event):"—")+'</span></span>').join(""),'<span class="tide-summary-source">'+tideSourceLabel(tideData)+'</span>','<small>'+(tideDataStale?"آخر توقع محفوظ؛ تعذر تحديثه الآن. ":"")+'توقع فلكي وليس قياساً ميدانياً</small>','<small class="tide-crosscheck">'+seaLevelCrossCheck(d,tideEvents)+' · مقارنة أوقات فقط؛ لا نقارن الارتفاعات لاختلاف المراجع الرأسية.</small>','</div>'].join(""):"";
+  const tideSummary=tideRegionIndices.includes(selected)?['<div class="tide-day-summary">',tideSlots.map(slot=>'<span class="'+slot.cls+'"><b>'+slot.label+'</b><span>'+slot.arrow+' '+(slot.event?tideClock(slot.event):"—")+'</span></span>').join(""),'<span class="tide-summary-source">'+(tideData?tideSourceLabel(tideData):"مصدر المد الأول غير متاح حالياً")+'</span>','<small>'+(tideDataStale?"آخر توقع محفوظ؛ تعذر تحديثه الآن. ":"")+(tideData?"توقع فلكي وليس قياساً ميدانياً":"لم تصل بيانات المصدر الأول في هذا التحديث")+'</small>','<small class="tide-crosscheck">'+seaLevelCrossCheck(d,tideEvents)+' · ارتفاعات Open-Meteo فوق متوسط مستوى البحر؛ المقارنة بين المصدرين زمنية فقط.</small>','</div>'].join(""):"";
   html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد ثابتة</span></div>'+tideSummary+'<div class="table-wrap"><table><thead><tr><th>الساعة</th><th>الرياح</th><th>الطقس</th><th>الهواء</th><th>الأمواج</th><th>المد والجزر</th></tr></thead><tbody>';
   rows.forEach(row=>{
    const i=row.index;
