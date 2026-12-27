@@ -1394,6 +1394,8 @@ function tideSourceLabel(data){
   const parts=[(isModel?"نقطة النموذج: ":"المحطة: ")+(s.name||"غير مسماة")];
   if(s.source)parts.push("المصدر: "+(source==="model"?"نموذج بحري":source==="gauge"?"مقياس مدّ":source==="noaa"?"NOAA":s.source));
   if(s.kind)parts.push("النوع: "+(kind==="harmonic"?"توافقي":kind==="subordinate"?"تابعة":s.kind));
+  const datum=data.datum||s.datum;
+  if(datum)parts.push("مرجع الارتفاع: "+datum);
   const rawDistance=data.distanceKm!=null?data.distanceKm:s.distanceKm;
   const distance=rawDistance==null?NaN:Number(rawDistance);
   if(Number.isFinite(distance))parts.push("البعد: "+distance.toFixed(1)+" كم");
