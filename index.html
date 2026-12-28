@@ -609,6 +609,12 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 #bulletinPage .tide-day-summary .tide-summary-source{flex:1 1 100%;padding:4px 8px;box-sizing:border-box;background:transparent;border:0;border-radius:0;color:#07517e;text-shadow:0 1px 0 #fff;font-size:9px;font-weight:800;text-align:center;line-height:1.2}
 #bulletinPage .tide-day-summary small{flex:1 1 100%;display:block;color:#315f78;font-size:8px;font-weight:600;text-align:center;line-height:1.15;text-shadow:0 1px 0 #fff}
 #bulletinPage .tide-day-summary .tide-crosscheck{padding-top:4px;border-top:1px solid #9dcfe188;color:#064987;font-weight:800}
+#bulletinPage .tide-source-details{flex:1 1 100%;margin-top:3px;border-top:1px solid #9dcfe188;color:#07517e;font-size:10px;text-align:center}
+#bulletinPage .tide-source-details summary{padding:5px 4px;cursor:pointer;font-weight:900;list-style:none}
+#bulletinPage .tide-source-details summary::-webkit-details-marker{display:none}
+#bulletinPage .tide-source-details summary:after{content:"＋";margin-inline-start:6px;color:#087b9d}
+#bulletinPage .tide-source-details[open] summary:after{content:"−"}
+#bulletinPage .tide-source-details .tide-source-content{padding:5px 7px 7px;background:#f5fbfe;border-radius:7px;line-height:1.45}
 #bulletinPage .tide-phase{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;line-height:1.1;font-weight:900}
 #bulletinPage .tide-mark{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:25px}
 #bulletinPage .tide-mark b{font-size:16px;line-height:1;font-weight:1000}
@@ -1480,7 +1486,7 @@ function renderWeek(){
   const label=new Date(d+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});
   const tideEvents=tideEventsForDate(d),highTides=tideEvents.filter(e=>e&&e.type==="high").slice(0,2),lowTides=tideEvents.filter(e=>e&&e.type==="low").slice(0,2);
   const tideSlots=[{cls:"tide-summary-high",label:"المد العالي",arrow:"↑",event:highTides[0]||null},{cls:"tide-summary-high",label:"المد العالي",arrow:"↑",event:highTides[1]||null},{cls:"tide-summary-low",label:"الجزر المنخفض",arrow:"↓",event:lowTides[0]||null},{cls:"tide-summary-low",label:"الجزر المنخفض",arrow:"↓",event:lowTides[1]||null}];
-  const tideSummary=tideRegionIndices.includes(selected)?['<div class="tide-day-summary">',tideSlots.map(slot=>'<span class="'+slot.cls+'"><b>'+slot.label+'</b><span>'+slot.arrow+' '+(slot.event?tideClock(slot.event):"—")+'</span></span>').join(""),'<span class="tide-summary-source">'+(tideData?tideSourceLabel(tideData):"مصدر المد الأول غير متاح حالياً")+'</span>','<small>'+(tideDataStale?"آخر توقع محفوظ؛ تعذر تحديثه الآن. ":"")+(tideData?"توقع فلكي وليس قياساً ميدانياً":"لم تصل بيانات المصدر الأول في هذا التحديث")+'</small>','<small class="tide-crosscheck">'+seaLevelCrossCheck(d,tideEvents)+' · ارتفاعات Open-Meteo فوق متوسط مستوى البحر؛ المقارنة بين المصدرين زمنية فقط.</small>','</div>'].join(""):"";
+  const tideSummary=tideRegionIndices.includes(selected)?['<div class="tide-day-summary">',tideSlots.map(slot=>'<span class="'+slot.cls+'"><b>'+slot.label+'</b><span>'+slot.arrow+' '+(slot.event?tideClock(slot.event):"—")+'</span></span>').join(""),'<details class="tide-source-details"><summary>مصادر بيانات المد والجزر والتفاصيل</summary><div class="tide-source-content"><span class="tide-summary-source">'+(tideData?tideSourceLabel(tideData):"مصدر المد الأول غير متاح حالياً")+'</span><small>'+(tideDataStale?"آخر توقع محفوظ؛ تعذر تحديثه الآن. ":"")+(tideData?"توقع فلكي وليس قياساً ميدانياً":"لم تصل بيانات المصدر الأول في هذا التحديث")+'</small><small class="tide-crosscheck">'+seaLevelCrossCheck(d,tideEvents)+' · ارتفاعات Open-Meteo فوق متوسط مستوى البحر؛ المقارنة بين المصدرين زمنية فقط.</small></div></details>','</div>'].join(""):"";
   html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد ثابتة</span></div>'+tideSummary+'<div class="table-wrap"><table><thead><tr><th>الساعة</th><th>الرياح</th><th>الطقس</th><th>الهواء</th><th>الأمواج</th><th>المد والجزر</th></tr></thead><tbody>';
   rows.forEach(row=>{
    const i=row.index;
