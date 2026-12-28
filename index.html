@@ -155,7 +155,7 @@ body{background:linear-gradient(155deg,#cce8f2 0%,#eaf6fb 48%,#c8e4ef 100%)}
 #bulletinPage .day tbody td:nth-child(3):before{content:"الاتجاه"}
 #bulletinPage .day tbody td:nth-child(4):before{content:"الضغط"}
 #bulletinPage .day tbody td:nth-child(5):before{content:"الحرارة"}
-#bulletinPage .day tbody td:nth-child(6):before{content:"ارتفاع الموج"}
+#bulletinPage .day tbody td:nth-child(6):before{content:"حالة البحر"}
 #bulletinPage .day tbody td:nth-child(7):before{content:"المد والجزر"}
 #bulletinPage .day .wind{font-size:12px;padding:3px 7px}
 .wave-period{display:block;font-size:9px;color:#52768c}
@@ -1318,6 +1318,17 @@ body:has(.app[data-page="settingsPage"]){
 #homePage .home-dates small,#homePage .home-dates b{color:#123B59!important}
 #homePage .home-dates small{font-size:11px}
 #homePage .home-dates b{font-size:13px;font-weight:900}
+
+/* Sea-state labels replace wave-height numbers without changing page geometry. */
+.sea-state{display:inline-block;max-width:100%;padding:2px 4px;border-radius:6px;font-size:9px;font-weight:900;line-height:1.25;white-space:nowrap;box-sizing:border-box}
+.sea-state.sea-calm{background:#DDF3E5!important;color:#176B35!important}
+.sea-state.sea-slight{background:#D9EEF8!important;color:#155B7A!important}
+.sea-state.sea-moderate{background:#FFF0B8!important;color:#795300!important}
+.sea-state.sea-rough{background:#FFD7B8!important;color:#923D12!important}
+.sea-state.sea-veryrough{background:#F7C4C4!important;color:#8A2020!important}
+.sea-state.sea-high{background:#E2C9F5!important;color:#542477!important}
+.sea-state.sea-na{background:#E6F0F4!important;color:#587786!important}
+
 </style><style>
 /* v74 review fix: the added second high/low tide entries must not clip the 22:00 row. */
 @media(max-width:600px){
@@ -1378,6 +1389,7 @@ const cachedKey="nashra-weekly-cache-v2",favKey="nashra-favorites-v1";
 function speed(v){if(v==null||!Number.isFinite(Number(v)))return null;const u=$("windUnit").value;return u==="kn"?v*.539957:u==="ms"?v/3.6:v}
 function speedUnit(){return $("windUnit").value==="kn"?"عقدة":$("windUnit").value==="ms"?"م/ث":"كم/س"}
 function wave(v){if(v==null||!Number.isFinite(Number(v)))return null;return $("waveUnit").value==="ft"?v*3.28084:v}
+function seaState(v){if(v==null||!Number.isFinite(Number(v)))return '<span class="sea-state sea-na">غير متاح</span>';const h=Math.max(0,Number(v));if(h<0.5)return '<span class="sea-state sea-calm">هادئ</span>';if(h<1.25)return '<span class="sea-state sea-slight">قليل</span>';if(h<2.5)return '<span class="sea-state sea-moderate">معتدل</span>';if(h<4)return '<span class="sea-state sea-rough">مضطرب</span>';if(h<6)return '<span class="sea-state sea-veryrough">شديد</span>';return '<span class="sea-state sea-high">عالٍ جداً</span>'}
 function dir(d){if(d==null||!Number.isFinite(Number(d)))return"—";const i=Math.round(d/45)%8;const f=$("directionFormat")?.value||"cardinal";return f==="degrees"?Math.round(Number(d))+"°":f==="arrows"?["↑","↗","→","↘","↓","↙","←","↖"][i]:["شمال","شمال شرقي","شرق","جنوب شرقي","جنوب","جنوب غربي","غرب","شمال غربي"][i]}
 function windClass(v){if(v==null||!Number.isFinite(Number(v)))return "wna";const k=Number(v);return k<20?"w0":k<39?"w1":k<62?"w2":k<89?"w3":"w4"}
 function windBar(v){if(v==null||!Number.isFinite(Number(v)))return "";const k=Math.max(0,Number(v));const width=Math.max(4,Math.min(29,k/50*29));const colors=["#168BCE","#00A84F","#FFD400","#FF8A00","#E32636"];const cls=windClass(k);const idx=Math.max(0,Math.min(4,Number(String(cls).replace("w",""))||0));return ' style="--wind-line-width:'+width.toFixed(1)+'%;--wind-line-color:'+colors[idx]+'" '}
@@ -1400,7 +1412,7 @@ function renderCurrent(){
  const mi=marineIndex(f.time[i]);
  const wh=mi>=0&&Array.isArray(m.wave_height)?m.wave_height[mi]:null;
  const wp=mi>=0&&Array.isArray(m.wave_period)?m.wave_period[mi]:null;
- if($("waveNow"))$("waveNow").textContent=fmt(wave(wh),1)+" "+($("waveUnit").value==="ft"?"قدم":"م");
+ if($("waveNow"))$("waveNow").innerHTML=seaState(wh);
  if($("wavePeriod"))$("wavePeriod").textContent="الفترة "+fmt(wp,1)+" ث";
 }
 function marineIndex(time){return marine&&marine.hourly&&Array.isArray(marine.hourly.time)?marine.hourly.time.indexOf(time):-1}
@@ -1522,7 +1534,7 @@ function renderWeek(){
    const wd=mi>=0&&Array.isArray(m.wave_direction)?m.wave_direction[mi]:null;
    const hourNumber=Number(String(row.hour).slice(0,2));const isNight=hourNumber>=19||hourNumber<6;const code=Number(weatherCode);const weather=weatherCode==null?(rain!=null&&Number(rain)>0?"🌧️":(isNight?"🌙":"☀️")):([0].includes(code)?(isNight?"🌙":"☀️"):[1,2].includes(code)?(isNight?"🌙☁️":"🌤️"):[3,45,48].includes(code)?"☁️":[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)?"🌧️":[71,73,75,77,85,86].includes(code)?"🌨️":(isNight?"🌙":"☁️"));
    const windArrow=direction==null?"":'<span class="wind-direction" style="transform:rotate('+Number(direction)+'deg)">↑</span>';
-   html+='<tr'+windBar(w)+'><td><span class="cell-value time-value">'+row.hour+'</span></td><td class="wind-cell"><span class="wind-value">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit()+" "+dir(direction))+'</span><span class="wind-gust">'+(gust!=null?fmt(speed(gust))+" "+speedUnit():"")+'</span></td><td><span class="weather-icon">'+weather+'</span></td><td><span class="air-temp '+(temperature==null?"temp-na":Number(temperature)<10?"temp-cold":Number(temperature)<20?"temp-mild":Number(temperature)<28?"temp-warm":"temp-hot")+'">'+fmt(temperature,1)+'°</span><span class="air-pressure">'+fmt(pressure)+'</span></td><td><span class="wave-height">'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</span><span class="wave-detail">'+(wd==null?"":Math.round(Number(wd))+"°")+" · "+fmt(p,1)+" ث"+'</span></td><td>'+tideCell(d+"T"+row.hour+":00")+'</td></tr>';
+   html+='<tr'+windBar(w)+'><td><span class="cell-value time-value">'+row.hour+'</span></td><td class="wind-cell"><span class="wind-value">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit()+" "+dir(direction))+'</span><span class="wind-gust">'+(gust!=null?fmt(speed(gust))+" "+speedUnit():"")+'</span></td><td><span class="weather-icon">'+weather+'</span></td><td><span class="air-temp '+(temperature==null?"temp-na":Number(temperature)<10?"temp-cold":Number(temperature)<20?"temp-mild":Number(temperature)<28?"temp-warm":"temp-hot")+'">'+fmt(temperature,1)+'°</span><span class="air-pressure">'+fmt(pressure)+'</span></td><td>'+seaState(h)+'<span class="wave-detail">'+(wd==null?"":Math.round(Number(wd))+"°")+" · "+fmt(p,1)+" ث"+'</span></td><td>'+tideCell(d+"T"+row.hour+":00")+'</td></tr>';
   });
   html+="</tbody></table></div></article>";
  });
