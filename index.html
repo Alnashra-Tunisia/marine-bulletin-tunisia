@@ -155,7 +155,7 @@ body{background:linear-gradient(155deg,#cce8f2 0%,#eaf6fb 48%,#c8e4ef 100%)}
 #bulletinPage .day tbody td:nth-child(3):before{content:"الاتجاه"}
 #bulletinPage .day tbody td:nth-child(4):before{content:"الضغط"}
 #bulletinPage .day tbody td:nth-child(5):before{content:"الحرارة"}
-#bulletinPage .day tbody td:nth-child(6):before{content:"ارتفاع الموج"}
+#bulletinPage .day tbody td:nth-child(6):before{content:"حالة البحر"}
 #bulletinPage .day tbody td:nth-child(7):before{content:"المد والجزر"}
 #bulletinPage .day .wind{font-size:12px;padding:3px 7px}
 .wave-period{display:block;font-size:9px;color:#52768c}
@@ -205,7 +205,7 @@ body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#
 #bulletinPage .day tbody td:nth-child(3):before{content:"اتجاه الرياح"}
 #bulletinPage .day tbody td:nth-child(4):before{content:"الضغط"}
 #bulletinPage .day tbody td:nth-child(5):before{content:"حرارة الهواء"}
-#bulletinPage .day tbody td:nth-child(6):before{content:"ارتفاع الموج"}
+#bulletinPage .day tbody td:nth-child(6):before{content:"حالة البحر"}
 #bulletinPage .day tbody td:nth-child(7):before{content:"فترة الموج"}
 #bulletinPage .day tbody td:nth-child(8):before{content:"المد والجزر"}
 #bulletinPage .day .wind{font-size:10px;padding:2px 4px;min-width:0}
@@ -229,7 +229,7 @@ body{color:var(--ink);background:linear-gradient(180deg,#E6F0F4 0%,#F7FAFB 48%,#
  #bulletinPage .day tbody td:nth-child(3):before{content:"اتجاه الرياح"!important}
  #bulletinPage .day tbody td:nth-child(4):before{content:"الضغط الجوي"!important}
  #bulletinPage .day tbody td:nth-child(5):before{content:"حرارة الهواء"!important}
- #bulletinPage .day tbody td:nth-child(6):before{content:"ارتفاع الموج"!important}
+ #bulletinPage .day tbody td:nth-child(6):before{content:"حالة البحر"!important}
  #bulletinPage .day tbody td:nth-child(7):before{content:"فترة الموج"!important}
  #bulletinPage .day tbody td:nth-child(8):before{content:"المد والجزر"!important}
 }
@@ -608,6 +608,13 @@ body{background:linear-gradient(145deg,#123B59 0%,#185B73 48%,#20A6A6 100%)!impo
 #bulletinPage .tide-day-summary .tide-summary-low{color:#c51f2b}
 #bulletinPage .tide-day-summary .tide-summary-source{flex:1 1 100%;padding:4px 8px;box-sizing:border-box;background:transparent;border:0;border-radius:0;color:#07517e;text-shadow:0 1px 0 #fff;font-size:9px;font-weight:800;text-align:center;line-height:1.2}
 #bulletinPage .tide-day-summary small{flex:1 1 100%;display:block;color:#315f78;font-size:8px;font-weight:600;text-align:center;line-height:1.15;text-shadow:0 1px 0 #fff}
+#bulletinPage .tide-day-summary .tide-crosscheck{padding-top:4px;border-top:1px solid #9dcfe188;color:#064987;font-weight:800}
+#bulletinPage .tide-source-details{flex:1 1 100%;margin-top:3px;border-top:1px solid #9dcfe188;color:#07517e;font-size:10px;text-align:center}
+#bulletinPage .tide-source-details summary{padding:5px 4px;cursor:pointer;font-weight:900;list-style:none}
+#bulletinPage .tide-source-details summary::-webkit-details-marker{display:none}
+#bulletinPage .tide-source-details summary:after{content:"＋";margin-inline-start:6px;color:#087b9d}
+#bulletinPage .tide-source-details[open] summary:after{content:"−"}
+#bulletinPage .tide-source-details .tide-source-content{padding:5px 7px 7px;background:#f5fbfe;border-radius:7px;line-height:1.45}
 #bulletinPage .tide-phase{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;line-height:1.1;font-weight:900}
 #bulletinPage .tide-mark{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:25px}
 #bulletinPage .tide-mark b{font-size:16px;line-height:1;font-weight:1000}
@@ -1304,7 +1311,56 @@ body:has(.app[data-page="settingsPage"]){
  color:#07365f!important;font-weight:700!important;
 }
 
-</style></head>
+
+/* Minimal homepage date addition; preserves the approved visual system. */
+#homePage .home-dates{display:grid;gap:6px;margin:10px 0;padding:9px 12px;border:1px solid #4B9FC2;border-radius:12px;background:linear-gradient(145deg,#B9E2F0,#9CCFE4)}
+#homePage .home-dates>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#homePage .home-dates small,#homePage .home-dates b{color:#123B59!important}
+#homePage .home-dates small{font-size:11px}
+#homePage .home-dates b{font-size:13px;font-weight:900}
+
+/* Sea-state labels replace wave-height numbers without changing page geometry. */
+.sea-state{display:inline-block;max-width:100%;padding:0 3px;border-radius:6px;font-size:9px;font-weight:900;line-height:1.15;white-space:nowrap;box-sizing:border-box}
+.sea-state.sea-calm{background:#DDF3E5!important;color:#176B35!important}
+.sea-state.sea-slight{background:#D9EEF8!important;color:#155B7A!important}
+.sea-state.sea-moderate{background:#FFF0B8!important;color:#795300!important}
+.sea-state.sea-rough{background:#FFD7B8!important;color:#923D12!important}
+.sea-state.sea-veryrough{background:#F7C4C4!important;color:#8A2020!important}
+.sea-state.sea-high{background:#E2C9F5!important;color:#542477!important}
+.sea-state.sea-na{background:#E6F0F4!important;color:#587786!important}
+.moon-cell{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;min-height:22px}.moon-icon{font-size:19px;line-height:1;color:#E6B65C;text-shadow:0 1px 3px #8b6b2a55}.moon-age{font-size:12px;font-weight:900;color:#123B59;min-width:12px;text-align:center}
+
+</style><style>
+/* v74 review fix: the added second high/low tide entries must not clip the 22:00 row. */
+@media(max-width:600px){
+ #bulletinPage .day{height:auto!important;min-height:calc(100svh - 145px)!important;}
+}
+</style>
+<style>
+/* v75 review: subtle mobile readability lift; preserve page width and outer layout. */
+@media(max-width:600px){
+ #bulletinPage .day .time-value{font-size:11px!important;font-weight:900!important}
+ #bulletinPage .day .wind-value{font-size:12px!important;letter-spacing:0!important}
+ #bulletinPage .day .wind-gust{font-size:10px!important}
+ #bulletinPage .day .air-temp{font-size:12px!important}
+ #bulletinPage .day .air-pressure{font-size:10px!important}
+ #bulletinPage .day .wave-height{font-size:11px!important}
+ #bulletinPage .day .wave-detail{font-size:9px!important}
+}
+</style>
+
+
+<style>
+/* v77 review: restore original sizing everywhere; enlarge ONLY wind gust values. */
+@media(max-width:600px){
+ #bulletinPage .day .wind-gust{font-size:12px!important;line-height:1.2!important;font-weight:900!important;color:#75400d!important}
+}
+@media(min-width:601px){
+ #bulletinPage .day .wind-gust{font-size:11px!important;font-weight:900!important}
+}
+</style>
+
+</head>
 <body>
 <div id="splashScreen" class="splash-screen">
  <div class="splash-inner">
@@ -1321,7 +1377,7 @@ body:has(.app[data-page="settingsPage"]){
  <div class="update-bar"><span id="updateMeta" aria-live="polite">لم يتم التحقق من وقت التحديث بعد.</span><button id="refreshNow" type="button">تحديث الآن ↻</button></div>
 </header>
 <main class="main">
-<section id="homePage"><div class="section-head"><h2>الرئيسية</h2><span class="pill">تونس</span></div><div class="panel home-welcome"><div class="home-emblem">🌊</div><h3>النشرة البحرية – تونس</h3><p>متابعة الرياح والأمواج والطقس البحري في 12 منطقة بحرية تونسية.</p><div class="home-selected"><small>المنطقة المختارة حالياً</small><b id="homeZoneName">طبرقة – عين دراهم</b></div><button class="primary" type="button" onclick="showPage('bulletinPage')">عرض النشرة الأسبوعية</button></div><div class="home-shortcuts"><button type="button" onclick="showPage('zonesPage')">🌊 المناطق البحرية</button><button type="button" onclick="showPage('favoritesPage')">★ المناطق المفضلة</button><button type="button" onclick="showPage('alertsPage')">🔔 التنبيهات البحرية</button><button type="button" onclick="showPage('settingsPage')">⚙ الإعدادات</button></div><div class="notice">بيانات استرشادية آلية، ولا تعوّض النشرات والتحذيرات الرسمية.</div></section>
+<section id="homePage"><div class="section-head"><h2>الرئيسية</h2><span class="pill">تونس</span></div><div class="panel home-welcome"><div class="home-emblem">🌊</div><h3>النشرة البحرية – تونس</h3><p>متابعة الرياح والطقس البحري في 12 منطقة بحرية تونسية.</p><div class="home-dates"><div><small>التاريخ الميلادي</small><b id="homeGregorianDate">—</b></div><div><small>التاريخ الهجري</small><b id="homeHijriDate">—</b></div></div><div class="home-selected"><small>المنطقة المختارة حالياً</small><b id="homeZoneName">طبرقة – عين دراهم</b></div><button class="primary" type="button" onclick="showPage('bulletinPage')">عرض النشرة الأسبوعية</button></div><div class="home-shortcuts"><button type="button" onclick="showPage('zonesPage')">🌊 المناطق البحرية</button><button type="button" onclick="showPage('favoritesPage')">★ المناطق المفضلة</button><button type="button" onclick="showPage('alertsPage')">🔔 التنبيهات البحرية</button><button type="button" onclick="showPage('settingsPage')">⚙ الإعدادات</button></div><div class="notice">بيانات استرشادية آلية، ولا تعوّض النشرات والتحذيرات الرسمية.</div></section>
 <section id="zonesPage" class="hidden"><div class="section-head"><h2>المناطق البحرية</h2><span class="pill">12 منطقة</span></div><div class="panel"><p class="zones-intro">اختر المنطقة البحرية لعرض نشرتها الأسبوعية. استخدم النجمة لحفظ المناطق المفضلة.</p><div id="zoneList"></div></div></section>
 <section id="favoritesPage" class="hidden"><div class="section-head"><h2>المناطق المفضلة</h2></div><div class="panel"><p class="zones-intro">المناطق التي حفظتها للوصول السريع إلى نشراتها.</p><div id="favoritesList"></div></div></section>
 <section id="bulletinPage" class="hidden"><div class="section-head"><h2>النشرة البحرية الأسبوعية</h2><small id="bulletinZoneName">—</small></div>
@@ -1330,9 +1386,9 @@ body:has(.app[data-page="settingsPage"]){
 
 
 <section id="alertsPage" class="hidden"><div class="section-head"><h2>التنبيهات البحرية</h2></div><div class="panel"><h3>إعداد التنبيهات</h3><p style="font-size:12px;color:#587786">اختر أنواع التنبيهات ومدة التحذير المسبق. يجري الفحص عند فتح التطبيق وتحديث النشرة فقط؛ هذه حدود استرشادية وليست إنذاراً رسمياً.</p><label style="display:block;padding:10px 0;font-weight:700">مدة التحذير المسبق　<select id="alertLeadHours"><option value="1">قبل ساعة</option><option value="2">قبل ساعتين</option><option value="3">قبل 3 ساعات</option></select></label><label style="display:block;padding:10px 0;border-top:1px solid #edf2f4"><input id="alertVibration" type="checkbox"> تفعيل الاهتزاز مع الإشعار (إذا كان الجهاز والمتصفح يدعمانه)</label><div id="alertPermission" style="font-size:12px;margin:8px 0;color:#587786" aria-live="polite"></div><button id="enableAlertNotifications" class="primary" type="button">تفعيل إشعارات الهاتف / اختبار</button><div id="alertOptions"></div><p style="font-size:11px;color:#587786">صوت الإشعار يخضع لإعدادات الهاتف والمتصفح. لا تعمل التنبيهات في الخلفية إذا كان التطبيق مغلقاً.</p></div></section>
-<section id="settingsPage" class="hidden"><div class="section-head"><h2>الإعدادات</h2></div><div class="panel"><h3>وحدات القياس</h3><label>وحدة سرعة الرياح　<select id="windUnit"><option value="kmh">كم/س</option><option value="kn">عقدة</option><option value="ms">م/ث</option></select></label><p style="font-size:11px;color:#587786">يتم تحويل سرعة الرياح المعروضة وفق اختيارك.</p><label>وحدة ارتفاع الأمواج　<select id="waveUnit"><option value="m">متر</option><option value="ft">قدم</option></select></label></div><div class="panel"><h3>عرض اتجاه الرياح</h3><label>طريقة عرض الاتجاه　<select id="directionFormat"><option value="cardinal">حروف الاتجاه</option><option value="arrows">أسهم الاتجاه</option><option value="degrees">درجات</option></select></label><p style="font-size:11px;color:#587786">يُطبّق الاختيار على النشرة والملخصات.</p></div><div class="panel"><h3>صوت التنبيهات</h3><label><input id="alertSoundEnabled" type="checkbox"> تفعيل الصوت عند ظهور تنبيه أثناء فتح التطبيق</label><label>مستوى الصوت　<input id="alertSoundVolume" type="range" min="0" max="100" step="5" value="60"></label><button id="testAlertSound" class="primary" type="button">اختبار الصوت</button><p style="font-size:11px;color:#587786">يعمل الصوت داخل التطبيق عندما تسمح إعدادات الهاتف والمتصفح. لا يضمن إصدار صوت إذا كان التطبيق مغلقاً أو في الخلفية.</p></div><div class="panel"><h3>ألوان وهوية التطبيق</h3><p style="font-size:12px;color:#587786">الألوان المعتمدة للنشرة البحرية – تونس.</p><div class="palette-preview"><span style="background:#123B59">الأزرق المحيطي</span><span style="background:#20A6A6">الفيروزي</span><span style="background:#E6F0F4;color:#123B59">الجليدي</span><span style="background:#E6B65C;color:#123B59">الذهبي الرملي</span></div></div><div class="panel"><h3>مصدر البيانات</h3><p style="font-size:12px;color:#587786">Open-Meteo للطقس وبيانات الأمواج البحرية، مع إظهار آخر نشرة محفوظة عند تعذر الاتصال.</p></div></section>
+<section id="settingsPage" class="hidden"><div class="section-head"><h2>الإعدادات</h2></div><div class="panel"><h3>وحدات القياس</h3><select id="waveUnit" style="display:none"><option value="m">m</option><option value="ft">ft</option></select><label>وحدة سرعة الرياح　<select id="windUnit"><option value="kmh">كم/س</option><option value="kn">عقدة</option><option value="ms">م/ث</option></select></label><p style="font-size:11px;color:#587786">يتم تحويل سرعة الرياح المعروضة وفق اختيارك.</p></div><div class="panel"><h3>عرض اتجاه الرياح</h3><label>طريقة عرض الاتجاه　<select id="directionFormat"><option value="cardinal">حروف الاتجاه</option><option value="arrows">أسهم الاتجاه</option><option value="degrees">درجات</option></select></label><p style="font-size:11px;color:#587786">يُطبّق الاختيار على النشرة والملخصات.</p></div><div class="panel"><h3>صوت التنبيهات</h3><label><input id="alertSoundEnabled" type="checkbox"> تفعيل الصوت عند ظهور تنبيه أثناء فتح التطبيق</label><label>مستوى الصوت　<input id="alertSoundVolume" type="range" min="0" max="100" step="5" value="60"></label><button id="testAlertSound" class="primary" type="button">اختبار الصوت</button><p style="font-size:11px;color:#587786">يعمل الصوت داخل التطبيق عندما تسمح إعدادات الهاتف والمتصفح. لا يضمن إصدار صوت إذا كان التطبيق مغلقاً أو في الخلفية.</p></div><div class="panel"><h3>ألوان وهوية التطبيق</h3><p style="font-size:12px;color:#587786">الألوان المعتمدة للنشرة البحرية – تونس.</p><div class="palette-preview"><span style="background:#123B59">الأزرق المحيطي</span><span style="background:#20A6A6">الفيروزي</span><span style="background:#E6F0F4;color:#123B59">الجليدي</span><span style="background:#E6B65C;color:#123B59">الذهبي الرملي</span></div></div><div class="panel"><h3>مصدر البيانات</h3><p style="font-size:12px;color:#587786">Open-Meteo للطقس وبيانات الأمواج البحرية، مع إظهار آخر نشرة محفوظة عند تعذر الاتصال.</p></div></section>
 </main>
-<div class="footer-note">النشرة البحرية – تونس · بيانات الطقس والأمواج: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. المعلومات للتوعية ولا تعوّض تعليمات السلامة الرسمية.</div>
+<div class="footer-note">النشرة البحرية – تونس · بيانات الطقس والبحر: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. المعلومات للتوعية ولا تعوّض تعليمات السلامة الرسمية.</div>
 </div>
 <nav class="bottom"><div class="bottom-inner"><button class="nav active" data-page="homePage"><i>⌂</i>الرئيسية</button><button class="nav" data-page="bulletinPage"><i>▤</i>النشرة</button><button class="nav" data-page="zonesPage"><i>🌊</i>المناطق</button><button class="nav" data-page="favoritesPage"><i>★</i>المفضلة</button><button class="nav" data-page="alertsPage"><i>♧</i>التنبيهات</button><button class="nav" data-page="settingsPage"><i>⚙</i>الإعدادات</button></div></nav>
 
@@ -1340,12 +1396,13 @@ body:has(.app[data-page="settingsPage"]){
 const zones=[
 {name:"طبرقة – عين دراهم",lat:36.96,lon:8.76},{name:"بنزرت – الساحل الشمالي",lat:37.28,lon:9.87},{name:"تونس – خليج تونس",lat:36.88,lon:10.35},{name:"نابل – الوطن القبلي",lat:36.47,lon:10.82},{name:"سوسة – الساحل الأوسط",lat:35.85,lon:10.65},{name:"المنستير – الساحل الشرقي",lat:35.78,lon:10.83},{name:"المهدية – الساحل الجنوبي الشرقي",lat:35.50,lon:11.07},{name:"صفاقس – خليج قابس الشمالي",lat:34.74,lon:10.78},{name:"المحرس – الساحل",lat:34.50,lon:10.55},{name:"قرقنة – الجزر",lat:34.70,lon:11.18},{name:"قابس – خليج قابس",lat:33.88,lon:10.12},{name:"جرجيس – الجنوب الشرقي",lat:33.50,lon:11.12}
 ];
-const $=id=>document.getElementById(id);let selected=0,forecast=null,marine=null,tideData=null,loadSequence=0,lastLoadStarted=0;
+const $=id=>document.getElementById(id);let selected=0,forecast=null,marine=null,tideData=null,tideDataStale=false,loadSequence=0,lastLoadStarted=0;
 const cachedKey="nashra-weekly-cache-v2",favKey="nashra-favorites-v1";
 
 function speed(v){if(v==null||!Number.isFinite(Number(v)))return null;const u=$("windUnit").value;return u==="kn"?v*.539957:u==="ms"?v/3.6:v}
 function speedUnit(){return $("windUnit").value==="kn"?"عقدة":$("windUnit").value==="ms"?"م/ث":"كم/س"}
 function wave(v){if(v==null||!Number.isFinite(Number(v)))return null;return $("waveUnit").value==="ft"?v*3.28084:v}
+function seaState(v){if(v==null||!Number.isFinite(Number(v)))return '<span class="sea-state sea-na">غير متاح</span>';const h=Math.max(0,Number(v));if(h<0.5)return '<span class="sea-state sea-calm">هادئ</span>';if(h<1.25)return '<span class="sea-state sea-slight">قليل</span>';if(h<2.5)return '<span class="sea-state sea-moderate">معتدل</span>';if(h<4)return '<span class="sea-state sea-rough">مضطرب</span>';if(h<6)return '<span class="sea-state sea-veryrough">شديد</span>';return '<span class="sea-state sea-high">عالٍ جداً</span>'}
 function dir(d){if(d==null||!Number.isFinite(Number(d)))return"—";const i=Math.round(d/45)%8;const f=$("directionFormat")?.value||"cardinal";return f==="degrees"?Math.round(Number(d))+"°":f==="arrows"?["↑","↗","→","↘","↓","↙","←","↖"][i]:["شمال","شمال شرقي","شرق","جنوب شرقي","جنوب","جنوب غربي","غرب","شمال غربي"][i]}
 function windClass(v){if(v==null||!Number.isFinite(Number(v)))return "wna";const k=Number(v);return k<20?"w0":k<39?"w1":k<62?"w2":k<89?"w3":"w4"}
 function windBar(v){if(v==null||!Number.isFinite(Number(v)))return "";const k=Math.max(0,Number(v));const width=Math.max(4,Math.min(29,k/50*29));const colors=["#168BCE","#00A84F","#FFD400","#FF8A00","#E32636"];const cls=windClass(k);const idx=Math.max(0,Math.min(4,Number(String(cls).replace("w",""))||0));return ' style="--wind-line-width:'+width.toFixed(1)+'%;--wind-line-color:'+colors[idx]+'" '}
@@ -1354,6 +1411,7 @@ let alertAudioContext=null;
 function playAlertSound(){try{if(!localStorage.getItem("nashra-alert-sound-enabled")||localStorage.getItem("nashra-alert-sound-enabled")!=="true")return;const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;if(!alertAudioContext)alertAudioContext=new AudioCtx();if(alertAudioContext.state==="suspended")alertAudioContext.resume().catch(()=>{});const ctx=alertAudioContext;const gain=ctx.createGain(),osc=ctx.createOscillator(),volume=Math.max(0,Math.min(100,Number(localStorage.getItem("nashra-alert-sound-volume")||60)))/100;osc.type="sine";osc.frequency.setValueAtTime(740,ctx.currentTime);osc.frequency.setValueAtTime(880,ctx.currentTime+0.16);gain.gain.setValueAtTime(Math.max(0.001,volume*0.28),ctx.currentTime);gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.48);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+0.5);}catch(e){}}
 function setStatus(t){$("status").textContent=t}
 function showUpdateMeta(timestamp){const el=$("updateMeta");if(!el)return;if(timestamp&&Number.isFinite(Number(timestamp))){const d=new Date(Number(timestamp));el.textContent="آخر تحديث ناجح: "+d.toLocaleString("ar-TN",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});}else{el.textContent="لا توجد نشرة محفوظة حالياً.";}}
+function renderHomeDates(){const now=new Date();const options={day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Tunis"};const latinDigits=value=>String(value).replace(/[٠-٩۰-۹]/g,d=>{const digits="٠١٢٣٤٥٦٧٨٩";const persian="۰۱۲۳۴۵۶۷۸۹";const n=digits.indexOf(d);return String(n>=0?n:persian.indexOf(d));});const gregorian=new Intl.DateTimeFormat("ar-TN-u-nu-latn",options).format(now);let hijri="غير متاح";try{hijri=latinDigits(new Intl.DateTimeFormat("ar-TN-u-ca-islamic-nu-latn",options).format(now))+" هـ";}catch(e){}$("homeGregorianDate").textContent=latinDigits(gregorian);$("homeHijriDate").textContent=hijri;}
 function renderCurrent(){
  if(!forecast||!forecast.hourly)return;
  const f=forecast.hourly,m=marine&&marine.hourly?marine.hourly:{};
@@ -1367,18 +1425,50 @@ function renderCurrent(){
  const mi=marineIndex(f.time[i]);
  const wh=mi>=0&&Array.isArray(m.wave_height)?m.wave_height[mi]:null;
  const wp=mi>=0&&Array.isArray(m.wave_period)?m.wave_period[mi]:null;
- if($("waveNow"))$("waveNow").textContent=fmt(wave(wh),1)+" "+($("waveUnit").value==="ft"?"قدم":"م");
+ if($("waveNow"))$("waveNow").innerHTML=seaState(wh);
  if($("wavePeriod"))$("wavePeriod").textContent="الفترة "+fmt(wp,1)+" ث";
 }
 function marineIndex(time){return marine&&marine.hourly&&Array.isArray(marine.hourly.time)?marine.hourly.time.indexOf(time):-1}
-const tideRegionIndices=[2,7,4,10];
+const tideRegionIndices=[7,10];
 function tideEventsForDate(date){
  if(!tideData||!Array.isArray(tideData.days))return[];
  const day=tideData.days.find(x=>String(x.date||"").slice(0,10)===date);
  return day&&Array.isArray(day.tides)?day.tides.slice().sort((a,b)=>Date.parse(a.time)-Date.parse(b.time)):[];
 }
 function tideClock(event){return event&&event.time?new Date(event.time).toLocaleTimeString("ar-TN",{timeZone:"Africa/Tunis",hour:"2-digit",minute:"2-digit",hour12:false}):"—"}
+function tideSourceLabel(data){
+ const safe=value=>String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ if(data&&data.station){
+  const s=data.station,source=String(s.source||"").toLowerCase(),kind=String(s.kind||"").toLowerCase();
+  const isModel=source==="model";
+  const parts=["المزود: Sun &amp; Moon",(isModel?"نقطة النموذج: ":"المحطة: ")+(s.name||"غير مسماة")];
+  if(s.source)parts.push("المصدر: "+(source==="model"?"نموذج بحري":source==="gauge"?"مقياس مدّ":source==="noaa"?"NOAA":s.source));
+  if(s.kind)parts.push("النوع: "+(kind==="harmonic"?"توافقي":kind==="subordinate"?"تابعة":s.kind));
+  const datum=data.datum||s.datum;
+  if(datum)parts.push("مرجع الارتفاع: "+datum);
+  const rawDistance=data.distanceKm!=null?data.distanceKm:s.distanceKm;
+  const distance=rawDistance==null?NaN:Number(rawDistance);
+  if(Number.isFinite(distance))parts.push("البعد: "+distance.toFixed(1)+" كم");
+  return parts.map(safe).join(" · ");
+ }
+ const rawNote=data&&data.note?String(data.note):"";
+ const note=safe(rawNote);
+ const fallback=/EOT20/i.test(rawNote)?"نموذج فلكي EOT20 (توقع فلكي، دون محطة قياس محلية)":"لم يحدد المزود محطة أو نقطة نموذج في الاستجابة";
+ return ["المزود: Sun &amp; Moon",fallback,note].filter(Boolean).join(" · ");
+}
+function moonCell(date){
+ const epoch=Date.parse("2000-01-06T18:14:00Z");
+ const day=Date.parse(String(date).slice(0,10)+"T12:00:00Z");
+ if(!Number.isFinite(day))return '<span class="cell-label">القمر</span><span class="moon-cell"><span class="moon-icon">🌑</span><b class="moon-age">—</b></span>';
+ const cycle=29.530588853;
+ const age=((day-epoch)/86400000%cycle+cycle)%cycle;
+ const phase=age/cycle;
+ const icons=["🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘"];
+ const icon=icons[Math.round(phase*8)%8];
+ return '<span class="cell-label">القمر</span><span class="moon-cell"><span class="moon-icon" style="opacity:'+(0.62+0.38*Math.abs(Math.cos(phase*Math.PI)))+'">'+icon+'</span><b class="moon-age">'+Math.floor(age)+'</b></span>';
+}
 function tideCell(dateTime){
+ if(!tideRegionIndices.includes(selected))return '<span class="tide-unavailable">غير متاح</span>';
  if(!tideData||!Array.isArray(tideData.days))return '<span class="tide-unavailable">غير متاح حالياً</span>';
  const events=tideData.days.flatMap(day=>Array.isArray(day.tides)?day.tides:[]).filter(e=>e&&e.time&&["high","low"].includes(e.type)).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
  const target=Date.parse(dateTime+"+01:00");
@@ -1398,8 +1488,47 @@ async function fetchTidesForZone(zoneIndex){
  const response=await fetchWithTimeout(url,20000);
  if(!response.ok)throw Error("مصدر مواعيد المد والجزر غير متاح");
  const data=await response.json();
- if(!data||!data.station||!Array.isArray(data.days)||data.days.length<7||!data.days.some(d=>Array.isArray(d.tides)&&d.tides.length))throw Error("بيانات المد والجزر غير مكتملة");
+ if(!data||!Array.isArray(data.days)||data.days.length<7||!data.days.some(d=>Array.isArray(d.tides)&&d.tides.length))throw Error("بيانات المد والجزر غير مكتملة");
  return data;
+}
+function seaLevelCrossCheck(date,tideEvents){
+ const h=marine&&marine.hourly?marine.hourly:{};
+ if(!Array.isArray(h.time)||!Array.isArray(h.sea_level_height_msl))return "نموذج Open-Meteo لمستوى البحر: غير متاح حالياً.";
+ const samples=[];
+ for(let i=0;i<h.time.length;i++){
+  const stamp=String(h.time[i]||""),value=h.sea_level_height_msl[i];
+  if(stamp.slice(0,10)!==date||value==null||!Number.isFinite(Number(value)))continue;
+  const iso=/Z$|[+-]\d{2}:?\d{2}$/.test(stamp)?stamp:stamp+"+01:00";
+  const time=Date.parse(iso);
+  if(Number.isFinite(time))samples.push({i,time,value:Number(value)});
+ }
+ if(samples.length<3)return "نموذج Open-Meteo لمستوى البحر: بيانات الساعات غير مكتملة.";
+ const extrema={high:[],low:[]};
+ for(let j=1;j<samples.length-1;j++){
+  const prev=samples[j-1].value,cur=samples[j].value,next=samples[j+1].value;
+  if(cur>=prev&&cur>=next&&(cur>prev||cur>next))extrema.high.push(samples[j]);
+  if(cur<=prev&&cur<=next&&(cur<prev||cur<next))extrema.low.push(samples[j]);
+ }
+ const clock=x=>new Date(x.time).toLocaleTimeString("ar-TN",{timeZone:"Africa/Tunis",hour:"2-digit",minute:"2-digit",hour12:false});
+ const levels=(type,label)=>extrema[type].slice(0,2).map(x=>clock(x)+" ("+x.value.toFixed(2)+" م)").join(" / ")||"—";
+ const diffText=minutes=>minutes<60?minutes+" د":Math.floor(minutes/60)+" س "+(minutes%60?minutes%60+" د":"");
+ const compare=type=>{
+  const events=(Array.isArray(tideEvents)?tideEvents:[]).filter(e=>e&&e.type===type).slice(0,2);
+  const candidates=extrema[type],used=[];
+  if(!events.length||!candidates.length)return "—";
+  return events.map(event=>{
+   const target=Date.parse(event.time);
+   if(!Number.isFinite(target))return "—";
+   const nearest=candidates.filter(x=>!used.includes(x.i)).sort((x,y)=>Math.abs(x.time-target)-Math.abs(y.time-target))[0];
+   if(!nearest)return "—";
+   used.push(nearest.i);
+   return diffText(Math.round(Math.abs(nearest.time-target)/60000));
+  }).join(" / ");
+ };
+ const modelText="Open-Meteo: المد "+levels("high","المد")+"؛ الجزر "+levels("low","الجزر");
+ const events=Array.isArray(tideEvents)?tideEvents:[];
+ const compareText=events.length?"فرق التوقيت عن المصدر الأول: المد "+compare("high")+"؛ الجزر "+compare("low"):"لا توجد أحداث من المصدر الأول للمقارنة";
+ return modelText+". "+compareText+".";
 }
 function renderWeek(){
  if(!forecast||!forecast.hourly||!Array.isArray(forecast.hourly.time)){ $("weekly").innerHTML='<div class="empty">بيانات النشرة غير متاحة حالياً.</div>';return; }
@@ -1410,8 +1539,10 @@ function renderWeek(){
  Object.keys(days).slice(0,7).forEach((d,di)=>{
   const rows=chosenHours.map(hour=>({hour,index:days[d].find(i=>String(f.time[i]).slice(11,16)===hour)}));
   const label=new Date(d+"T12:00:00").toLocaleDateString("ar-TN",{weekday:"long",day:"numeric",month:"long"});
-  const tideEvents=tideEventsForDate(d);const highEvent=tideEvents.find(e=>e.type==="high");const lowEvent=tideEvents.find(e=>e.type==="low");const tideSummary=tideData?'<div class="tide-day-summary"><span class="tide-summary-high"><b>المد العالي</b><span>↑ '+(highEvent?tideClock(highEvent):"—")+'</span></span><span class="tide-summary-low"><b>الجزر المنخفض</b><span>↓ '+(lowEvent?tideClock(lowEvent):"—")+'</span></span><span class="tide-summary-source">المصدر: Sun &amp; Moon · نموذج فلكي</span><small>توقع فلكي وليس قياساً ميدانياً</small></div>':"";
-  html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد ثابتة</span></div>'+tideSummary+'<div class="table-wrap"><table><thead><tr><th>الساعة</th><th>الرياح</th><th>الطقس</th><th>الهواء</th><th>الأمواج</th><th>المد والجزر</th></tr></thead><tbody>';
+   const tideEvents=tideEventsForDate(d).filter(e=>e&&e.time&&["high","low"].includes(e.type)).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+   const tideSlots=tideEvents.slice(0,4).map(event=>event.type==="high"?{cls:"tide-summary-high",label:"المد العالي",arrow:"↑",event}:{cls:"tide-summary-low",label:"الجزر المنخفض",arrow:"↓",event});
+  const tideSummary=tideRegionIndices.includes(selected)?['<div class="tide-day-summary">',tideSlots.map(slot=>'<span class="'+slot.cls+'"><b>'+slot.label+'</b><span>'+slot.arrow+' '+(slot.event?tideClock(slot.event):"—")+'</span></span>').join(""),'<details class="tide-source-details"><summary>مصادر بيانات المد والجزر والتفاصيل</summary><div class="tide-source-content"><span class="tide-summary-source">'+(tideData?tideSourceLabel(tideData):"مصدر المد الأول غير متاح حالياً")+'</span><small>'+(tideDataStale?"آخر توقع محفوظ؛ تعذر تحديثه الآن. ":"")+(tideData?"توقع فلكي وليس قياساً ميدانياً":"لم تصل بيانات المصدر الأول في هذا التحديث")+'</small><small class="tide-crosscheck">'+seaLevelCrossCheck(d,tideEvents)+' · ارتفاعات Open-Meteo فوق متوسط مستوى البحر؛ المقارنة بين المصدرين زمنية فقط.</small></div></details>','</div>'].join(""):"";
+  html+='<article class="day" aria-label="النشرة البحرية ليوم '+label+'"><div class="day-title"><b>'+label+'</b><span>اليوم '+(di+1)+' · 8 مواعيد ثابتة</span></div>'+tideSummary+'<div class="table-wrap"><table><thead><tr><th>الساعة</th><th>الرياح</th><th>الطقس</th><th>الهواء</th><th>القمر</th><th>المد والجزر</th></tr></thead><tbody>';
   rows.forEach(row=>{
    const i=row.index;
    const w=i!==undefined&&Array.isArray(f.wind_speed_10m)?f.wind_speed_10m[i]:null;
@@ -1428,7 +1559,7 @@ function renderWeek(){
    const wd=mi>=0&&Array.isArray(m.wave_direction)?m.wave_direction[mi]:null;
    const hourNumber=Number(String(row.hour).slice(0,2));const isNight=hourNumber>=19||hourNumber<6;const code=Number(weatherCode);const weather=weatherCode==null?(rain!=null&&Number(rain)>0?"🌧️":(isNight?"🌙":"☀️")):([0].includes(code)?(isNight?"🌙":"☀️"):[1,2].includes(code)?(isNight?"🌙☁️":"🌤️"):[3,45,48].includes(code)?"☁️":[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code)?"🌧️":[71,73,75,77,85,86].includes(code)?"🌨️":(isNight?"🌙":"☁️"));
    const windArrow=direction==null?"":'<span class="wind-direction" style="transform:rotate('+Number(direction)+'deg)">↑</span>';
-   html+='<tr'+windBar(w)+'><td><span class="cell-value time-value">'+row.hour+'</span></td><td class="wind-cell"><span class="wind-value">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit()+" "+dir(direction))+'</span><span class="wind-gust">'+(gust!=null?fmt(speed(gust))+" "+speedUnit():"")+'</span></td><td><span class="weather-icon">'+weather+'</span></td><td><span class="air-temp '+(temperature==null?"temp-na":Number(temperature)<10?"temp-cold":Number(temperature)<20?"temp-mild":Number(temperature)<28?"temp-warm":"temp-hot")+'">'+fmt(temperature,1)+'°</span><span class="air-pressure">'+fmt(pressure)+'</span></td><td><span class="wave-height">'+fmt(wave(h),1)+' '+($("waveUnit").value==="ft"?"قدم":"م")+'</span><span class="wave-detail">'+(wd==null?"":Math.round(Number(wd))+"°")+" · "+fmt(p,1)+" ث"+'</span></td><td>'+tideCell(d+"T"+row.hour+":00")+'</td></tr>';
+   html+='<tr'+windBar(w)+'><td><span class="cell-value time-value">'+row.hour+'</span></td><td class="wind-cell"><span class="wind-value">'+(i===undefined?"غير متاح":fmt(speed(w))+" "+speedUnit()+" "+dir(direction))+'</span><span class="wind-gust">'+(gust!=null?fmt(speed(gust))+" "+speedUnit():"")+'</span></td><td><span class="weather-icon">'+weather+'</span></td><td><span class="air-temp '+(temperature==null?"temp-na":Number(temperature)<10?"temp-cold":Number(temperature)<20?"temp-mild":Number(temperature)<28?"temp-warm":"temp-hot")+'">'+fmt(temperature,1)+'°</span><span class="air-pressure">'+fmt(pressure)+'</span></td><td>'+moonCell(d)+'</td><td>'+tideCell(d+"T"+row.hour+":00")+'</td></tr>';
   });
   html+="</tbody></table></div></article>";
  });
@@ -1446,12 +1577,12 @@ async function load(){
  const z=zones[selected];
  lastLoadStarted=Date.now();
  let previous=null;try{previous=JSON.parse(localStorage.getItem(cachedKey+"-"+selected)||"null");}catch(_){}
- if(previous&&previous.zone===selected&&previous.forecast&&previous.forecast.hourly){forecast=previous.forecast;marine=previous.marine||null;tideData=previous.tides||null;showUpdateMeta(previous.saved);try{renderCurrent();renderWeek();}catch(_){}}
- else{forecast=null;marine=null;tideData=null;showUpdateMeta(null);$("weekly").innerHTML='<div class="empty">جارٍ تحميل بيانات النشرة… يرجى الانتظار قليلاً.</div>';}
+ if(previous&&previous.zone===selected&&previous.forecast&&previous.forecast.hourly){forecast=previous.forecast;marine=previous.marine||null;tideData=previous.tides||null;tideDataStale=!!tideData;showUpdateMeta(previous.saved);try{renderCurrent();renderWeek();}catch(_){}}
+ else{forecast=null;marine=null;tideData=null;tideDataStale=false;showUpdateMeta(null);$("weekly").innerHTML='<div class="empty">جارٍ تحميل بيانات النشرة… يرجى الانتظار قليلاً.</div>';}
  $("bulletinZoneName").textContent=z.name;
- setStatus("جارٍ تحديث توقعات الطقس والأمواج…");
+ setStatus("جارٍ تحديث توقعات الطقس والبيانات البحرية…");
  const weatherURL="https://api.open-meteo.com/v1/forecast?latitude="+z.lat+"&longitude="+z.lon+"&hourly=temperature_2m,pressure_msl,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,precipitation_probability,weather_code&forecast_days=7&timezone=Africa%2FTunis&cell_selection=sea"+(selected===7?"&models=ecmwf_ifs025":"");
- const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction&forecast_days=7&cell_selection=sea&timezone=Africa%2FTunis";
+ const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction,sea_level_height_msl&forecast_days=7&cell_selection=sea"+([2,4,7,10].includes(selected)?"&models=ncep_gfswave016":"")+"&timezone=Africa%2FTunis";
  try{
   const wr=await fetchWithTimeout(weatherURL);
   if(requestId!==loadSequence)return;
@@ -1477,11 +1608,11 @@ async function load(){
    marineError=me.message||"تعذر جلب بيانات الأمواج";
    marine={hourly:{time:wf.hourly.time,wave_height:wf.hourly.time.map(()=>null),wave_period:wf.hourly.time.map(()=>null),wave_direction:wf.hourly.time.map(()=>null)}};
   }
-  try{tideData=await fetchTidesForZone(selected);}catch(tideError){tideData=null;console.warn("Tide forecast unavailable:",tideError.message||tideError);}
+  try{tideData=await fetchTidesForZone(selected);tideDataStale=false;}catch(tideError){tideDataStale=!!tideData;console.warn("Tide forecast unavailable; retaining cached tides when available:",tideError.message||tideError);}
   const savedAt=Date.now();localStorage.setItem(cachedKey+"-"+selected,JSON.stringify({zone:selected,forecast,marine,tides:tideData,saved:savedAt}));showUpdateMeta(savedAt);
   try{renderCurrent();renderWeek();}catch(renderError){$("weekly").innerHTML='<div class="empty">وصلت البيانات لكن تعذّر عرضها: '+String(renderError.message||renderError)+'</div>';throw renderError;}checkMarineAlerts();
   
-  setStatus((marineAvailable?"تم جلب بيانات الطقس والأمواج بنجاح.":"تم جلب بيانات الطقس؛ "+marineError+"، لذلك تظهر الأمواج «غير متاح حالياً».")+(tideData?" · مواعيد المد والجزر توقعات فلكية وليست قياسات ميدانية.":(tideRegionIndices.includes(selected)?" · تعذر جلب مواعيد المد والجزر حالياً.":" · مواعيد المد والجزر متاحة حالياً للمناطق ذات الأولوية الأربع فقط.")));
+  setStatus((marineAvailable?"تم جلب بيانات الطقس والبيانات البحرية بنجاح.":"تم جلب بيانات الطقس؛ تعذر تحديث بيانات الأمواج المستخدمة للتنبيهات: "+marineError+".")+(tideData?(tideDataStale?" · تعذر تحديث المد؛ نعرض آخر توقع محفوظ.":" · مواعيد المد والجزر توقعات فلكية وليست قياسات ميدانية."):(tideRegionIndices.includes(selected)?" · تعذر جلب مواعيد المد والجزر حالياً.":" · مواعيد المد والجزر متاحة حالياً للمناطق ذات الأولوية الأربع فقط.")));
  }catch(e){
   if(requestId!==loadSequence)return;
   let c=localStorage.getItem(cachedKey+"-"+selected);
@@ -1490,7 +1621,7 @@ async function load(){
     let x=JSON.parse(c);
     if(x.zone===selected&&x.forecast){
      forecast=x.forecast;
-     marine=x.marine||{hourly:{time:forecast.hourly.time,wave_height:forecast.hourly.time.map(()=>null),wave_period:forecast.hourly.time.map(()=>null),wave_direction:forecast.hourly.time.map(()=>null)}};tideData=x.tides||null;
+     marine=x.marine||{hourly:{time:forecast.hourly.time,wave_height:forecast.hourly.time.map(()=>null),wave_period:forecast.hourly.time.map(()=>null),wave_direction:forecast.hourly.time.map(()=>null)}};tideData=x.tides||null;tideDataStale=!!tideData;
      renderCurrent();renderWeek();
      
      showUpdateMeta(x.saved);setStatus("تعذر التحديث؛ تعرض آخر نشرة محفوظة. البيانات ليست مباشرة.");
@@ -1523,5 +1654,28 @@ if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serv
 const splashScreen=$("splashScreen");
 $("startApp").addEventListener("click",()=>{localStorage.setItem("nashra-welcome-seen","1");splashScreen.classList.add("hidden");});
 if(localStorage.getItem("nashra-welcome-seen")==="1")splashScreen.classList.add("hidden");
-renderZones();renderFavs();load();
+renderZones();renderFavs();renderHomeDates();setInterval(renderHomeDates,60*60*1000);load();
 </script></body></html>
+
+<style>
+/* v78 review: prevent vertical clipping of wind speed and enlarged gust values. */
+@media(max-width:600px){
+ #bulletinPage .day tbody td.wind-cell{
+  overflow:visible!important;
+  padding-top:3px!important;
+  padding-bottom:3px!important;
+  row-gap:3px!important;
+  align-content:center!important;
+ }
+ #bulletinPage .day .wind-value{
+  line-height:1.4!important;
+  padding-top:1px!important;
+  padding-bottom:1px!important;
+ }
+ #bulletinPage .day .wind-gust{
+  line-height:1.4!important;
+  padding-top:1px!important;
+  padding-bottom:1px!important;
+ }
+}
+</style>
