@@ -1656,3 +1656,26 @@ $("startApp").addEventListener("click",()=>{localStorage.setItem("nashra-welcome
 if(localStorage.getItem("nashra-welcome-seen")==="1")splashScreen.classList.add("hidden");
 renderZones();renderFavs();renderHomeDates();setInterval(renderHomeDates,60*60*1000);load();
 </script></body></html>
+
+<style>
+/* v78 review: prevent vertical clipping of wind speed and enlarged gust values. */
+@media(max-width:600px){
+ #bulletinPage .day tbody td.wind-cell{
+  overflow:visible!important;
+  padding-top:3px!important;
+  padding-bottom:3px!important;
+  row-gap:3px!important;
+  align-content:center!important;
+ }
+ #bulletinPage .day .wind-value{
+  line-height:1.4!important;
+  padding-top:1px!important;
+  padding-bottom:1px!important;
+ }
+ #bulletinPage .day .wind-gust{
+  line-height:1.4!important;
+  padding-top:1px!important;
+  padding-bottom:1px!important;
+ }
+}
+</style>
