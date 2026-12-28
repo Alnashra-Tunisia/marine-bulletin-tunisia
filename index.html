@@ -1527,7 +1527,7 @@ async function load(){
  $("bulletinZoneName").textContent=z.name;
  setStatus("جارٍ تحديث توقعات الطقس والأمواج…");
  const weatherURL="https://api.open-meteo.com/v1/forecast?latitude="+z.lat+"&longitude="+z.lon+"&hourly=temperature_2m,pressure_msl,surface_pressure,wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation,precipitation_probability,weather_code&forecast_days=7&timezone=Africa%2FTunis&cell_selection=sea"+(selected===7?"&models=ecmwf_ifs025":"");
- const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction,sea_level_height_msl&forecast_days=7&cell_selection=sea&models=ncep_gfswave016&timezone=Africa%2FTunis";
+ const marineURL="https://marine-api.open-meteo.com/v1/marine?latitude="+z.lat+"&longitude="+z.lon+"&hourly=wave_height,wave_period,wave_direction,sea_level_height_msl&forecast_days=7&cell_selection=sea"+([2,4,7,10].includes(selected)?"&models=ncep_gfswave016":"")+"&timezone=Africa%2FTunis";
  try{
   const wr=await fetchWithTimeout(weatherURL);
   if(requestId!==loadSequence)return;
