@@ -1324,6 +1324,18 @@ body:has(.app[data-page="settingsPage"]){
  #bulletinPage .day{height:auto!important;min-height:calc(100svh - 145px)!important;}
 }
 </style>
+<style>
+/* v75 review: subtle mobile readability lift; preserve page width and outer layout. */
+@media(max-width:600px){
+ #bulletinPage .day .time-value{font-size:11px!important;font-weight:900!important}
+ #bulletinPage .day .wind-value{font-size:12px!important;letter-spacing:0!important}
+ #bulletinPage .day .wind-gust{font-size:10px!important}
+ #bulletinPage .day .air-temp{font-size:12px!important}
+ #bulletinPage .day .air-pressure{font-size:10px!important}
+ #bulletinPage .day .wave-height{font-size:11px!important}
+ #bulletinPage .day .wave-detail{font-size:9px!important}
+}
+</style>
 </head>
 <body>
 <div id="splashScreen" class="splash-screen">
