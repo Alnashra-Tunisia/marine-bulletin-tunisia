@@ -1318,7 +1318,13 @@ body:has(.app[data-page="settingsPage"]){
 #homePage .home-dates small,#homePage .home-dates b{color:#123B59!important}
 #homePage .home-dates small{font-size:11px}
 #homePage .home-dates b{font-size:13px;font-weight:900}
-</style></head>
+</style><style>
+/* v74 review fix: the added second high/low tide entries must not clip the 22:00 row. */
+@media(max-width:600px){
+ #bulletinPage .day{height:auto!important;min-height:calc(100svh - 145px)!important;}
+}
+</style>
+</head>
 <body>
 <div id="splashScreen" class="splash-screen">
  <div class="splash-inner">
