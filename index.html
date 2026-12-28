@@ -1349,34 +1349,14 @@ body:has(.app[data-page="settingsPage"]){
 }
 </style>
 
+
 <style>
-/* v76 review: small, consistent readability increase across every bulletin day.
-   CSS only: no data, calculations, table order, widths, or app behavior changed. */
-#bulletinPage .day tbody td{font-size:13px}
-#bulletinPage .day .time-value{font-size:12px!important;font-weight:900!important}
-#bulletinPage .day .wind-value{font-size:13px!important;font-weight:950!important}
-#bulletinPage .day .wind-gust{font-size:11px!important;line-height:1.25!important;font-weight:900!important;color:#75400d!important}
-#bulletinPage .day .air-temp{font-size:13px!important;font-weight:900!important}
-#bulletinPage .day .air-pressure{font-size:11px!important;font-weight:800!important}
-#bulletinPage .day .weather-icon{font-size:20px!important}
-#bulletinPage .day .moon-icon{font-size:20px!important}
-#bulletinPage .day .moon-age{font-size:13px!important}
-#bulletinPage .day .tide-phase{font-size:13px!important}
-#bulletinPage .day .tide-next{font-size:10px!important}
-#bulletinPage .day .tide-unavailable{font-size:9px!important}
+/* v77 review: restore original sizing everywhere; enlarge ONLY wind gust values. */
 @media(max-width:600px){
- #bulletinPage .day tbody td{font-size:11px!important;line-height:1.25!important}
- #bulletinPage .day .time-value{font-size:12px!important}
- #bulletinPage .day .wind-value{font-size:13px!important}
- #bulletinPage .day .wind-gust{font-size:11px!important;line-height:1.25!important}
- #bulletinPage .day .air-temp{font-size:13px!important}
- #bulletinPage .day .air-pressure{font-size:10px!important}
- #bulletinPage .day .weather-icon{font-size:20px!important}
- #bulletinPage .day .moon-icon{font-size:20px!important}
- #bulletinPage .day .moon-age{font-size:13px!important}
- #bulletinPage .day .tide-phase{font-size:12px!important}
- #bulletinPage .day .tide-next{font-size:10px!important}
- #bulletinPage .day .tide-unavailable{font-size:9px!important}
+ #bulletinPage .day .wind-gust{font-size:12px!important;line-height:1.2!important;font-weight:900!important;color:#75400d!important}
+}
+@media(min-width:601px){
+ #bulletinPage .day .wind-gust{font-size:11px!important;font-weight:900!important}
 }
 </style>
 
